@@ -1,0 +1,212 @@
+import type { Stage } from "./types";
+
+export const foundations: Stage = {
+  id: "foundations",
+  title: "Foundations",
+  am: "መሠረት",
+  goal: "Know what nutrition science studies, how the body handles food, and how to tell strong evidence from noise.",
+  lessons: [
+    {
+      slug: "what-is-nutrition",
+      title: "What nutrition is",
+      am: "ሥነ-ምግብ ምንድን ነው?",
+      summary: "Name the nutrients, the four marks of a healthy diet and the three faces of malnutrition.",
+      hours: 3,
+      why: "Most food advice you meet online starts in the middle: eat this, avoid that. A professional starts with a map. Once you know the classes of nutrients and what a healthy diet has to achieve, every later topic has a place to sit.",
+      model: [
+        "Think of food as deliveries to a building site. **Macronutrients** (carbohydrate, protein, fat) arrive in bulk, as fuel and bricks.",
+        "**Micronutrients** (vitamins and minerals) are the tools. You need tiny amounts, but the work stops without them.",
+        "**Water** is the road everything travels on.",
+        "A diet fails in two ways: too little of something needed, or too much of something harmful. Many people live with both at once.",
+      ],
+      concepts: [
+        { title: "Six classes of nutrients", text: "Carbohydrate, protein, fat, vitamins, minerals and water. The first three supply energy. Vitamins and minerals supply none, however often adverts say they \"give energy\". They help you release the energy in food.", s: ["text-hawaii"] },
+        { title: "The four marks of a healthy diet", text: "WHO describes a healthy diet as **adequate** (enough of each nutrient), **balanced** (energy in matches energy out, from a sensible mix), **moderate** (limits on what harms) and **diverse** (many foods, within and across groups). It must also be safe to eat.", s: ["who-diet"] },
+        { title: "Malnutrition has three faces", text: "Undernutrition (stunting, wasting, underweight), micronutrient deficiency or excess, and overweight with diet-related disease. A family, and even one person, can have more than one.", s: ["who-malnutrition"] },
+        { title: "Reference intakes", text: "Tables such as the RDA give a daily amount that meets the needs of nearly all healthy people in a group. They are planning targets for healthy people. They don't diagnose anyone and they are not treatment doses.", s: ["text-hawaii"] },
+        { title: "Who does what", text: "Nutrition is a science; dietetics is its clinical use with patients. Titles and licences differ by country, so check what the law where you live lets you call yourself and do.", s: ["text-openstax"] },
+      ],
+      ethiopia: [
+        { text: "In the 2019 national survey, 37% of children under five were stunted and 7% were wasted. Rural children were stunted more often than urban children (40% against 26%).", s: ["et-dhs"] },
+        { text: "At the same time, in the 2015 national STEPS survey, metabolic syndrome was more common in women (8.6%) than men (1.8%), and city living was linked to raised blood pressure and diabetes. That is the double burden inside one country.", s: ["et-steps"] },
+      ],
+      videos: [
+        { id: "xyQY8a-ng6g", note: "Start here. A short, visual reason to care." },
+        { id: "jGqKer32Xuo", note: "The same introduction in Amharic, at university level." },
+        { id: "VfQtq4YTPso", note: "Two-hour overview for when you want depth. Split it over several days." },
+      ],
+      practice: {
+        title: "Write your starting point",
+        steps: [
+          "For one ordinary day, write down everything you eat and drink, with the time. Don't change anything yet.",
+          "Mark each item as mostly carbohydrate, protein, fat, or fruit and vegetables.",
+          "Score the day against the four marks: adequate, balanced, moderate, diverse. One sentence each.",
+          "Keep this page. You will repeat it at the end of the course and compare.",
+        ],
+      },
+      checklist: [
+        "I can name the six classes of nutrients and say which give energy",
+        "I can explain adequacy, balance, moderation and diversity with my own meals",
+        "I can describe the three faces of malnutrition",
+        "I have a one-day food record saved",
+      ],
+      quiz: [
+        { q: "Which of these supplies energy?", options: ["Iron", "Vitamin C", "Fat", "Water"], answer: 2, why: "Only carbohydrate, protein, fat (and alcohol) supply energy. Iron helps carry oxygen, but it holds no calories." },
+        { q: "A child is too short for their age. This is called:", options: ["Wasting", "Stunting", "Overweight", "Oedema"], answer: 1, why: "Stunting is low height-for-age, from long-term undernutrition. Wasting is low weight-for-height, usually recent." },
+        { q: "An RDA is best described as:", options: ["The minimum to stay alive", "A treatment dose for deficiency", "An intake that covers nearly all healthy people in a group", "The most you can safely eat"], answer: 2, why: "RDAs are planning targets for healthy groups. The safe maximum is a separate value, the upper limit." },
+      ],
+    },
+    {
+      slug: "digestion",
+      title: "How the body digests food",
+      am: "የምግብ መፈጨት",
+      summary: "Follow one bite of injera with misir from mouth to bloodstream.",
+      hours: 4,
+      why: "You are not what you eat. You are what you digest and absorb. This is why two foods with the same iron on paper can give your body very different amounts, and why stomach and gut problems lead to deficiencies.",
+      model: [
+        "The gut is one long tube, open at both ends. Food inside it is still, in a sense, **outside** your body.",
+        "Digestion cuts food into pieces small enough to pass through the wall. Absorption is the crossing.",
+        "Each organ has one main job: the mouth grinds, the stomach stores and churns in acid, the **small intestine digests and absorbs almost everything**, and the large intestine takes back water and houses microbes.",
+      ],
+      concepts: [
+        { title: "Mouth and stomach", text: "Chewing raises the surface area and salivary amylase begins on starch. Stomach acid unfolds proteins so pepsin can cut them, and kills many microbes. The stomach releases its contents a little at a time.", s: ["text-anatomy"] },
+        { title: "Small intestine", text: "Enzymes from the pancreas finish carbohydrate, protein and fat. Bile, made by the liver and stored in the gallbladder, breaks fat into droplets. Folds, villi and microvilli give a huge surface for absorption.", s: ["text-anatomy"] },
+        { title: "Two routes out", text: "Sugars, amino acids and water-soluble vitamins enter the blood and pass the liver first. Most fat, along with vitamins A, D, E and K, enters the lymph before reaching the blood.", s: ["text-anatomy"] },
+        { title: "Large intestine and microbes", text: "Fibre reaches the colon undigested. Bacteria ferment part of it into short-chain fatty acids, which feed the cells of the colon.", s: ["text-hawaii", "text-anatomy"] },
+        { title: "Bioavailability", text: "The share of a nutrient that is absorbed and used. It depends on the food, the rest of the meal and your own body. Iron is the example you will use most.", s: ["text-hawaii", "et-tef-iron"] },
+      ],
+      ethiopia: [
+        { text: "Follow the plate: the starch in injera becomes glucose, lentil protein becomes amino acids, the oil in the wot needs bile, and much of the fibre goes on to your gut microbes." },
+        { text: "Teff carries plenty of phytic acid, which holds on to iron. In one trial, young women absorbed a median of only 1.5% of the added iron from a 100% teff injera meal.", s: ["et-tef-iron"] },
+      ],
+      videos: [
+        { id: "Og5xAdC8EUI", note: "The whole journey in five minutes." },
+        { id: "yIoTRGfcMqM", note: "Part 1 of three. Structure of the tract." },
+        { id: "pqgcEIaXGME", note: "Part 2. Mouth to stomach." },
+        { id: "jGme7BRkpuQ", note: "Part 3. Small intestine onward: the most important part for nutrition." },
+      ],
+      practice: {
+        title: "Draw the journey",
+        steps: [
+          "Without looking anything up, draw the tract from mouth to anus and label each organ.",
+          "Beside each organ write what happens there to starch, protein and fat.",
+          "Watch part 3 again and correct your drawing in another colour.",
+          "Explain it aloud in Amharic or English to someone in under three minutes.",
+        ],
+      },
+      checklist: [
+        "I can name the organs in order and the main job of each",
+        "I can say where starch, protein and fat are digested, and by what",
+        "I can explain what bile does",
+        "I can define bioavailability and give an example",
+      ],
+      quiz: [
+        { q: "Where are most nutrients absorbed?", options: ["Stomach", "Small intestine", "Large intestine", "Mouth"], answer: 1, why: "The small intestine has the enzymes and the enormous surface area. The large intestine mostly recovers water and salts." },
+        { q: "What does bile do?", options: ["Digests protein", "Breaks fat into small droplets", "Kills bacteria", "Absorbs glucose"], answer: 1, why: "Bile emulsifies fat so that the enzyme lipase can reach it. Bile itself is not an enzyme." },
+        { q: "Two foods contain equal iron, but you absorb more from one. The difference is:", options: ["Energy density", "Bioavailability", "Glycemic index", "Satiety"], answer: 1, why: "Bioavailability is the share absorbed and used, which depends on the form of the nutrient and what is eaten with it." },
+      ],
+    },
+    {
+      slug: "energy",
+      title: "Energy and metabolism",
+      am: "ኃይል እና ሜታቦሊዝም",
+      summary: "Estimate energy needs and explain energy balance without myths.",
+      hours: 4,
+      why: "Weight change, hunger, growth and sport all run on energy. If you can estimate needs and explain where energy goes, you can answer most weight questions calmly and correctly.",
+      model: [
+        "Your body is a house with the lights always on. Most of the bill is simply **keeping it running**: heart, brain, liver, body heat.",
+        "Moving about is the second cost, and the one you control most.",
+        "Digesting food is a small third cost.",
+        "Spare energy is stored, first as a little glycogen, then as fat. In a shortage, the stores are spent.",
+      ],
+      concepts: [
+        { title: "Energy per gram", text: "Carbohydrate 4 kcal, protein 4 kcal, fat 9 kcal, alcohol 7 kcal. Water, vitamins and minerals 0. These four numbers let you check any food label.", s: ["text-hawaii"] },
+        { title: "Where energy goes", text: "Resting metabolism is the largest part for most people, then physical activity, then the thermic effect of food.", s: ["text-hawaii"] },
+        { title: "Estimating resting needs", text: "The Mifflin-St Jeor equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age, then +5 for men or −161 for women. It estimates resting energy, which you multiply by an activity factor. It is an average for healthy adults, so a real person can sit well above or below it.", s: ["mifflin"] },
+        { title: "Energy balance", text: "Weight is stable when intake matches spending over weeks. The two sides are linked, though: when people eat less, they often get hungrier and burn less, so simple arithmetic overpredicts weight loss.", s: ["text-hawaii", "harvard-source"] },
+        { title: "Metabolic pathways", text: "Cells turn glucose, fatty acids and amino acids into ATP. Between meals you draw on glycogen and fat. For now, learn the outline: glycolysis, then the citric acid cycle, then the electron transport chain.", s: ["text-anatomy"] },
+      ],
+      ethiopia: [
+        { text: "The Ethiopian guidelines were modelled on three energy levels: 1,250 kcal a day for children aged 2 to 5, 2,300 kcal for ages 6 to 18 and over 65, and 2,700 kcal for adults 19 to 64. These represent groups, so they are not personal targets.", s: ["et-fbdg"] },
+        { text: "The oil or niter kibbeh in a wot changes its energy quickly, because fat has more than twice the energy of starch per gram. Measuring oil with a spoon is the easiest change to make." },
+      ],
+      videos: [
+        { id: "VEQaH4LruUo", note: "What a calorie is." },
+        { id: "fR3NxCR9z2U", note: "Nutrients and their fates in the body." },
+        { id: "kb146Y1igTQ", note: "Metabolic rate, fed and fasting states." },
+        { id: "eJ9Zjc-jdys", note: "Optional biochemistry: how cells make ATP." },
+      ],
+      practice: {
+        title: "Estimate and sanity-check",
+        steps: [
+          "Use the energy calculator on this site to estimate your resting and daily needs.",
+          "Work it out once by hand with the equation above and confirm you get the same number.",
+          "Take any packaged food. Multiply its grams of carbohydrate, protein and fat by 4, 4 and 9 and compare with the label.",
+          "Measure the oil used in one pot of wot, then divide by the number of people eating.",
+        ],
+      },
+      checklist: [
+        "I know the energy per gram of each macronutrient and of alcohol",
+        "I can list the three parts of daily energy use in order",
+        "I can use the Mifflin-St Jeor equation and state its limits",
+        "I can explain why cutting intake rarely gives the exact loss predicted",
+      ],
+      quiz: [
+        { q: "A food has 30 g carbohydrate, 10 g protein and 10 g fat. Roughly how much energy?", options: ["200 kcal", "250 kcal", "310 kcal", "450 kcal"], answer: 1, why: "30×4 + 10×4 + 10×9 = 120 + 40 + 90 = 250 kcal." },
+        { q: "For most people, the largest part of daily energy use is:", options: ["Exercise", "Digesting food", "Resting metabolism", "Thinking hard"], answer: 2, why: "Keeping organs working and the body warm costs the most, even for many active people." },
+        { q: "Which nutrient has the most energy per gram?", options: ["Protein", "Fat", "Starch", "Sugar"], answer: 1, why: "Fat has 9 kcal per gram. Protein, starch and sugar have about 4." },
+      ],
+      care: "Energy targets are for learning. Don't use them to restrict food during pregnancy, breastfeeding, childhood or illness, or if you have or have had an eating disorder.",
+    },
+    {
+      slug: "reading-evidence",
+      title: "How to judge a health claim",
+      am: "ማስረጃን መመዘን",
+      summary: "Tell a strong study from a weak one and spot misleading claims.",
+      hours: 4,
+      why: "This is the lesson that separates an expert from a fan. Nutrition is full of confident voices. If you can ask what kind of study it was, compared with what, in whom, and how large the effect was, you can keep learning for life without being fooled.",
+      model: [
+        "Picture a ladder. At the bottom: opinions and testimonies. Then laboratory and animal work. Then studies that **observe** people. Then trials that **change** something at random. At the top: careful reviews of all the good studies.",
+        "Climbing the ladder means more ways to rule out other explanations.",
+        "The ladder is a guide, not a law. A big, well-run cohort can teach you more than a tiny, sloppy trial.",
+      ],
+      concepts: [
+        { title: "Association is not cause", text: "People who eat more vegetables may also smoke less and earn more. These hidden differences are **confounders**. Observational studies adjust for them but can never remove all of them.", s: ["text-hawaii"] },
+        { title: "Randomised trials", text: "Chance decides who gets which diet, so the groups start out alike. The weakness in nutrition is that trials are short, costly and hard to stick to.", s: ["dietfits"] },
+        { title: "Systematic review and meta-analysis", text: "A search for all studies on a question, judged by fixed rules, sometimes pooled into one estimate. Poor studies pooled together still give a poor answer, so look for a certainty rating such as GRADE.", s: ["upf-umbrella"] },
+        { title: "Relative and absolute risk", text: "\"Doubles your risk\" can mean 1 in 10,000 becoming 2 in 10,000. Always ask for the actual numbers." },
+        { title: "Warning signs", text: "One food that cures many diseases, a secret doctors hide, before-and-after stories, \"detox\", a cure sold by the person telling you about it, or a claim resting on one small study." },
+      ],
+      ethiopia: [
+        { text: "Practise on a real example. A 2023 study reported that Ethiopian Orthodox fasting lowered weight. It followed people before and after, without randomising them, so changes in activity or season could play a part. The average loss was also under 1 kg.", s: ["et-fast-adults"] },
+        { text: "Much research on food comes from rich countries. Before applying a result here, ask whether the food, the usual diet and the health problems are similar." },
+      ],
+      videos: [
+        { id: "OaOzXEWIXY4", note: "Levels of evidence in three minutes." },
+        { id: "Jd3gFT0-C4s", note: "The main study designs, clearly drawn." },
+        { id: "_luU3I03JwE", note: "How epidemiology thinks." },
+        { id: "rro1atBl12Q", note: "A doctor's ten-minute method for reading a paper." },
+      ],
+      practice: {
+        title: "Investigate one claim",
+        steps: [
+          "Pick a food claim you saw on TikTok, Telegram or YouTube this week.",
+          "Search PubMed for it. Add the words \"systematic review\".",
+          "Write down: type of study, who took part, what was compared, how big the difference was, who paid.",
+          "Give your verdict in two sentences: what is known, and how sure we are.",
+        ],
+      },
+      checklist: [
+        "I can place a study on the evidence ladder",
+        "I can explain confounding with an example of my own",
+        "I can turn a relative risk into absolute numbers",
+        "I have checked one real claim on PubMed",
+      ],
+      quiz: [
+        { q: "People who drink coffee live longer in a cohort study. What can you conclude?", options: ["Coffee extends life", "Coffee and longer life are associated", "Everyone should start drinking coffee", "The study is worthless"], answer: 1, why: "An observational study shows association. Coffee drinkers may differ in other ways." },
+        { q: "What is the main benefit of randomisation?", options: ["It makes the study cheaper", "It makes groups similar at the start", "It guarantees people follow the diet", "It removes the need for statistics"], answer: 1, why: "Random assignment balances known and unknown differences, so later differences are more likely due to the diet." },
+        { q: "Risk rises from 1 in 1,000 to 2 in 1,000. The absolute increase is:", options: ["100%", "50%", "0.1 percentage points", "2 percentage points"], answer: 2, why: "The relative risk doubled, but the absolute change is one extra case per 1,000 people." },
+      ],
+    },
+  ],
+};
