@@ -1,0 +1,212 @@
+import type { Stage } from "./types";
+
+export const lifecycle: Stage = {
+  id: "life-cycle",
+  title: "Nutrition through life",
+  am: "በሕይወት ዘመን",
+  goal: "Adjust advice for pregnancy, babies, children, teenagers and older people.",
+  lessons: [
+    {
+      slug: "pregnancy-breastfeeding",
+      title: "Pregnancy and breastfeeding",
+      am: "እርግዝና እና ጡት ማጥባት",
+      summary: "Give safe, evidence-based food advice before, during and after pregnancy.",
+      hours: 4,
+      why: "Nutrition before and during pregnancy shapes the health of two people for decades. It is also a time crowded with food taboos, some harmless and some that take the best foods away from the person who needs them most.",
+      model: [
+        "Pregnancy is mostly about **quality before quantity**. Extra energy needs are small at first, but the need for iron and folate jumps.",
+        "The baby is built from the mother's stores. If they start empty, both go short.",
+        "Think in windows: before conception, folate. Mid to late pregnancy, iron and energy. Breastfeeding, energy and fluid.",
+      ],
+      concepts: [
+        { title: "Iron and folic acid", text: "WHO recommends 30–60 mg of iron and 400 µg of folic acid daily through pregnancy, with folic acid begun as early as possible, ideally before conception.", s: ["who-ifa"] },
+        { title: "Energy", text: "For a woman at a healthy weight: nothing extra in the first three months, then about 340 kcal more a day in the second trimester and 450 in the third. Eating for two is a myth.", s: ["niddk-pregnancy"] },
+        { title: "Weight gain", text: "The US guide figures by starting BMI: under 18.5, 13–18 kg. 18.5–24.9, 11–16 kg. 25–29.9, 7–11 kg. 30 and above, 5–9 kg. Pregnancy is no time to diet.", s: ["niddk-pregnancy"] },
+        { title: "Foods to avoid", text: "Alcohol, raw or undercooked meat, raw milk and fresh cheese made from it, and liver, because of its very high vitamin A. Limit caffeine.", s: ["who-foodsafety", "who-alcohol", "nhs-pregfoods", "who-caffeine"] },
+        { title: "Breastfeeding", text: "Start within an hour of birth, give only breast milk for six months, then continue with other foods to two years or beyond. Most mothers make enough milk even on a modest diet, but their own stores pay for it.", s: ["who-iycf"] },
+      ],
+      ethiopia: [
+        { text: "Nearly one in three pregnant women in Ethiopia has anaemia. The tablets given at antenatal visits matter, so take them away from coffee and tea.", s: ["et-anaemia-preg", "drinks-iron"] },
+        { text: "Exclusive breastfeeding under six months rose from 49% in 2005 to 59% in 2019. The most common extra given too early was water, which a baby on breast milk doesn't need, even in heat.", s: ["et-dhs", "who-complementary"] },
+        { text: "Genfo, atmit, eggs, telba and chicken soup after birth are good traditions. Limiting eggs, milk or greens in pregnancy for fear of a big baby has no good basis." },
+      ],
+      videos: [
+        { id: "gCDoimwhSVM", note: "Folic acid and iron, from a public health service." },
+        { id: "7-LY2Fq3Pmo", note: "Nursing school summary of needs in pregnancy." },
+        { id: "BIa4Atx1gXs", note: "Benefits of breastfeeding for both." },
+      ],
+      practice: {
+        title: "One day's plate for a pregnant woman",
+        steps: [
+          "Plan a full non-fasting day for a woman in her second trimester using market foods.",
+          "Mark sources of iron, folate, calcium, protein and iodine.",
+          "Add the timing of her iron tablet and her coffee.",
+          "Write a fasting version, then list what is harder to cover and why she may choose the exemption.",
+        ],
+      },
+      checklist: [
+        "I know the WHO iron and folic acid doses",
+        "I can state extra energy needs by trimester",
+        "I can list foods to avoid with reasons",
+        "I can answer three local food taboos kindly",
+      ],
+      quiz: [
+        { q: "When is folic acid most useful for preventing neural tube defects?", options: ["After birth", "In the last month", "Before conception and in the first weeks", "Only while breastfeeding"], answer: 2, why: "The neural tube closes very early, so starting before conception is ideal." },
+        { q: "Extra energy needed in the first trimester, at a healthy starting weight:", options: ["None", "300 kcal", "600 kcal", "Double"], answer: 0, why: "Needs rise from the second trimester." },
+        { q: "A three-month-old on breast milk in hot weather needs:", options: ["Extra water", "Sugar water", "Breast milk only", "Thin atmit"], answer: 2, why: "Breast milk contains enough water. Other fluids bring infection risk and displace milk." },
+      ],
+      care: "This lesson supports antenatal care and does not replace it. Bleeding, severe headache, swelling of the face, fever or reduced movement of the baby need urgent care.",
+    },
+    {
+      slug: "first-1000-days",
+      title: "The first 1,000 days",
+      am: "የመጀመሪያዎቹ 1,000 ቀናት",
+      summary: "Feed a baby from six months to two years with local foods.",
+      hours: 4,
+      why: "From conception to the second birthday, brain and body grow faster than they ever will again. Most stunting happens in this window, and much of it is hard to reverse later. No topic in this course has a higher return.",
+      model: [
+        "At six months, breast milk alone stops being enough. A gap opens, and complementary food has to fill it.",
+        "A baby's stomach is tiny. So each spoon must be **thick, varied and frequent**.",
+        "The common mistake is thin cereal gruel: a full stomach and an empty meal.",
+      ],
+      concepts: [
+        { title: "When to start", text: "At six months, alongside breast milk. Starting much earlier or later both carry risk.", s: ["who-complementary", "who-iycf"] },
+        { title: "How often", text: "2–3 times a day at 6–8 months, then 3–4 times at 9–23 months, with 1–2 snacks as wanted.", s: ["who-iycf", "who-complementary"] },
+        { title: "What", text: "At least five of eight groups each day: breast milk; grains, roots and tubers; legumes and nuts; dairy; meat, fish and poultry; eggs; vitamin A-rich fruit and vegetables; other fruit and vegetables.", s: ["et-dhs"] },
+        { title: "Texture", text: "Thick mashed food at 6 months, finger foods by about 8 months, family foods by 12 months. Food should stay on the spoon.", s: ["who-complementary"] },
+        { title: "Leave out", text: "Added salt and sugar, sweet drinks, tea and coffee. No honey before the first birthday, because of botulism. No whole nuts or hard pieces that can choke; use ground nuts.", s: ["who-diet", "nhs-babyfoods"] },
+        { title: "Sick children", text: "Continue breastfeeding and food during illness and give extra afterwards. Use ORS and zinc for diarrhoea.", s: ["who-diarrhoea"] },
+      ],
+      ethiopia: [
+        { text: "Only 11% of Ethiopian children aged 6–23 months had a minimum acceptable diet in the 2019 survey. Variety was the bigger problem: 16% of urban and 12% of rural children met the diversity standard.", s: ["et-dhs"] },
+        { text: "Improve genfo or atmit by cooking it thick, then stirring in egg, ground peanut or legume flour, mashed gomen or carrot, and a little oil.", s: ["who-iycf"] },
+        { text: "One egg a day is among the simplest strong additions where families can manage it. Fasting rules are not meant for small children.", s: ["et-fast-children"] },
+      ],
+      videos: [
+        { id: "y3QxIcLoRe4", note: "Why the window matters." },
+        { id: "MM380ou7rS4", note: "UNICEF: when to start solid food." },
+        { id: "zZk9yQrWdAg", note: "UNICEF: feeding from 6 to 12 months." },
+        { id: "AR_07ZbeDPw", note: "Ethiopian TV spot on variety." },
+        { id: "AJncJ3j3ZBk", note: "Ethiopian TV spot on thickness." },
+      ],
+      practice: {
+        title: "Cook the better bowl",
+        steps: [
+          "Cook a small thin atmit and a small thick enriched genfo with egg, legume flour and mashed vegetable.",
+          "Do the spoon test: tilt the spoon. Does it stay or run off?",
+          "Count the food groups in each bowl.",
+          "Write a five-line guide in Amharic that a new mother could keep on the wall.",
+        ],
+      },
+      checklist: [
+        "I can state when, how often, how thick and how varied",
+        "I can enrich a cereal porridge with local foods",
+        "I can list what to avoid under one and under two",
+        "I can explain stunting to a parent without blame",
+      ],
+      quiz: [
+        { q: "An 8-month-old should have complementary food:", options: ["Once a day", "2–3 times a day", "6 times a day", "Not yet"], answer: 1, why: "2–3 times at 6–8 months, plus breast milk, then 3–4 times from 9 months." },
+        { q: "What best improves thin barley atmit?", options: ["More sugar", "More water", "Cook it thick with egg and legume flour", "A stock cube"], answer: 2, why: "Thickness gives energy, and egg with legume adds protein, fat and micronutrients." },
+        { q: "Why no honey before 12 months?", options: ["It causes allergy", "Risk of infant botulism", "It is too sweet", "It blocks iron"], answer: 1, why: "Honey can carry spores that a baby's gut can't yet control." },
+      ],
+      care: "A child who is losing weight, has swollen feet, or has an arm measurement in the red zone needs a health facility the same day.",
+    },
+    {
+      slug: "children-teens",
+      title: "Children and teenagers",
+      am: "ልጆች እና ታዳጊዎች",
+      summary: "Support growth, school performance and a calm relationship with food.",
+      hours: 3,
+      why: "Teenagers grow almost as fast as toddlers while skipping breakfast, buying snacks and hearing new messages about their bodies. Habits and bones built now last.",
+      model: [
+        "Division of responsibility: **the adult decides what, when and where. The child decides whether and how much.**",
+        "Growth is a curve and not a single number. A steady line matters more than being at the middle.",
+      ],
+      concepts: [
+        { title: "Following growth", text: "Weight, height and BMI are read against WHO standards for age and sex. Adult BMI cut-offs don't apply under 19.", s: ["who-growth", "who-obesity"] },
+        { title: "Teenage girls and iron", text: "Girls aged 14–18 need 15 mg of iron a day against 11 mg for boys, because of menstruation.", s: ["lpi-iron"] },
+        { title: "Bones", text: "Ages 9–18 need 1,300 mg of calcium a day, the most of any age, along with vitamin D and movement that loads the skeleton.", s: ["lpi-calcium", "who-activity"] },
+        { title: "Movement and sleep", text: "An average of 60 minutes a day of moderate to vigorous activity, with muscle and bone work three days a week. Ages 6–12 need 9–12 hours of sleep.", s: ["who-activity", "nhlbi-sleep"] },
+        { title: "Food and body image", text: "Never diet a child without professional help. Avoid commenting on weight. Offer regular family meals, and keep the talk about strength and energy.", s: ["nimh-ed"] },
+      ],
+      ethiopia: [
+        { text: "A lunchbox idea with four groups: injera firfir or bread with egg, a handful of kolo and peanuts, a banana, and water in place of soft drinks." },
+        { text: "Biscuits, chips and sweet drinks near schools are the cheapest foods to sell and the poorest to eat. WHO reports that 86% of adolescents worldwide don't move enough.", s: ["who-inactivity"] },
+        { text: "In central Ethiopia, about 10% of schoolchildren studied were overweight or obese, while 19% were underweight: both problems in the same classrooms.", s: ["et-vitd"] },
+      ],
+      videos: [
+        { id: "NflISIq7V8w", note: "What stunting is and what it does later." },
+        { id: "TsZlTe_4LTU", note: "WHO on childhood obesity." },
+        { id: "wAIQhuTzGCI", note: "A talk on why children's nutrition is everybody's business." },
+      ],
+      practice: {
+        title: "Five lunchboxes",
+        steps: [
+          "Design five school lunchboxes, each with at least four food groups and no sweet drink.",
+          "Keep each within a real daily budget from your area.",
+          "Let a child or teenager choose their favourite two and improve the rest with them.",
+        ],
+      },
+      checklist: [
+        "I can read a growth chart in outline",
+        "I can explain iron and calcium needs in the teen years",
+        "I can apply the division of responsibility",
+        "I have five affordable lunchboxes",
+      ],
+      quiz: [
+        { q: "Can you use BMI 25 as the overweight cut-off for a 10-year-old?", options: ["Yes", "No, use BMI-for-age", "Only for boys", "Only if tall"], answer: 1, why: "Children are judged against age and sex standards." },
+        { q: "Why do teenage girls need more iron than boys?", options: ["They grow taller", "Menstrual losses", "They eat less meat", "They sleep less"], answer: 1, why: "Menstruation adds iron losses on top of growth." },
+        { q: "In the division of responsibility, the child decides:", options: ["What is served", "When meals happen", "Whether and how much to eat", "Where to eat"], answer: 2, why: "The adult sets what, when and where. The child listens to their own hunger." },
+      ],
+    },
+    {
+      slug: "older-adults",
+      title: "Healthy ageing",
+      am: "ጤናማ እርጅና",
+      summary: "Protect muscle, bone and appetite after 60.",
+      hours: 2,
+      why: "Older people need less energy but no fewer nutrients, so each bite must count for more. Losing muscle is what turns an active grandparent into a dependent one, and much of it can be slowed.",
+      model: [
+        "Muscle is a savings account. From middle age, small withdrawals happen every year.",
+        "**Protein is the deposit and strength exercise is the bank.** One doesn't work well without the other.",
+      ],
+      concepts: [
+        { title: "Protein", text: "An expert group advises 1.0–1.2 g per kg a day after 65, and more during illness. People with severe kidney disease who are not on dialysis are the exception.", s: ["protage"] },
+        { title: "Strength and balance", text: "WHO advises muscle strengthening at least twice a week, and balance activities on three or more days to prevent falls.", s: ["who-activity-2020", "who-activity"] },
+        { title: "Vitamin B12", text: "Many older people absorb less B12 from food, so fortified food or a supplement may be needed. Tingling, poor memory and anaemia are reasons to test.", s: ["lpi-b12"] },
+        { title: "Vitamin D and calcium", text: "Vitamin D rises to 20 µg over 70. Calcium is 1,200 mg for women over 50 and everyone over 70.", s: ["lpi-d", "lpi-calcium"] },
+        { title: "Appetite, teeth and thirst", text: "Taste, thirst and chewing weaken. Offer small, frequent, soft, protein-rich meals and drinks by the clock.", s: ["text-hawaii"] },
+      ],
+      ethiopia: [
+        { text: "Soft, protein-rich local foods: egg firfir, thick shiro, ful, ayib, yoghurt, soft fish, and beso with milk." },
+        { text: "Strict fasting in old age can speed muscle loss. Talk with the person and their priest or imam about what is wise." },
+        { text: "Eating together is a strength of Ethiopian homes. Older people who eat alone tend to eat less." },
+      ],
+      videos: [
+        { id: "fcXxI_htZS0", note: "Nutrition in healthy ageing, in short." },
+        { id: "Bh2WWrLGGJY", note: "Mayo Clinic podcast on fighting muscle loss." },
+      ],
+      practice: {
+        title: "Help one older person",
+        steps: [
+          "Ask an older relative what they ate yesterday and estimate the protein.",
+          "Compare with their weight × 1.0–1.2 g, unless they have kidney disease.",
+          "Agree on one easy addition, such as an egg at breakfast.",
+          "Do ten slow chair stands together, three days this week, with something to hold.",
+        ],
+      },
+      checklist: [
+        "I can explain sarcopenia simply",
+        "I can set a protein target for a person over 65",
+        "I know the signs that call for a B12 test",
+        "I helped one older person make a change",
+      ],
+      quiz: [
+        { q: "Compared with younger adults, healthy people over 65 need:", options: ["Less protein", "The same", "More protein per kg", "No protein at night"], answer: 2, why: "1.0–1.2 g/kg against 0.83 g/kg." },
+        { q: "What protects muscle best?", options: ["Protein alone", "Rest", "Protein with strength exercise", "Vitamin C"], answer: 2, why: "Exercise is the signal and protein is the material." },
+        { q: "Who should not raise protein without advice?", options: ["People with severe kidney disease", "People with grey hair", "Women", "Anyone over 60"], answer: 0, why: "Severe kidney disease may call for limiting protein." },
+      ],
+      care: "Unplanned weight loss in an older person is a warning sign. It needs a medical check and not only more food.",
+    },
+  ],
+};
