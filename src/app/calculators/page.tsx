@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Calculators" };
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <div className="wrap">
       <PageHead title="Calculators">
         <p>For healthy adults aged 18 and over who are not pregnant. These are estimates for learning. They do not diagnose.</p>
       </PageHead>

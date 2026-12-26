@@ -45,13 +45,13 @@ const PROJECTS = [
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6">
+    <div className="wrap [&>section]:max-w-4xl">
       <PageHead title="Capstone projects">
         <p>Three ways to prove what you know. Pick one, give it about three weeks, and finish it.</p>
       </PageHead>
       {PROJECTS.map((p) => (
         <section key={p.title} className="border-t py-10 text-lg">
-          <h2 className="text-3xl">{p.title}</h2>
+          <h2 className="title-md">{p.title}</h2>
           <p className="mt-3">{p.text}</p>
           <ol className="mt-5 grid list-decimal gap-2 pl-6">{p.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <p className="mt-5"><strong>You are finished when:</strong> {p.done}</p>

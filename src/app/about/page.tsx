@@ -20,12 +20,12 @@ const MAP = [
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-4xl px-4 text-lg sm:px-6 [&_section]:mt-14 [&_section_p]:mt-4">
+    <div className="wrap [&>section]:max-w-4xl text-lg [&_section]:mt-14 [&_section_p]:mt-4">
       <PageHead title="How the course was built">
         <p>What it is based on, how facts were checked, and what it can&apos;t do for you.</p>
       </PageHead>
       <section className="!mt-0">
-        <h2 className="text-2xl">The order follows a degree</h2>
+        <h2 className="title-md">The order follows a degree</h2>
         <p>
           The backbone is the four-year <a className="link" href={SOURCES["cur-bdu"].url}>BSc in Applied Human Nutrition at Bahir Dar University</a>,
           compared with nutrition degrees at <a className="link" href={SOURCES["cur-davis"].url}>UC Davis</a> and{" "}
@@ -41,7 +41,7 @@ export default function Page() {
         <p>A degree has far more chemistry, laboratory work and supervised practice with patients than this course does.</p>
       </section>
       <section>
-        <h2 className="text-2xl">How facts were checked</h2>
+        <h2 className="title-md">How facts were checked</h2>
         <p>
           Numbers and recommendations come from WHO, FAO and Ethiopia&apos;s dietary guidelines, national surveys, health institutes, and
           studies indexed in PubMed. For most studies, the abstract was read rather than the full paper. Textbook references point to a whole book and support standard teaching points, so they are the least precise. Points of general knowledge, and
@@ -54,7 +54,7 @@ export default function Page() {
         <p>The lessons were researched and written with the help of AI in December 2026. They have not yet been reviewed by a registered dietitian or doctor. If you are one and find a mistake, please say so.</p>
       </section>
       <section>
-        <h2 className="text-2xl">About the videos</h2>
+        <h2 className="title-md">About the videos</h2>
         <p>
           Videos were chosen by topic, and mostly by who made them: universities, hospitals, UN agencies, and established science educators. They
           belong to their creators and play from YouTube. They were not watched from start to finish and checked line by line. If a video and a lesson
@@ -62,7 +62,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2 className="text-2xl">Will this make me an expert?</h2>
+        <h2 className="title-md">Will this make me an expert?</h2>
         <p>
           It can give you broad, solid knowledge and good habits of evidence. To treat patients or call yourself a dietitian you need an accredited
           degree, supervised practice and registration. To go deeper for free, read <a className="link" href={SOURCES["text-hawaii"].url}>Human Nutrition</a> and{" "}
