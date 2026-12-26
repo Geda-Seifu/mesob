@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Disclosure } from "@/components/disclosure";
-import { Amounts } from "@/components/meals";
+import { Amounts, Items, ShowGrams } from "@/components/meals";
 import { PageHead } from "@/components/page-head";
 import { Cites, References, Rich } from "@/components/rich";
 import { DORM } from "@/content/weight";
-import { FOODS, itemsText } from "@/lib/foods";
+import { FOODS } from "@/lib/foods";
 import type { SourceId } from "@/content/sources";
 
 export const metadata: Metadata = { title: "Student and dorm food", description: "Cheap meals for a dorm room: no kitchen, a kettle or a hotplate, for losing or gaining weight." };
@@ -26,6 +26,7 @@ export default function Page() {
         <p>Start from what you have in your room. Every meal takes ten minutes or less, except the hotplate ones.</p>
       </PageHead>
 
+      <div className="-mt-4 mb-4"><ShowGrams /></div>
       <section className="mt-0! grid items-start gap-6 lg:grid-cols-3">
         {DORM.setups.map((s) => (
           <div key={s.name} className="panel p-6">
@@ -36,7 +37,7 @@ export default function Page() {
                   <span className="text-muted block text-[0.9375rem]">{GOAL[m.goal]}</span>
                   <span className="block leading-snug font-medium">{m.name}</span>
                   <span className="text-leaf block"><Amounts items={m.items} /></span>
-                  <span className="text-soft block text-[0.9375rem]">{itemsText(m.items)}</span>
+                  <span className="text-soft block text-[0.9375rem]"><Items items={m.items} /></span>
                 </li>
               ))}
             </ul>

@@ -208,6 +208,7 @@ export const SOURCES = define({
 
   // Weight guide
   "usda-sr": { title: "FoodData Central, SR Legacy food composition database", org: "US Department of Agriculture", year: "2018", url: "https://fdc.nal.usda.gov/download-datasets/", kind: "reference" },
+  "hand-portions": { title: "Accuracy of hands v. household measures as portion size estimation aids", org: "J Nutr Sci", year: "2016", url: pm(27547392), kind: "study" },
   "fda-dv": { title: "Daily Value on the nutrition and supplement facts labels", org: "US FDA", url: "https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels", kind: "reference" },
   "nhs-gain": { title: "Healthy ways to gain weight", org: "NHS", url: "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/", kind: "reference" },
   "nhs-lose": { title: "Tips to help you lose weight", org: "NHS", url: "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/", kind: "reference" },

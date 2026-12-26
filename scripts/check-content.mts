@@ -9,7 +9,9 @@ import { SOURCES } from "../src/content/sources.ts";
 import { PHASES } from "../src/content/cycle.ts";
 import type { Stage } from "../src/content/types.ts";
 import { DORM, GOALS } from "../src/content/weight.ts";
-import { FOODS, type Item, isPlant, totals } from "../src/lib/foods.ts";
+import { RECIPES } from "../src/content/recipes.ts";
+import { FOODS, type Item, getFood, isPlant, measure, totals } from "../src/lib/foods.ts";
+import { isFasting, perServing, withVersion } from "../src/lib/recipes.ts";
 import { activityKcal, bmi, groupsCovered, restingEnergy, weightPlan } from "../src/lib/nutrition.ts";
 
 const videos: Record<string, { title: string; seconds: number }> = JSON.parse(
@@ -94,7 +96,30 @@ checkCited("dorm", [...DORM.safety, ...DORM.faq]);
 checkFaq("dorm", DORM.faq);
 for (const m of DORM.setups.flatMap((s) => s.meals)) totals(m.items);
 // Cited from the page itself rather than the content file.
-for (const id of ["usda-sr", "compendium", "fda-dv"]) usedSources.add(id);
+for (const id of ["usda-sr", "compendium", "fda-dv", "hand-portions"]) usedSources.add(id);
+
+// A cup or spoon that is shown must be close to the grams that are counted.
+const checkMeasures = (where: string, items: Item[]) => {
+  for (const [id, g] of items) {
+    const m = measure(getFood(id), g);
+    assert(!m || Math.abs(m.grams - g) / g <= 0.2, `${where}: ${g} g of ${id} is shown as ${m?.text}, which is ${Math.round(m?.grams ?? 0)} g`);
+  }
+};
+for (const [goal, g] of Object.entries(GOALS)) for (const m of [...g.combos, ...g.days.flatMap((d) => d.meals)]) checkMeasures(`${goal}, ${m.name}`, m.items);
+for (const m of DORM.setups.flatMap((s) => s.meals)) checkMeasures(`dorm, ${m.name}`, m.items);
+
+assert.equal(new Set(RECIPES.map((r) => r.slug)).size, RECIPES.length, "repeated recipe");
+for (const r of RECIPES) {
+  checkMeasures(r.slug, r.items);
+  checkMeasures(r.slug, r.serve);
+  assert(r.steps.length >= 3 && r.steps.length <= 5, `${r.slug}: three to five steps`);
+  const [light, usual, rich] = [withVersion(r.items, r.lighter), r.items, withVersion(r.items, r.richer)].map(perServing);
+  assert(light.kcal < usual.kcal * 0.95 && rich.kcal > usual.kcal * 1.1, `${r.slug}: versions too alike (${[light, usual, rich].map((x) => Math.round(x.kcal)).join(", ")})`);
+  assert(usual.salt <= 1.7, `${r.slug}: ${usual.salt.toFixed(1)} g salt in a serving`);
+  assert(videos[r.video.id]?.seconds > 0 && !usedVideos.has(r.video.id), `${r.slug}: unknown or repeated video`);
+  usedVideos.add(r.video.id);
+  if (process.argv.includes("--recipes")) console.log(r.slug.padEnd(12), [light, usual, rich].map((x) => `${Math.round(x.kcal)}/${Math.round(x.protein)}g`).join("  "), `fat ${usual.fat.toFixed(0)} salt ${usual.salt.toFixed(1)}`, isFasting(r) ? "fasting" : "");
+}
 
 for (const id of Object.keys(videos)) assert(usedVideos.has(id), `video ${id} is listed but unused`);
 
@@ -114,7 +139,7 @@ assert.equal(weightPlan("lose", 120, 160, 2000, 1.4).protein[0].toFixed(1), "76.
 assert.deepEqual(groupsCovered(new Set(["Injera", "Shiro", "Cooking oil", "Gomen"])), ["grain", "legume", "produce", "fat"]);
 
 const unused = Object.keys(SOURCES).filter((id) => !usedSources.has(id) && !id.startsWith("cur-"));
-console.log(`${lessons.length} lessons, ${FOODS.length} foods, ${questions.size} questions, ${usedVideos.size} videos, ${usedSources.size} sources cited. All references resolve.`);
+console.log(`${lessons.length} lessons, ${RECIPES.length} recipes, ${FOODS.length} foods, ${questions.size} questions, ${usedVideos.size} videos, ${usedSources.size} sources cited. All references resolve.`);
 if (unused.length) console.log(`Not cited yet: ${unused.join(", ")}`);
 
 if (process.argv.includes("--links")) {

@@ -11,6 +11,7 @@ import { SearchDialog } from "./search-dialog";
 const LINKS = [
   { href: "/course", label: "Course" },
   { href: "/weight", label: "Weight guide" },
+  { href: "/recipes", label: "Recipes" },
   { href: "/foods", label: "Foods" },
   { href: "/plate", label: "Plate checker" },
   { href: "/calculators", label: "Calculators" },
@@ -27,7 +28,7 @@ export function SiteHeader() {
       key={l.href}
       href={l.href}
       aria-current={pathname === l.href ? "page" : pathname.startsWith(`${l.href}/`) ? "true" : undefined}
-      className="row text-soft hover:text-ink aria-[current]:text-ink aria-[current]:bg-raised flex min-h-11 items-center px-3 whitespace-nowrap lg:min-h-9"
+      className="row text-soft hover:text-ink aria-[current]:text-ink aria-[current]:bg-raised flex min-h-11 items-center px-3 whitespace-nowrap xl:min-h-9"
     >
       {l.label}
     </Link>
@@ -40,7 +41,7 @@ export function SiteHeader() {
           <Flower filled={Array(6).fill(true)} className="size-7" />
           Mesob <span lang="am" className="text-muted text-base font-normal">ምሶብ</span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 text-[0.9375rem] lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 text-[0.9375rem] xl:flex">
           {links}
         </nav>
         <SearchDialog />
@@ -62,7 +63,7 @@ export function SiteHeader() {
           type="button"
           aria-expanded={open}
           aria-controls="mobile-nav"
-          className="row text-soft grid size-11 place-items-center lg:hidden"
+          className="row text-soft grid size-11 place-items-center xl:hidden"
           onClick={() => setOpenOn(open ? null : pathname)}
         >
           {open ? <X className="size-[1.125rem]" aria-hidden /> : <Menu className="size-[1.125rem]" aria-hidden />}
@@ -70,7 +71,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="flex flex-col border-t px-3 py-2 lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="flex flex-col border-t px-3 py-2 xl:hidden">
           {links}
         </nav>
       )}

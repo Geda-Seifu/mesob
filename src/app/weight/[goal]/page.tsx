@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Disclosure } from "@/components/disclosure";
-import { Amounts, MealRow } from "@/components/meals";
+import { Amounts, MealRow, ShowGrams } from "@/components/meals";
 import { PageHead } from "@/components/page-head";
 import { PlateChart, plateColour } from "@/components/plate-chart";
 import { Cites, References, Rich } from "@/components/rich";
@@ -85,7 +85,9 @@ export default async function Page({ params }: PageProps<"/weight/[goal]">) {
       <section id="combos" className="grid gap-x-16 gap-y-6 lg:grid-cols-[4fr_8fr]">
         <div>
           <h2 className="title-md">Best combinations</h2>
-          <p className="text-soft mt-3">Cooked weights, raw for salads and dry flour for shiro and beso. Totals come from the food table.<Cites ids={["usda-sr"]} order={refs} /></p>
+          <p className="text-soft mt-3">A cup is 240 ml, level. Legumes, grains and greens are measured cooked, shiro and beso as dry flour.<Cites ids={["usda-sr"]} order={refs} /></p>
+          <div className="mt-3"><ShowGrams /></div>
+          <p className="mt-1 flex flex-wrap gap-x-5"><Link href="/weight/portions" className="link text-leaf">Measure without a scale</Link><Link href="/recipes" className="link text-leaf">Recipes</Link></p>
         </div>
         <ul className="border-b">{g.combos.map((c) => <MealRow key={c.name} {...c} />)}</ul>
       </section>

@@ -7,6 +7,7 @@ const PAGES = [
   ["/weight", "Start here"],
   ["/weight/lose", "Lose"],
   ["/weight/gain", "Gain"],
+  ["/weight/portions", "Portions"],
   ["/weight/dorm", "Dorm"],
 ];
 

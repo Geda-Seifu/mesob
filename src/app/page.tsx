@@ -8,6 +8,7 @@ import { Flower } from "@/components/flower";
 import { Photo } from "@/components/photo";
 import { Rich } from "@/components/rich";
 import { LESSONS, findLesson } from "@/content";
+import { RECIPES } from "@/content/recipes";
 import { SOURCES } from "@/content/sources";
 import videos from "@/content/videos.json";
 import { FOODS } from "@/lib/foods";
@@ -32,6 +33,7 @@ const FACTS = [
 ] as const;
 
 const TOOLS = [
+  ["/recipes", "Recipes", `${RECIPES.length} dishes, each with a lighter and a richer version`],
   ["/foods", "Food table", `Energy, protein and minerals in ${FOODS.length} foods`],
   ["/plate", "Plate checker", "See which food groups your meal is missing"],
   ["/calculators", "Calculators", "Estimate energy, protein, BMI and salt"],

@@ -1,4 +1,5 @@
 import data from "../content/foods.json" with { type: "json" };
+import rawData from "../content/ingredients.json" with { type: "json" };
 
 /** Per 100 g. `null` means the database has no value, which isn't the same as zero. */
 export type Nutrients = Record<
@@ -8,10 +9,20 @@ export type Nutrients = Record<
 export type Nutrient = keyof Nutrients;
 export type Food = {
   id: string; fdc: number; name: string; am: string; grams: number; portion: string; group: string; estimate?: boolean; flags: string[]; per100: Nutrients;
+  /** Household measure: one, many, and the grams in one. */
+  unit?: [one: string, many: string, grams: number];
 };
 
 export const FOODS = data as Food[];
-const byId = new Map(FOODS.map((f) => [f.id, f]));
+/** Raw and dry ingredients, only used by the recipes. */
+export const INGREDIENTS = rawData as Food[];
+const byId = new Map([...FOODS, ...INGREDIENTS].map((f) => [f.id, f]));
+
+export function getFood(id: string) {
+  const food = byId.get(id);
+  if (!food) throw new Error(`Unknown food ${id}`);
+  return food;
+}
 
 /** US daily values, the ones food labels use. */
 export const DAILY: Partial<Record<Nutrient, { name: string; unit: string; dv: number }>> = {
@@ -35,16 +46,38 @@ export const richIn = (f: Food) =>
 export type Item = [foodId: string, grams: number];
 
 export function totals(items: Item[]) {
-  const sum = { kcal: 0, protein: 0, fibre: 0, iron: 0 };
+  const sum = { kcal: 0, protein: 0, fat: 0, fibre: 0, iron: 0, sodium: 0 };
   for (const [id, grams] of items) {
-    const food = byId.get(id);
-    if (!food) throw new Error(`Unknown food ${id}`);
+    const food = getFood(id);
     for (const k of Object.keys(sum) as (keyof typeof sum)[]) sum[k] += ((food.per100[k] ?? 0) * grams) / 100;
   }
   return sum;
 }
 
-export const itemsText = (items: Item[]) => items.map(([id, g]) => `${byId.get(id)!.name.replace(/ \(.*\)|, .*/, "").toLowerCase()} ${g} g`).join(", ");
+export const shortName = (f: Food) => f.name.replace(/ \(.*\)/, "").replace(/, .*/, "").toLowerCase();
+
+const PART = ["", "¼", "½", "¾"];
+
+/** Cups, injera and avocado divide into quarters. A spoon or a tomato only into halves. Three teaspoons become a tablespoon. */
+export function measure(f: Food, grams: number) {
+  if (!f.unit) return null;
+  let [one, many, size] = f.unit;
+  if (one === "teaspoon" && grams / size >= 3) [one, many, size] = ["tablespoon", "tablespoons", size * 3];
+  const parts = /cup|injera/.test(one) || f.id === "avocado" || f.id === "salt" ? 4 : 2;
+  const exact = grams / size;
+  const n = exact > 3 ? Math.round(exact) : Math.max(1, Math.round(exact * parts)) / parts;
+  return { n, grams: n * size, text: `${Math.floor(n) || ""}${PART[(n % 1) * 4]} ${n > 1 ? many : one}`.trim() };
+}
+
+/** "½ large injera", "1 cup lentils", "2 eggs": how the amount is said in a kitchen. */
+export function household(id: string, grams: number) {
+  const f = getFood(id);
+  const m = measure(f, grams);
+  const name = shortName(f);
+  if (!m) return name;
+  if (m.text.endsWith(name)) return m.text;
+  return m.n > 1 && !f.unit![1] && !name.endsWith("s") ? `${m.text} ${name}s` : `${m.text} ${name}`;
+}
 
 export const isPlant = (f: Food) => f.group !== "animal" && !f.flags.includes("animal");
 export const amount = (f: Food, n: Nutrient, grams: number) => (f.per100[n] === null ? null : (f.per100[n]! * grams) / 100);

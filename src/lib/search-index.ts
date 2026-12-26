@@ -1,4 +1,5 @@
 import { LESSONS } from "@/content";
+import { RECIPES } from "@/content/recipes";
 import { DORM, GOALS } from "@/content/weight";
 import { FOODS } from "@/lib/foods";
 
@@ -18,13 +19,16 @@ const GUIDE_ENTRIES = [
     ...g.combos.map((c) => ({ href: `/weight/${goal}#combos`, title: g.title, am: "", section: c.name, text: c.why ?? "" })),
     ...g.faq.map((f) => ({ href: `/weight/${goal}#faq`, title: g.title, am: "", section: f.q, text: plain(f.a) })),
   ]),
+  { href: "/weight/portions", title: "Portions without a scale", am: "መጠን", section: "Portions without a scale", text: "Palm, fist, cupped hand and thumb. Cups, spoons and what they weigh." },
   { href: "/weight/dorm", title: "Student and dorm food", am: "የተማሪ ምግብ", section: "Student and dorm food", text: DORM.shop.map((x) => x.list).join(", ") },
   ...DORM.faq.map((f) => ({ href: "/weight/dorm#faq", title: "Student and dorm food", am: "", section: f.q, text: plain(f.a) })),
 ];
+
+const RECIPE_ENTRIES = RECIPES.map((r) => ({ href: `/recipes/${r.slug}`, title: "Recipes", am: r.am, section: r.name, text: `${r.line}. ${r.tip}` }));
 
 const FOOD_ENTRIES = FOODS.map((f) => ({
   href: `/foods#${f.id}`, title: "Food table", am: f.am, section: f.name,
   text: `${Math.round(f.per100.kcal ?? 0)} kcal and ${f.per100.protein} g protein in 100 g`,
 }));
 
-export const SEARCH_INDEX = [...LESSON_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];
+export const SEARCH_INDEX = [...LESSON_ENTRIES, ...RECIPE_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];

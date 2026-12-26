@@ -112,6 +112,9 @@
   @media (hover: hover) { .choice:hover:not(:has(:checked)) { background: var(--raised); } }
 }
 
+.grams { display: none; }
+main:has(.show-grams:checked) .grams { display: inline; }
+
 .petal { transition: fill .35s var(--ease-out), stroke .35s var(--ease-out); }
 .enter { animation: enter .5s var(--ease-out) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(10px); } }

@@ -11,6 +11,8 @@ const PATHS = [
   ["/weight/lose", "Lose weight", "ክብደት መቀነስ", "Eat a little less, keep protein, walk and stay full"],
   ["/weight/gain", "Gain weight", "ክብደት መጨመር", "Eat more often, make food denser, train for muscle"],
   ["/weight/dorm", "Student and dorm food", "የተማሪ ምግብ", "Cheap meals with no kitchen, a kettle or a hotplate"],
+  ["/weight/portions", "Portions without a scale", "የምግብ መጠን", "Your hand, a cup and a spoon are enough"],
+  ["/recipes", "Recipes", "የምግብ አሰራር", "15 dishes with a lighter and a richer version"],
   ["/foods", "What is in each food", "የምግብ ይዘት", "Energy, protein, fibre, minerals and vitamins"],
 ];
 
