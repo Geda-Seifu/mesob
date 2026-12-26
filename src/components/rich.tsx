@@ -10,7 +10,7 @@ export function Rich({ text }: { text: string }) {
 export function Cites({ ids, order }: { ids?: SourceId[]; order: SourceId[] }) {
   if (!ids?.length) return null;
   return (
-    <span className="text-dye ml-1 text-[0.8em] font-semibold whitespace-nowrap">
+    <span className="text-leaf ml-1 text-[0.8em] font-medium whitespace-nowrap">
       {ids.map((id) => {
         const n = order.indexOf(id) + 1;
         return (

@@ -10,26 +10,26 @@ export function Checklist({ slug, items, next }: { slug: string; items: string[]
   const checks = progress.checks[slug] ?? [];
   const done = progress.done.includes(slug);
   return (
-    <div className="bg-dye-wash rounded-xl p-5 sm:p-7">
+    <div className="panel p-5 sm:p-7">
       <ul className="grid gap-1">
         {items.map((item, i) => (
           <li key={item}>
             <label className="flex min-h-11 items-start gap-3 py-2">
-              <input type="checkbox" className="mt-1 size-5 shrink-0" checked={checks.includes(i)} onChange={() => toggleCheck(slug, i)} />
+              <input type="checkbox" className="mt-0.5 size-5 shrink-0" checked={checks.includes(i)} onChange={() => toggleCheck(slug, i)} />
               <span>{item}</span>
             </label>
           </li>
         ))}
       </ul>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button type="button" aria-pressed={done} className={`btn ${done ? "btn-quiet" : "btn-dye"}`} onClick={() => setDone(slug, !done)}>
+      <div className="mt-5 flex border-t pt-5 flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="button" aria-pressed={done} className={`btn ${done ? "btn-quiet" : ""}`} onClick={() => setDone(slug, !done)}>
           {done && <Check className="size-5" aria-hidden />}
           {done ? "Lesson done" : "Mark lesson as done"}
         </button>
         {next ? (
-          <Link href={`/learn/${next.slug}`} className="link font-semibold">Next: {next.title}</Link>
+          <Link href={`/learn/${next.slug}`} className="link font-medium">Next: {next.title}</Link>
         ) : (
-          <Link href="/capstone" className="link font-semibold">Next: capstone projects</Link>
+          <Link href="/capstone" className="link font-medium">Next: capstone projects</Link>
         )}
       </div>
     </div>

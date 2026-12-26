@@ -1,9 +1,12 @@
-import { TriangleAlert } from "lucide-react";
+import { Clock, ListChecks, Play, TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Checklist } from "@/components/checklist";
 import { CourseNav } from "@/components/course-nav";
+import { Flower } from "@/components/flower";
+import { PageToc } from "@/components/page-toc";
+import { Photo } from "@/components/photo";
 import { Quiz } from "@/components/quiz";
 import { Cites, Rich } from "@/components/rich";
 import { VideoPlayer } from "@/components/video-player";
@@ -11,6 +14,7 @@ import { LESSONS, findLesson } from "@/content";
 import { SOURCES, type SourceId } from "@/content/sources";
 import type { Lesson } from "@/content/types";
 import videoData from "@/content/videos.json";
+import { lessonPhoto } from "@/lib/lesson-photos";
 import { OUTLINE } from "@/lib/outline";
 
 const VIDEOS: Record<string, { title: string; channel: string; seconds: number; lang?: string }> = videoData;
@@ -38,7 +42,7 @@ const SECTIONS = [
   ["ideas", "Key ideas"],
   ["ethiopia", "On the Ethiopian table"],
   ["watch", "Watch"],
-  ["do", "Do it"],
+  ["do", "Your task"],
   ["quiz", "Check yourself"],
   ["finish", "Finish the lesson"],
   ["references", "References"],
@@ -52,26 +56,31 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
   const next = LESSONS[index + 1]?.lesson;
   const refs = referenceOrder(l);
   const nav = <CourseNav outline={OUTLINE} current={slug} />;
-  const h2 = "mb-5 text-2xl sm:text-3xl";
+  const h2 = "title-md mb-6";
+  const [lead, ...rest] = l.model;
 
   return (
-    <div data-stage={stageIndex} className="mx-auto grid max-w-7xl gap-x-12 px-4 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_12rem]">
+    <div className="wrap grid gap-x-12 lg:grid-cols-[16.5rem_minmax(0,1fr)] xl:grid-cols-[16.5rem_minmax(0,1fr)_11rem] xl:gap-x-16">
       <aside className="hidden lg:block">
-        <nav aria-label="Lessons" className="sticky top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto py-8 pr-2">{nav}</nav>
+        <nav aria-label="Lessons" className="sticky top-16 -ml-2 max-h-[calc(100dvh-4rem)] overflow-y-auto py-8 pr-1">{nav}</nav>
       </aside>
-      <details className="mt-4 rounded-lg border px-4 lg:hidden">
-        <summary className="flex min-h-11 items-center font-semibold">All lessons</summary>
-        <nav aria-label="Lessons">{nav}</nav>
+      <details className="panel mt-4 px-3 lg:hidden">
+        <summary className="flex min-h-11 items-center px-2 font-medium">All lessons</summary>
+        <nav aria-label="Lessons" className="pb-3">{nav}</nav>
       </details>
 
-      <article className="max-w-[46rem] min-w-0 pt-8 text-[1.075rem] lg:pt-12 [&>section]:mt-16">
+      <article className="max-w-[45rem] min-w-0 pt-8 text-[1.0625rem] leading-[1.7] [&>section]:mt-16 lg:[&>section]:mt-20">
         <header>
-          <h1 className="text-4xl font-extrabold sm:text-5xl">{l.title}</h1>
-          <p lang="am" className="text-dye mt-3 text-xl font-semibold">{l.am}</p>
-          <p className="mt-4 text-xl">{l.summary}</p>
-          <p className="text-soft mt-3">
-            Lesson {number} of {LESSONS.length}, in {stage.title}. About {l.hours} hours with videos and practice.
-          </p>
+          <Photo id={lessonPhoto(slug, stageIndex)} eager decorative className="aspect-[2/1] w-full sm:aspect-[5/2]" />
+          <p className="text-muted mt-8 text-[0.9375rem]">Lesson {number} of {LESSONS.length} in {stage.title}</p>
+          <h1 className="title-lg mt-2">{l.title}</h1>
+          <p lang="am" className="text-leaf mt-3 text-lg">{l.am}</p>
+          <p className="text-soft mt-4 text-xl leading-normal">{l.summary}</p>
+          <ul className="text-soft mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+            <li className="flex items-center gap-2"><Clock className="text-muted size-4" strokeWidth={1.75} aria-hidden />About {l.hours} hours</li>
+            <li className="flex items-center gap-2"><Play className="text-muted size-4" strokeWidth={1.75} aria-hidden />{l.videos.length} videos</li>
+            <li className="flex items-center gap-2"><ListChecks className="text-muted size-4" strokeWidth={1.75} aria-hidden />{l.quiz.length} questions</li>
+          </ul>
         </header>
 
         <section id="why">
@@ -79,36 +88,37 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           <p>{l.why}</p>
         </section>
 
-        <section id="picture" className="bg-dye-wash rounded-xl p-5 sm:p-7">
+        <section id="picture">
           <h2 className={h2}>The picture to hold</h2>
-          <div className="grid gap-3">
-            {l.model.map((m) => <p key={m}><Rich text={m} /></p>)}
+          <p className="text-[1.375rem] leading-normal"><Rich text={lead} /></p>
+          <div className="text-soft mt-5 grid gap-4">
+            {rest.map((m) => <p key={m}><Rich text={m} /></p>)}
           </div>
         </section>
 
         <section id="ideas">
           <h2 className={h2}>Key ideas</h2>
-          <dl>
+          <dl className="border-b">
             {l.concepts.map((c) => (
-              <div key={c.title} className="grid gap-x-8 gap-y-1 border-t py-5 sm:grid-cols-[11rem_1fr]">
-                <dt className="font-bold">{c.title}</dt>
-                <dd><Rich text={c.text} /><Cites ids={c.s} order={refs} /></dd>
+              <div key={c.title} className="grid gap-x-8 gap-y-1.5 border-t py-5 sm:grid-cols-[10.5rem_1fr]">
+                <dt className="leading-normal font-medium">{c.title}</dt>
+                <dd className="text-soft"><Rich text={c.text} /><Cites ids={c.s} order={refs} /></dd>
               </div>
             ))}
           </dl>
           {l.table && (
-            <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={l.table.caption}>
-              <table className="w-full min-w-[30rem] text-left text-base tabular-nums">
-                <caption className="mb-3 text-left font-bold">
+            <div className="panel mt-10 overflow-x-auto" tabIndex={0} role="region" aria-label={l.table.caption}>
+              <table className="w-full min-w-[32rem] text-left text-[0.9375rem] tabular-nums">
+                <caption className="px-5 pt-5 pb-3 text-left text-base font-medium">
                   {l.table.caption}<Cites ids={l.table.s} order={refs} />
                 </caption>
                 <thead>
-                  <tr>{l.table.head.map((h) => <th key={h} scope="col" className="border-b-2 border-ink py-2 pr-4">{h}</th>)}</tr>
+                  <tr>{l.table.head.map((h) => <th key={h} scope="col" className="text-muted border-b py-2.5 pr-4 font-normal first:pl-5 last:pr-5">{h}</th>)}</tr>
                 </thead>
                 <tbody>
                   {l.table.rows.map((r) => (
-                    <tr key={r[0]} className="border-b">
-                      {r.map((c, i) => i === 0 ? <th key={i} scope="row" className="py-2.5 pr-4 font-semibold">{c}</th> : <td key={i} className="py-2.5 pr-4">{c}</td>)}
+                    <tr key={r[0]} className="border-b last:border-b-0">
+                      {r.map((c, i) => i === 0 ? <th key={i} scope="row" className="py-3 pr-4 pl-5 font-medium">{c}</th> : <td key={i} className="text-soft py-3 pr-4 last:pr-5">{c}</td>)}
                     </tr>
                   ))}
                 </tbody>
@@ -117,37 +127,44 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           )}
         </section>
 
-        <section id="ethiopia">
-          <h2 className={h2}>On the Ethiopian table</h2>
-          <ul className="marker:text-dye grid list-disc gap-4 pl-5">
+        <section id="ethiopia" className="bg-leaf-wash rounded-2xl p-6 sm:p-8">
+          <div className="mb-6 flex items-center gap-3">
+            <Flower filled={Array(6).fill(true)} className="size-9 shrink-0" />
+            <h2 className="title-md">On the Ethiopian table</h2>
+          </div>
+          <ul className="grid gap-5">
             {l.ethiopia.map((e) => <li key={e.text}><Rich text={e.text} /><Cites ids={e.s} order={refs} /></li>)}
           </ul>
         </section>
 
         {l.care && (
-          <section className="flex gap-4 rounded-xl border-2 border-[var(--d6)] p-5 sm:p-6">
-            <TriangleAlert className="mt-1 size-6 shrink-0 text-[var(--d6)]" aria-hidden />
+          <section className="panel flex gap-4 p-6">
+            <TriangleAlert className="text-bad mt-1 size-5 shrink-0" strokeWidth={1.75} aria-hidden />
             <div>
-              <h2 className="text-xl">Stay safe</h2>
-              <p className="mt-2">{l.care}</p>
+              <h2 className="text-lg">Stay safe</h2>
+              <p className="text-soft mt-1.5">{l.care}</p>
             </div>
           </section>
         )}
 
         <section id="watch">
           <h2 className={h2}>Watch</h2>
-          <ol>
+          <ol className="grid gap-10">
             {l.videos.map((v, i) => {
               const m = VIDEOS[v.id];
-              return <VideoPlayer key={v.id} id={v.id} title={m.title} channel={m.channel} seconds={m.seconds} amharic={m.lang === "am"} note={v.note} order={i + 1} />;
+              return <VideoPlayer key={v.id} id={v.id} title={m.title} channel={m.channel} seconds={m.seconds} amharic={m.lang === "am"} note={v.note} featured={i === 0} />;
             })}
           </ol>
         </section>
 
         <section id="do">
-          <h2 className={h2}>Do it: {l.practice.title.charAt(0).toLowerCase() + l.practice.title.slice(1)}</h2>
-          <ol className="marker:text-dye grid list-decimal gap-3 pl-6 marker:font-bold">
-            {l.practice.steps.map((s) => <li key={s} className="pl-1">{s}</li>)}
+          <h2 className={h2}>{l.practice.title}</h2>
+          <ol className="border-b">
+            {l.practice.steps.map((s, i) => (
+              <li key={s} className="grid grid-cols-[2rem_1fr] border-t py-4">
+                <span aria-hidden className="text-leaf font-medium tabular-nums">{i + 1}</span>{s}
+              </li>
+            ))}
           </ol>
         </section>
 
@@ -163,12 +180,12 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
 
         <section id="references">
           <h2 className={h2}>References</h2>
-          <ol className="grid list-decimal gap-2 pl-7 text-base">
+          <ol className="text-soft marker:text-muted grid list-decimal gap-2.5 pl-7 text-[0.9375rem] leading-normal">
             {refs.map((id, i) => {
               const s = SOURCES[id];
               return (
-                <li key={id} id={`ref-${i + 1}`} className="target:bg-dye-wash rounded">
-                  <a className="link" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>. {s.org}{"year" in s && `, ${s.year}`}.
+                <li key={id} id={`ref-${i + 1}`} className="target:bg-leaf-wash rounded pl-1">
+                  <a className="link text-ink" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>, {s.org}{"year" in s && `, ${s.year}`}
                 </li>
               );
             })}
@@ -177,11 +194,9 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
       </article>
 
       <aside className="hidden xl:block">
-        <nav aria-label="On this page" className="text-soft sticky top-16 py-12 text-[0.95rem]">
-          <p className="text-ink mb-2 font-semibold">On this page</p>
-          <ul>
-            {SECTIONS.map(([id, name]) => <li key={id}><a href={`#${id}`} className="hover:text-ink block py-1">{name}</a></li>)}
-          </ul>
+        <nav aria-label="On this page" className="sticky top-16 py-9 text-[0.9375rem]">
+          <p className="mb-3 font-medium">On this page</p>
+          <PageToc sections={SECTIONS} />
         </nav>
       </aside>
     </div>

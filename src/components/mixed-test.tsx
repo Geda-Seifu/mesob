@@ -43,7 +43,7 @@ export function MixedTest() {
   return (
     <div>
       {last && <p className="mb-4 text-lg">Your last score: <strong>{last.score} of {last.total}</strong>.</p>}
-      <button type="button" className="btn text-lg" disabled={state === "loading"} onClick={start}>{state === "loading" ? "Preparing" : "Start the test"}</button>
+      <button type="button" className="btn min-h-12 px-5" disabled={state === "loading"} onClick={start}>{state === "loading" ? "Preparing" : "Start the test"}</button>
       {state === "failed" && <p role="alert" className="mt-3">The questions couldn&apos;t load. Check your connection and try again.</p>}
     </div>
   );
