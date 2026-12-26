@@ -16,6 +16,7 @@ import { LESSONS, findLesson } from "@/content";
 import { PHASES } from "@/content/cycle";
 import type { SourceId } from "@/content/sources";
 import type { Lesson } from "@/content/types";
+import { CONDITIONS } from "@/content/facts";
 import videoData from "@/content/videos.json";
 import { lessonPhoto } from "@/lib/lesson-photos";
 import { OUTLINE } from "@/lib/outline";
@@ -57,6 +58,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
   const { lesson: l, stage, stageIndex, number } = LESSONS[index];
   const next = LESSONS[index + 1]?.lesson;
   const refs = referenceOrder(l);
+  const condition = CONDITIONS.find((c) => c.lessons.includes(slug) && stage.id === LESSONS[findLesson("diabetes")].stage.id);
   const nav = <CourseNav outline={OUTLINE} current={slug} />;
   const h2 = "title-md mb-6";
   const [lead, ...rest] = l.model;
@@ -138,6 +140,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           <ul className="grid gap-5">
             {l.ethiopia.map((e) => <li key={e.text}><Rich text={e.text} /><Cites ids={e.s} order={refs} /></li>)}
           </ul>
+          {condition && <p className="mt-6"><Link href={`/facts/${condition.slug}`} className="btn btn-quiet">Numbers, studies and open questions</Link></p>}
           {slug === "weight-management" && (
             <p className="mt-6 flex flex-wrap gap-3">
               <Link href="/weight/lose" className="btn">Guide to losing</Link>

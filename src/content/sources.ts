@@ -208,6 +208,19 @@ export const SOURCES = define({
 
   // Weight guide
   "usda-sr": { title: "FoodData Central, SR Legacy food composition database", org: "US Department of Agriculture", year: "2018", url: "https://fdc.nal.usda.gov/download-datasets/", kind: "reference" },
+  // Condition facts
+  "niddk-dx": { title: "Diabetes tests and diagnosis", org: "NIDDK, NIH", url: niddk("diabetes/overview/tests-diagnosis"), kind: "reference" },
+  "who-hb-women": { title: "Anaemia in women of reproductive age: indicator definition", org: "World Health Organization", url: "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4552", kind: "reference" },
+  "fibre-diabetes": { title: "Dietary fibre and whole grains in diabetes management: meta-analyses", org: "PLoS Med", year: "2020", url: pm(32142510), kind: "study" },
+  "direct-trial": { title: "Primary care-led weight management for remission of type 2 diabetes (DiRECT)", org: "Lancet", year: "2018", url: pm(29221645), kind: "study" },
+  "et-htn": { title: "Prevalence of hypertension and its determinants in Ethiopia: meta-analysis", org: "PLoS One", year: "2020", url: pm(33382819), kind: "study" },
+  "et-htn-control": { title: "Prevalence of uncontrolled hypertension in Ethiopia: meta-analysis", org: "Front Cardiovasc Med", year: "2024", url: pm(38660480), kind: "study" },
+  "sodium-dose": { title: "Blood pressure effects of sodium reduction: dose-response meta-analysis", org: "Circulation", year: "2021", url: pm(33586450), kind: "study" },
+  "potassium-bp": { title: "Effect of increased potassium intake on cardiovascular risk factors and disease", org: "BMJ", year: "2013", url: pm(23558164), kind: "study" },
+  "ssass": { title: "Effect of salt substitution on cardiovascular events and death (SSaSS)", org: "New England Journal of Medicine", year: "2021", url: pm(34459569), kind: "study" },
+  "khat-htn": { title: "Khat chewing and the risk of hypertension: systematic review and meta-analysis", org: "BMC Cardiovasc Disord", year: "2025", url: pm(41120981), kind: "study" },
+  "et-anaemia-trend": { title: "Trend and factors associated with anaemia among women in Ethiopia, 2005-2016", org: "PLoS One", year: "2023", url: pm(36689422), kind: "study" },
+  "iron-alternate-rct": { title: "Alternate day versus consecutive day oral iron in iron-depleted women: randomised trial", org: "EClinicalMedicine", year: "2023", url: pm(38021373), kind: "study" },
   "hand-portions": { title: "Accuracy of hands v. household measures as portion size estimation aids", org: "J Nutr Sci", year: "2016", url: pm(27547392), kind: "study" },
   "fda-dv": { title: "Daily Value on the nutrition and supplement facts labels", org: "US FDA", url: "https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels", kind: "reference" },
   "nhs-gain": { title: "Healthy ways to gain weight", org: "NHS", url: "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/", kind: "reference" },

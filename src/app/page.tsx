@@ -33,6 +33,7 @@ const FACTS = [
 ] as const;
 
 const TOOLS = [
+  ["/facts", "Condition facts", "Diabetes, blood pressure and anaemia: numbers, studies and open questions"],
   ["/recipes", "Recipes", `${RECIPES.length} dishes, each with a lighter and a richer version`],
   ["/foods", "Food table", `Energy, protein and minerals in ${FOODS.length} foods`],
   ["/plate", "Plate checker", "See which food groups your meal is missing"],

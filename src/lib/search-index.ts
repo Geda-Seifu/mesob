@@ -1,4 +1,5 @@
 import { LESSONS } from "@/content";
+import { CONDITIONS } from "@/content/facts";
 import { RECIPES } from "@/content/recipes";
 import { DORM, GOALS } from "@/content/weight";
 import { FOODS } from "@/lib/foods";
@@ -24,6 +25,11 @@ const GUIDE_ENTRIES = [
   ...DORM.faq.map((f) => ({ href: "/weight/dorm#faq", title: "Student and dorm food", am: "", section: f.q, text: plain(f.a) })),
 ];
 
+const FACT_ENTRIES = CONDITIONS.flatMap((c) => [
+  { href: `/facts/${c.slug}`, title: `${c.title}: facts`, am: c.am, section: `${c.title}: facts`, text: `${c.define.text} ${plain(c.ethiopia.map((x) => x.text).join(" "))}` },
+  ...c.open.map((o) => ({ href: `/facts/${c.slug}#open`, title: `${c.title}: facts`, am: "", section: o.q, text: o.why })),
+]);
+
 const RECIPE_ENTRIES = RECIPES.map((r) => ({ href: `/recipes/${r.slug}`, title: "Recipes", am: r.am, section: r.name, text: `${r.line}. ${r.tip}` }));
 
 const FOOD_ENTRIES = FOODS.map((f) => ({
@@ -31,4 +37,4 @@ const FOOD_ENTRIES = FOODS.map((f) => ({
   text: `${Math.round(f.per100.kcal ?? 0)} kcal and ${f.per100.protein} g protein in 100 g`,
 }));
 
-export const SEARCH_INDEX = [...LESSON_ENTRIES, ...RECIPE_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];
+export const SEARCH_INDEX = [...LESSON_ENTRIES, ...FACT_ENTRIES, ...RECIPE_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];

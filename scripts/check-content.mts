@@ -9,6 +9,7 @@ import { SOURCES } from "../src/content/sources.ts";
 import { PHASES } from "../src/content/cycle.ts";
 import type { Stage } from "../src/content/types.ts";
 import { DORM, GOALS } from "../src/content/weight.ts";
+import { CONDITIONS } from "../src/content/facts.ts";
 import { RECIPES } from "../src/content/recipes.ts";
 import { FOODS, type Item, getFood, isPlant, measure, totals } from "../src/lib/foods.ts";
 import { isFasting, perServing, withVersion } from "../src/lib/recipes.ts";
@@ -95,6 +96,21 @@ for (const [goal, g] of Object.entries(GOALS) as [keyof typeof RANGE, (typeof GO
 checkCited("dorm", [...DORM.safety, ...DORM.faq]);
 checkFaq("dorm", DORM.faq);
 for (const m of DORM.setups.flatMap((s) => s.meals)) totals(m.items);
+// Condition pages state facts. Wording that tells the reader what to do is refused.
+const ADVICE = /\b(you|your|should|must|avoid|recommend\w*|try|never|always|ask|choose|limit your|consult|see a|talk to|stop taking)\b/i;
+for (const c of CONDITIONS) {
+  const cited = [c.define, ...c.facts, ...c.ethiopia, ...c.studied, { s: c.cutoffs.s }];
+  for (const x of cited) assert(x.s?.length, `${c.slug}: a fact without a source`);
+  checkCited(c.slug, [...cited, ...c.open]);
+  const words = [c.define.text, ...c.facts.map((x) => x.text), ...c.ethiopia.map((x) => x.text), ...c.studied.flatMap((x) => [x.text, x.study, x.limit ?? ""]), ...c.open.flatMap((x) => [x.q, x.why])];
+  for (const w of words) {
+    assert(!ADVICE.test(w), `${c.slug}: reads as advice: "${w}"`);
+    assert(w.split(" ").length <= 40, `${c.slug}: too long: "${w}"`);
+    assert.equal(w.split("**").length % 2, 1, `${c.slug}: unclosed bold`);
+  }
+  for (const r of c.cutoffs.rows) assert.equal(r.length, c.cutoffs.head.length, `${c.slug}: uneven table`);
+  for (const l of c.lessons) assert(slugs.has(l), `${c.slug}: unknown lesson ${l}`);
+}
 // Cited from the page itself rather than the content file.
 for (const id of ["usda-sr", "compendium", "fda-dv", "hand-portions"]) usedSources.add(id);
 
