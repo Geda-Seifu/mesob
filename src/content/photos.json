@@ -1,0 +1,92 @@
+{
+  "table": {
+    "alt": "A round tray of injera with shiro in the centre, ringed by lentils, beetroot, cabbage, green beans and green chillies",
+    "title": "Beyaynetu",
+    "artist": "Dawityirga",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Beyaynetu.JPG",
+    "width": 1920,
+    "height": 1440
+  },
+  "platter": {
+    "alt": "A large shared platter of injera with more than a dozen vegetable, egg and meat dishes",
+    "title": "Non-fasting Beyaynetu in Yod Abyssinia 2",
+    "artist": "Jean Rebiffé",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Non-fasting_Beyaynetu_in_Yod_Abyssinia_2.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "combo": {
+    "alt": "Injera topped with lentils, split peas, collard greens and cabbage, with rolled injera beside it",
+    "title": "Veggie combo at Fassil Restaurant",
+    "artist": "StoppedTime",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Veggie_combo_at_Fassil_Restaurant.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "stall": {
+    "alt": "A fruit and vegetable stall in Ethiopia stacked with cabbages, tomatoes, onions, avocados, pumpkins and bananas",
+    "title": "Ethiopian Fruit market",
+    "artist": "Lars",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_Fruit_market.JPG",
+    "width": 1280,
+    "height": 960
+  },
+  "fasting": {
+    "alt": "A fasting plate in Lalibela with shiro, cabbage, beetroot, rice, potato and tomato salad on injera",
+    "title": "Lalibela-Ethiopie-Fasting food",
+    "artist": "Ji-Elle",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Lalibela-Ethiopie-Fasting_food.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "basket": {
+    "alt": "A woman seen from behind carrying a basket of fruit on her head in Harar",
+    "title": "Woman with Fruit Basket - New Christian Market - Harar - Ethiopia (8752867415)",
+    "artist": "Adam Jones from Kelowna, BC, Canada",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Woman_with_Fruit_Basket_-_New_Christian_Market_-_Harar_-_Ethiopia_(8752867415).jpg",
+    "width": 1280,
+    "height": 1707
+  },
+  "run": {
+    "alt": "Women running together in the Great Ethiopian Run",
+    "title": "Womens in Great Run - Ethiopia",
+    "artist": "Teddy setegn",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Womens_in_Great_Run_-_Ethiopia.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "chickpeas": {
+    "alt": "Dried chickpeas in a ceramic bowl",
+    "title": "Ordinary chickpeas in a ceramic bowl",
+    "artist": "AlixSaz",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Ordinary_chickpeas_in_a_ceramic_bowl.jpg",
+    "width": 1280,
+    "height": 853
+  },
+  "harvest": {
+    "alt": "Farmers cutting teff by hand in a golden field in northern Ethiopia",
+    "title": "The Teff Harvest, Northern Ethiopia (3131617016)",
+    "artist": "A. Davey from Where I Live Now: Pacific Northwest",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Teff_Harvest,_Northern_Ethiopia_(3131617016).jpg",
+    "width": 1280,
+    "height": 829
+  }
+}
