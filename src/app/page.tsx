@@ -8,6 +8,7 @@ import { Flower } from "@/components/flower";
 import { Photo } from "@/components/photo";
 import { Rich } from "@/components/rich";
 import { LESSONS, findLesson } from "@/content";
+import { DISEASES } from "@/content/diseases";
 import { RECIPES } from "@/content/recipes";
 import { SOURCES } from "@/content/sources";
 import videos from "@/content/videos.json";
@@ -33,6 +34,7 @@ const FACTS = [
 ] as const;
 
 const TOOLS = [
+  ["/diseases", "Diseases", `Cause and prevention of ${DISEASES.length} illnesses, from malaria to kidney failure`],
   ["/facts", "Condition facts", "Diabetes, blood pressure and anaemia: numbers, studies and open questions"],
   ["/recipes", "Recipes", `${RECIPES.length} dishes, each with a lighter and a richer version`],
   ["/foods", "Food table", `Energy, protein and minerals in ${FOODS.length} foods`],

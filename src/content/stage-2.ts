@@ -74,7 +74,7 @@ export const nutrients: Stage = {
         { title: "Blood glucose control", text: "Insulin moves glucose into cells after a meal. Glucagon releases stored glucose between meals. In diabetes this control fails.", s: ["text-anatomy"] },
       ],
       ethiopia: [
-        { text: "A small experiment in young Ethiopian adults measured a GI of 36 for teff injera, 46 for white wheat bread and 97 for corn injera. Encouraging for teff, but it is one small study, and portion size still decides how much glucose you get.", s: ["et-gi"] },
+        { text: "An experiment in 10 young Ethiopian adults measured a GI of 36 for teff injera, 46 for white wheat bread and 97 for corn injera. Encouraging for teff, but it is one small study, and portion size still decides how much glucose you get.", s: ["et-gi"] },
         { text: "The Ethiopian guidelines set a tighter limit than WHO: under 30 g of sugar, sweets and soft drinks a day. Three teaspoons in each of three cups of buna or tea is already about 36 g.", s: ["et-fbdg"] },
         { text: "Kolo, kinche, genfo and beso made from whole barley or wheat keep the bran, and with it the fibre." },
       ],

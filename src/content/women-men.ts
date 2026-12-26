@@ -178,7 +178,7 @@ export const womenMen: Stage = {
         { title: "Endometriosis", text: "Tissue like the womb lining grows elsewhere. It affects about 10% of women. No diet cures it, and it needs proper diagnosis and pain care.", s: ["who-endometriosis"] },
       ],
       ethiopia: [
-        { text: "At Wolkite University, 37.9% of 591 students had premenstrual syndrome, most often with cramps, low mood and fatigue.", s: ["et-pms"] },
+        { text: "At Wolkite University, 37.9% of 591 students had premenstrual syndrome. Cramps, low mood and fatigue were the commonest complaints. Other Ethiopian surveys range from 18% to 86%, because each uses its own test.", s: ["et-pms"] },
         { text: "Estimates of heavy menstrual bleeding in Africa run from 10% to 30%, and it is under-reported.", s: ["africa-hmb"] },
         { text: "PCOS gebeta: half gomen, salad or fosolia, a quarter thick shiro, egg or fish, a quarter teff injera. Then a walk." },
       ],
@@ -191,9 +191,9 @@ export const womenMen: Stage = {
         { q: "Why do some sites say PMOS?", a: "PCOS is being renamed polyendocrine metabolic ovarian syndrome, because ovarian cysts aren't the main problem. It is the same condition.", s: ["nhs-missed"] },
       ],
       expert: [
-        { title: "Insulin and androgens", text: "High insulin pushes the ovary to make testosterone and lowers SHBG in the liver, so more of it is free. That is the reason metformin and exercise can help cycles.", s: ["pcos-guideline"] },
+        { title: "Insulin resistance", text: "It is part of how PCOS works, whatever the body weight, but routine insulin blood tests are too inaccurate to measure it. Metformin mainly improves glucose, blood fats and weight.", s: ["pcos-guideline"] },
         { title: "How big is the effect?", text: "In trials, lifestyle programmes for PCOS reduced weight by only about 1.7 kg on average, with low-certainty evidence. Promise better health, not a transformation.", s: ["pcos-lifestyle"] },
-        { title: "PMS trials need a placebo", text: "A 30% fall on placebo shows why testimonials mislead. B6, calcium and zinc show the most consistent benefit for mood, in small studies.", s: ["pms-calcium", "pms-nutrition"] },
+        { title: "PMS trials need a placebo", text: "A 30% fall on placebo shows why testimonials mislead. B6, calcium and zinc show the most consistent benefit for mood, but only 1 of 32 studies was at low risk of bias. Long use of B6 above 100 mg a day has been linked to nerve damage.", s: ["pms-calcium", "pms-nutrition"] },
         { title: "Anaemia before surgery or pregnancy", text: "Correct iron early. Tablets need about three months to refill stores, and intravenous iron is the option when time or tolerance is short." },
       ],
       videos: [

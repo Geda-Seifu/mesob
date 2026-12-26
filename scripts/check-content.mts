@@ -10,6 +10,7 @@ import { PHASES } from "../src/content/cycle.ts";
 import type { Stage } from "../src/content/types.ts";
 import { DORM, GOALS } from "../src/content/weight.ts";
 import { CONDITIONS } from "../src/content/facts.ts";
+import { DISEASES, DISEASE_GROUPS } from "../src/content/diseases.ts";
 import { RECIPES } from "../src/content/recipes.ts";
 import { FOODS, type Item, getFood, isPlant, measure, totals } from "../src/lib/foods.ts";
 import { isFasting, perServing, withVersion } from "../src/lib/recipes.ts";
@@ -111,6 +112,19 @@ for (const c of CONDITIONS) {
   for (const r of c.cutoffs.rows) assert.equal(r.length, c.cutoffs.head.length, `${c.slug}: uneven table`);
   for (const l of c.lessons) assert(slugs.has(l), `${c.slug}: unknown lesson ${l}`);
 }
+// Diseases: one short line each for cause and prevention, sourced, and no orders to the reader.
+assert.equal(new Set(DISEASES.map((d) => d.id)).size, DISEASES.length, "repeated disease");
+for (const d of DISEASES) {
+  const extra = [d.rise, d.ethiopia, d.black].filter((x) => x !== undefined);
+  assert(d.s.length && extra.every((x) => x.s?.length), `${d.id}: a claim without a source`);
+  checkCited(d.id, [d, ...extra]);
+  for (const w of [d.what, d.cause, d.prevent, ...extra.map((x) => x.text)]) {
+    assert(!ADVICE.test(w), `${d.id}: reads as advice: "${w}"`);
+    assert(w.split(" ").length <= 35, `${d.id}: too long: "${w}"`);
+    assert(!w.includes("**"), `${d.id}: bold isn't shown here`);
+  }
+  assert(d.what.split(" ").length <= 12 && !d.what.endsWith("."), `${d.id}: the row line is up to twelve words, without a period`);
+}
 // Cited from the page itself rather than the content file.
 for (const id of ["usda-sr", "compendium", "fda-dv", "hand-portions"]) usedSources.add(id);
 
@@ -155,7 +169,7 @@ assert.equal(weightPlan("lose", 120, 160, 2000, 1.4).protein[0].toFixed(1), "76.
 assert.deepEqual(groupsCovered(new Set(["Injera", "Shiro", "Cooking oil", "Gomen"])), ["grain", "legume", "produce", "fat"]);
 
 const unused = Object.keys(SOURCES).filter((id) => !usedSources.has(id) && !id.startsWith("cur-"));
-console.log(`${lessons.length} lessons, ${RECIPES.length} recipes, ${FOODS.length} foods, ${questions.size} questions, ${usedVideos.size} videos, ${usedSources.size} sources cited. All references resolve.`);
+console.log(`${lessons.length} lessons, ${RECIPES.length} recipes, ${FOODS.length} foods, ${questions.size} questions, ${usedVideos.size} videos, ${DISEASES.length} diseases in ${DISEASE_GROUPS.length} groups, ${usedSources.size} sources cited. All references resolve.`);
 if (unused.length) console.log(`Not cited yet: ${unused.join(", ")}`);
 
 if (process.argv.includes("--links")) {

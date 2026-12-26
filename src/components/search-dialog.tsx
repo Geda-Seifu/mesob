@@ -92,7 +92,14 @@ export function SearchDialog() {
               <li key={`${r.href}-${r.section}`}>
                 <Link
                   href={r.href}
-                  onClick={() => ref.current?.close()}
+                  onClick={(e) => {
+                    ref.current?.close();
+                    // The router changes a hash silently; the browser tells the page, which opens the entry.
+                    const [path, hash] = r.href.split("#");
+                    if (!hash || location.pathname !== path) return;
+                    e.preventDefault();
+                    location.hash = hash;
+                  }}
                   className="row focus-visible:bg-raised block px-3 py-2.5"
                 >
                   <span className="font-medium">{r.section}</span>

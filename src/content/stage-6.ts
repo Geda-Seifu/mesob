@@ -199,7 +199,7 @@ export const clinical: Stage = {
         { title: "Chronic kidney disease", text: "Sodium is limited, and potassium, phosphorus and protein are adjusted to blood results. Too little protein causes malnutrition, so the plan must be personal and guided by a professional.", s: ["niddk-ckd"] },
       ],
       ethiopia: [
-        { text: "A meta-analysis found that more than half of Ethiopians studied carried H. pylori. Not washing hands after the toilet raised the odds by 80%.", s: ["et-hpylori"] },
+        { text: "A meta-analysis found that 52% of Ethiopians studied carried H. pylori, mostly people at clinics. In the newest studies it was 43%. Not washing hands after the toilet raised the odds by 80%.", s: ["et-hpylori"] },
         { text: "Ethiopia has several different gene variants that let adults digest milk, which reflects a long history of herding. Tolerance varies a lot between people.", s: ["et-lactase"] },
         { text: "\"Kidney cleansing\" drinks sold online are not a treatment. Some herbs damage kidneys. Healthy kidneys clean themselves." },
       ],
@@ -237,7 +237,7 @@ export const clinical: Stage = {
       ],
       concepts: [
         { title: "Fatty liver (MASLD)", text: "Fat builds up in the liver along with excess weight, diabetes or high triglycerides, without heavy drinking.", s: ["masld", "niddk-liver-diet"] },
-        { title: "The dose of weight loss", text: "Losing 3–5% of body weight reduces liver fat. Reducing inflammation and scarring may need 7–10%. Exercise helps even without weight loss.", s: ["niddk-liver-treat"] },
+        { title: "The dose of weight loss", text: "Losing about 5% of body weight reduces liver fat, 7–10% calms inflammation, and scarring needs 10% or more. Exercise lowers liver fat even without weight loss.", s: ["masld", "niddk-liver-treat"] },
         { title: "What to change", text: "Sweet drinks and sugar first, then alcohol, refined starch and saturated fat. Add vegetables, legumes and fish.", s: ["niddk-liver-diet", "masld"] },
         { title: "Weight and cancer", text: "There is strong evidence that excess body fat raises the risk of many cancers, including bowel, liver, womb and postmenopausal breast cancer.", s: ["wcrf-weight"] },
         { title: "Meat", text: "Processed meat is a proven cause of bowel cancer (Group 1), and red meat a probable one (2A). Keep red meat to about 350–500 g cooked a week.", s: ["who-meat", "wcrf-meat"] },
@@ -254,7 +254,7 @@ export const clinical: Stage = {
         { q: "What should someone eat during cancer treatment?", a: "Enough energy and protein, in small frequent meals, and safe cooked food. Restrictive cures cause harm. Ask the hospital's dietitian." },
       ],
       expert: [
-        { title: "Where liver fat comes from", text: "Mostly from fatty acids released by insulin-resistant fat tissue, then from fat the liver makes out of sugar, then from food. All three point to the same treatment.", s: ["masld"] },
+        { title: "Where liver fat comes from", text: "Body fat that no longer responds well to insulin releases fatty acids, and the liver stores them. Added sugar, above all in sweet drinks, raises liver fat too.", s: ["masld"] },
         { title: "FIB-4", text: "A score from age, AST, ALT and platelets that sorts out who may have scarring and needs a scan. Normal liver enzymes don't rule out disease.", s: ["masld"] },
         { title: "Hazard and risk", text: "IARC grades hazard: can it cause cancer? Risk asks how much, at what dose. Mixing the two is the commonest error in cancer headlines.", s: ["who-meat"] },
         { title: "Supplements can backfire", text: "High-dose beta-carotene raised lung cancer in smokers. Food patterns prevent; pills haven't.", s: ["lpi-carotenoids"] },
@@ -280,7 +280,7 @@ export const clinical: Stage = {
       concepts: [
         { title: "TB and hunger", text: "Undernutrition is one of the main risk factors for TB, and TB causes wasting.", s: ["who-tb"] },
         { title: "Food prevents TB", text: "In a large Indian trial, food baskets and vitamins for household contacts cut new TB by 39%. About 30 households had to be helped to prevent one case.", s: ["tb-rations"] },
-        { title: "HIV", text: "Around 24% of adults on treatment in sub-Saharan Africa were undernourished. Early treatment, food and weight checks go together.", s: ["hiv-under"] },
+        { title: "HIV", text: "Around 24% of adults on treatment in sub-Saharan Africa were undernourished, and 26% in the Ethiopian studies. Early treatment, food and weight checks go together.", s: ["hiv-under"] },
         { title: "Eating when ill", text: "Small meals every 2–3 hours, soft and energy-dense. Drink between meals and not before them." },
         { title: "Food safety", text: "With low immunity avoid raw meat, raw milk and unwashed salad.", s: ["who-foodsafety"] },
       ],

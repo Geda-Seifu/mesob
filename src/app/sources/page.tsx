@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { PageHead } from "@/components/page-head";
 import photos from "@/content/photos.json";
-import { SOURCES, type Source, type SourceKind } from "@/content/sources";
+import { READ_IN_FULL, SOURCES, type Source, type SourceId, type SourceKind } from "@/content/sources";
 
 export const metadata: Metadata = { title: "Sources" };
 
@@ -15,20 +15,23 @@ const GROUPS: [SourceKind, string][] = [
 ];
 
 export default function Page() {
-  const all: Source[] = Object.values(SOURCES);
+  const all = Object.entries(SOURCES) as [SourceId, Source][];
+  const studies = all.filter(([, s]) => s.kind === "study");
+  const read = studies.filter(([id]) => READ_IN_FULL.has(id)).length;
   return (
     <div className="wrap [&>section]:max-w-4xl">
       <PageHead title="Sources">
-        <p>All {all.length} references behind the lessons and the weight guide. On each page, the numbers in brackets lead to the exact ones used.</p>
+        <p>All {all.length} references behind the lessons, guides, facts and diseases. On each page, the numbers in brackets lead to the exact ones used.</p>
       </PageHead>
       {GROUPS.map(([kind, name]) => (
         <section key={kind} className="mb-12">
           <h2 className="mb-4 title-md">{name}</h2>
+          {kind === "study" && <p className="text-soft mb-4 max-w-[60ch]">{read} of these {studies.length} were read in full and are marked. The others were read in part or checked against their published summary, mostly because the full paper isn&apos;t free.</p>}
           <ul>
-            {all.filter((s) => s.kind === kind).map((s) => (
+            {all.filter(([, s]) => s.kind === kind).map(([id, s]) => (
               <li key={s.url} className="border-t py-3">
                 <a className="link font-medium" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
-                <span className="text-soft block">{s.org}{s.year && `, ${s.year}`}</span>
+                <span className="text-soft block">{s.org}{s.year && `, ${s.year}`}{READ_IN_FULL.has(id) && ". Read in full"}</span>
               </li>
             ))}
           </ul>

@@ -27,7 +27,7 @@ export const foundations: Stage = {
       ],
       ethiopia: [
         { text: "In the 2019 national survey, 37% of children under five were stunted and 7% were wasted. Rural children were stunted more often than urban children (40% against 26%).", s: ["et-dhs"] },
-        { text: "At the same time, in the 2015 national STEPS survey, metabolic syndrome was more common in women (8.6%) than men (1.8%), and city living was linked to raised blood pressure and diabetes. That is the double burden inside one country.", s: ["et-steps"] },
+        { text: "At the same time, in the 2015 national STEPS survey, metabolic syndrome was more common in women (8.6%) than men (1.8%), and raised blood pressure was more common in cities (20%) than in rural areas (15%). That is the double burden inside one country.", s: ["et-steps"] },
       ],
       faq: [
         { q: "What is a healthy diet, in one sentence?", a: "Enough food, from many groups, mostly plants and whole foods, with little salt, sugar and saturated fat, and safe to eat.", s: ["who-diet"] },
@@ -74,7 +74,7 @@ export const foundations: Stage = {
         { q: "Do I need detox teas or colon cleanses?", a: "No. The liver and kidneys clear waste, and the bowel empties itself. Cleanses can cause diarrhoea and salt loss." },
         { q: "Does drinking water with food weaken digestion?", a: "No. The stomach adjusts its acid. Water with a meal is fine." },
         { q: "Why do beans give me gas?", a: "Your gut bacteria ferment sugars you can't digest. Soak, throw away the water, cook until soft and increase portions slowly.", s: ["text-hawaii"] },
-        { q: "Are fermented foods good for the gut?", a: "Probably. In a 17-week trial, 18 adults eating more fermented food gained microbe variety and lowered some inflammatory markers. It was small, and injera is baked, so its microbes are dead.", s: ["fermented-trial"] },
+        { q: "Are fermented foods good for the gut?", a: "Perhaps. In a 17-week trial, 18 adults eating about six servings a day gained microbe variety, and some inflammatory markers fell. But the main immune result it set out to measure did not change, and no group kept its usual diet. Injera wasn't tested, and baking kills its microbes.", s: ["fermented-trial"] },
       ],
       expert: [
         { title: "Hormones run the gut", text: "Gastrin starts acid. Secretin brings bicarbonate. Cholecystokinin releases bile and enzymes and signals fullness. GLP-1 slows emptying and raises insulin, which is what the newer obesity medicines copy.", s: ["text-anatomy"] },
@@ -152,7 +152,7 @@ export const foundations: Stage = {
         { title: "Warning signs", text: "One food that cures many diseases, a secret doctors hide, before-and-after stories, \"detox\", a cure sold by the person telling you about it, or a claim resting on one small study." },
       ],
       ethiopia: [
-        { text: "Practise on a real example. A 2023 study reported that Ethiopian Orthodox fasting lowered weight. It followed people before and after, without randomising them, so changes in activity or season could play a part. The average loss was also under 1 kg.", s: ["et-fast-adults"] },
+        { text: "Practise on a real example. A 2023 study reported that Ethiopian Orthodox fasting lowered weight. It compared 55 people who fasted with 55 who didn't, without randomising them, so other differences could play a part. The fasters lost under 1 kg, and their share of body fat rose slightly.", s: ["et-fast-adults"] },
         { text: "Much research on food comes from rich countries. Before applying a result here, ask whether the food, the usual diet and the health problems are similar." },
       ],
       faq: [

@@ -107,7 +107,7 @@ export const table: Stage = {
       ethiopia: [
         { text: "**Guaya (grass pea) needs respect.** Eating it as a main food for months can cause neurolathyrism, a permanent weakness of the legs. In one study in Estie, boiled and roasted grass pea carried high risk while the shiro form did not.", s: ["et-grasspea"] },
         { text: "Another study linked the disease to eating grass pea alone, eating the immature seeds, and mixing it with too little cereal. In hard times, mixing it with other grains and legumes matters.", s: ["et-grasspea-23"] },
-        { text: "Red pepper, groundnut and maize are the Ethiopian foods most studied for **aflatoxin**, a mould poison that harms the liver. Buy dry, store dry, and throw out anything mouldy. Cooking doesn't destroy it reliably.", s: ["et-aflatoxin", "who-mycotoxins"] },
+        { text: "Milk, groundnut, red pepper and maize are the Ethiopian foods most studied for **aflatoxin**, a mould poison that harms the liver. Buy dry, store dry, and throw out anything mouldy. Cooking doesn't destroy it reliably.", s: ["et-aflatoxin", "who-mycotoxins"] },
       ],
       faq: [
         { q: "Is shiro a good source of protein?", a: "Yes when thick. A thin shiro is mostly water and oil. More flour or added lentils fixes it." },
@@ -180,13 +180,13 @@ export const table: Stage = {
       ],
       concepts: [
         { title: "What the evidence says", text: "A systematic review found that Orthodox fasting lowers total and LDL cholesterol. Its effect on weight and blood sugar was unclear, and possible shortfalls in vitamin D, B12 and calcium need more study.", s: ["fasting-review"] },
-        { title: "Weight and muscle", text: "In a study of healthy Ethiopian adults, weight fell by about half a kilogram over the fasts. Fat-free mass fell too, which is a reason to protect protein and stay active.", s: ["et-fast-adults"] },
+        { title: "Weight and muscle", text: "In a study of healthy Ethiopian adults, weight fell by about half a kilogram over the fasts. Fat-free mass fell too while the share of body fat rose slightly, a reason to protect protein and stay active.", s: ["et-fast-adults"] },
         { title: "Protein while fasting", text: "Eat legumes twice a day, in thick shiro, misir, kik, shimbra or ful. Add nuts, sesame (selit) and telba.", s: ["et-fbdg", "usda-fdc"] },
         { title: "Who has room to skip it", text: "Religious traditions commonly allow exemptions for illness, pregnancy, breastfeeding, childhood and travel. Encourage people to ask their priest or imam as well as their doctor." },
         { title: "Diabetes and fasting", text: "People using insulin or medicines that can cause low blood sugar need a plan from their clinician before fasting. Never stop or shift medicine alone.", s: ["niddk-diabetes"] },
       ],
       ethiopia: [
-        { text: "In rural Tigray, half of fasting breastfeeding mothers were underweight. Meals per day and food variety were lower in the fasting period, though weight didn't change significantly between periods.", s: ["et-fast-mothers"] },
+        { text: "In rural Tigray, 51% of fasting breastfeeding mothers were underweight, against 25% of those who didn't fast. Meals per day and food variety were lower in the fasting period, though weight didn't change significantly between periods.", s: ["et-fast-mothers"] },
         { text: "Mothers' fasting also affected how their children aged 6–23 months were fed. **Small children should not fast**, and they need eggs and milk even when the household pot has none.", s: ["et-fast-children"] },
         { text: "A strong fasting plate: injera, thick shiro or misir, gomen with a little oil, tomato and green pepper salad, avocado, and telba or peanut." },
         { text: "Iftar and suhoor: begin with water and dates or fruit, then a proper meal with legumes and vegetables. Keep sambusa and sweets small. Don't skip suhoor." },
@@ -223,15 +223,15 @@ export const table: Stage = {
       ],
       concepts: [
         { title: "Safe amounts of caffeine", text: "For healthy adults, up to 400 mg a day, and 200 mg at one time, raises no safety concern. A 200 ml cup of filter coffee has around 90 mg, but strength varies greatly.", s: ["efsa-caffeine"] },
-        { title: "Coffee and health", text: "A large review of observational studies found that three to four cups a day was linked with lower risk of several diseases. This is association and not proof. It isn't a reason to start.", s: ["coffee-umbrella"] },
+        { title: "Coffee and health", text: "A large review of observational studies found that three to four cups a day was linked with lower risk of several diseases. This is association and not proof. It isn't a reason to start. In pregnancy, coffee was linked with lower birth weight and pregnancy loss. Boiled, unfiltered coffee raised cholesterol a little.", s: ["coffee-umbrella"] },
         { title: "Coffee in pregnancy", text: "WHO recommends that pregnant women who take more than 300 mg of caffeine a day cut down. The European authority uses 200 mg. Lower is the cautious choice.", s: ["who-caffeine", "efsa-caffeine"] },
         { title: "Alcohol", text: "WHO is direct: no form of drinking is risk-free, and alcohol causes several cancers, including breast and liver cancer. The Ethiopian limit is two glasses a week. None in pregnancy.", s: ["who-alcohol", "et-fbdg"] },
-        { title: "Khat", text: "Reviews link chewing with loss of appetite, stomach irritation, constipation, poor sleep and heart effects, and with lower birth weight when mothers chew.", s: ["khat-review"] },
+        { title: "Khat", text: "A review of mostly observational studies links chewing with loss of appetite, stomach irritation, constipation, poor sleep and heart effects, and with lower birth weight when mothers chew.", s: ["khat-review"] },
       ],
       ethiopia: [
         { text: "Coffee inhibits iron absorption when taken with food. Hold the ceremony an hour or more after the meal, and watch the sugar: three cups with two spoons each is about 24 g.", s: ["drinks-iron", "tea-iron"] },
         { text: "Home-brewed tella, tej and araki vary widely in strength, so counting glasses can mislead. The national message includes them for that reason.", s: ["et-fbdg"] },
-        { text: "In a study of about 500 men in Addis Ababa, roughly 3 in 10 khat chewers were underweight, against about 1 in 4 of the others. A survey like this can't prove that khat was the cause.", s: ["et-khat"] },
+        { text: "In a survey of 502 men in Addis Ababa, 32% of khat chewers were underweight, against 24% of the others. That gap alone could be chance. It became clearer after adjusting for diet and family size, but a survey can't prove a cause.", s: ["et-khat"] },
       ],
       faq: [
         { q: "How many cups of buna are safe?", a: "Up to 400 mg of caffeine a day for healthy adults, roughly four small cups depending on strength. In pregnancy stay under 200 mg.", s: ["efsa-caffeine"] },

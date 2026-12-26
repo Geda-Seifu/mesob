@@ -47,11 +47,11 @@ export const CONDITIONS: Condition[] = [
     ethiopia: [
       { text: "**3.2%** of adults had diabetes in the 2015 national survey, which tested 9,141 people.", s: ["et-steps"] },
       { text: "**9.1%** had raised fasting glucose by the American definition and 3.8% by the WHO definition. The same blood samples gave both figures.", s: ["et-steps"] },
-      { text: "Older age, city life, little exercise and a larger waist were linked with diabetes.", s: ["et-steps"] },
+      { text: "Older age, a larger waist for the hips and adding salt to food were linked with diabetes. City and rural rates were the same, at 3.2%.", s: ["et-steps"] },
     ],
     studied: [
-      { text: "Teff injera had a glycemic index of 36, white wheat bread 46 and corn injera 97.", study: "Feeding experiment, healthy adults with a mean age of 23, Ethiopia", limit: "Nobody in it had diabetes", s: ["et-gi"] },
-      { text: "Higher fibre intake lowered HbA1c by 2.0 mmol/mol, about 0.2 percentage points.", study: "Meta-analysis, 33 trials for this result", limit: "Results varied widely between trials, and none ran 12 months or longer", s: ["fibre-diabetes"] },
+      { text: "Teff injera had a glycemic index of 36, white wheat bread 46 and corn injera 97.", study: "Feeding experiment, 10 healthy adults with a mean age of 23, Ethiopia", limit: "Ten people is very few, and nobody had diabetes. The paper also gives two values for bread, 46 and 50.7", s: ["et-gi"] },
+      { text: "Higher fibre intake lowered HbA1c by 2.0 mmol/mol, about 0.2 percentage points.", study: "Meta-analysis, 33 trials for this result", limit: "Most trials lasted 6–12 weeks, and the effect appeared only where weight was free to change", s: ["fibre-diabetes"] },
       { text: "Type 2 diabetes went into remission in 46% of people on a weight programme. Among those who lost 15 kg or more, it was 86%.", study: "DiRECT, randomised trial, 298 people, Scotland and England", limit: "Included only people diagnosed within six years, with a BMI of 27–45 and not on insulin", s: ["direct-trial"] },
       { text: "Each year of metformin use raised the odds of B12 deficiency by 13%.", study: "Long follow-up of a US prevention trial", s: ["metformin-b12"] },
     ],
@@ -81,15 +81,15 @@ export const CONDITIONS: Condition[] = [
     ethiopia: [
       { text: "**15.8%** of adults had raised blood pressure in the 2015 national survey.", s: ["et-steps"] },
       { text: "**21.8%** was the pooled figure across 38 Ethiopian studies, from 15.4% in Tigray to 25.4% in Addis Ababa.", s: ["et-htn"] },
-      { text: "**51%** of patients in treatment studies had uncontrolled pressure.", s: ["et-htn-control"] },
+      { text: "**38% to 89%** of treated patients had uncontrolled pressure, depending on the guideline used to judge it. The most used one gave 51%.", s: ["et-htn-control"] },
       { text: "**3.3 g** of sodium a day was the average in Addis Ababa, equal to about 8 g of salt. The WHO limit is 2 g of sodium.", s: ["et-sodium", "who-sodium"] },
     ],
     studied: [
       { text: "The DASH diet lowered the upper number by 5.5 mmHg more than a typical US diet, and by 11.4 in people with hypertension.", study: "Randomised feeding trial, 459 adults, 8 weeks, US", limit: "All meals were provided", s: ["dash"] },
-      { text: "Less sodium meant lower pressure, in a nearly straight line, with no level where the effect stopped.", study: "Dose-response meta-analysis, 85 trials", s: ["sodium-dose"] },
-      { text: "More potassium lowered the upper number by 3.5 mmHg, an effect seen in people with hypertension.", study: "Meta-analysis, 22 trials and 11 cohorts", s: ["potassium-bp"] },
+      { text: "Each 2.3 g less sodium a day lowered the upper number by 6.5 mmHg in people with hypertension and by 2.3 in people without.", study: "Dose-response meta-analysis, 85 trials", limit: "Only one trial was in Africa. Without hypertension, there was little effect below 2 g a day", s: ["sodium-dose"] },
+      { text: "More potassium lowered the upper number by 3.5 mmHg overall and by 5.3 in people with hypertension.", study: "Meta-analysis, 22 trials and 11 cohorts", limit: "Most trials used tablets, and people with kidney disease were left out. Trials longer than four months showed no effect", s: ["potassium-bp"] },
       { text: "Swapping a quarter of salt for potassium chloride cut strokes by 14% and deaths by 12%.", study: "SSaSS, randomised trial, 20,995 people in 600 Chinese villages, 4.7 years", limit: "Most had already had a stroke", s: ["ssass"] },
-      { text: "Khat chewers had 2.4 times the odds of hypertension.", study: "Meta-analysis of cross-sectional and case-control studies", limit: "These designs show a link and can't prove a cause", s: ["khat-htn"] },
+      { text: "Khat chewers had 2.4 times the odds of hypertension.", study: "Meta-analysis, 15 studies, 14 of them Ethiopian", limit: "The authors rate the certainty as low. Results differed widely, and these designs can't prove a cause", s: ["khat-htn"] },
     ],
     open: [
       { q: "Does khat cause hypertension or only go along with it?", why: "Studies so far compare chewers and non-chewers at one moment. The reviewers call for stronger designs.", s: ["khat-htn"] },
@@ -115,7 +115,7 @@ export const CONDITIONS: Condition[] = [
       s: ["who-hb-women"],
     },
     ethiopia: [
-      { text: "**27.3%** of women aged 15–49 had anaemia in the 2016 national survey, up from 20.3% in 2011.", s: ["et-anaemia-trend"] },
+      { text: "**23.6%** of women aged 15–49 had anaemia in the 2016 national survey, up from 16.6% in 2011.", s: ["et-anaemia-map"] },
       { text: "**1.5%** of the iron added to teff injera was absorbed in one test. With 10% whole wheat flour in the batter it was 5.3%.", s: ["et-tef-iron"] },
       { text: "**86–97%** of the iron in household injera batter came from soil, not from the grain.", s: ["et-tef-soil"] },
       { text: "Altitude raises normal haemoglobin, so surveys adjust the cut-off for it.", s: ["who-hb-women"] },
@@ -123,14 +123,14 @@ export const CONDITIONS: Condition[] = [
     studied: [
       { text: "Tea with a meal cut iron absorption by 37%. Tea an hour later cut it by 18%.", study: "Isotope trial, iron-containing porridge meal", s: ["tea-iron"] },
       { text: "Drinks rich in polyphenols cut iron absorption from bread by 60–90%. Black tea cut it by 79–94%.", study: "Isotope feeding studies", s: ["drinks-iron"] },
-      { text: "Iron tablets on alternate days gave the same ferritin as daily tablets at equal total dose, with fewer stomach effects.", study: "Randomised double-blind trial, 150 Swiss women, 6 months", limit: "The women had low iron stores. It wasn't a trial of treating anaemia", s: ["iron-alternate-rct"] },
+      { text: "Iron tablets on alternate days gave the same ferritin as daily tablets at equal total dose, with fewer stomach effects. Daily tablets got there faster.", study: "Randomised double-blind trial, 150 Swiss women, 6 months", limit: "The women had low iron stores. It wasn't a trial of treating anaemia", s: ["iron-alternate-rct"] },
       { text: "Boiled beetroot has 0.8 mg of iron in 100 g and cooked lentils 3.3 mg.", study: "US food composition data", s: ["usda-sr"] },
     ],
     open: [
       { q: "How much soil iron in teff does the body use?", why: "Soil makes up most of the iron measured, and its absorption is not well understood.", s: ["et-tef-soil"] },
       { q: "Why does a country that eats iron-rich teff still have anaemia?", why: "Low absorption, infection and blood loss are all candidates. Their shares are not settled.", s: ["et-tef-iron", "who-anaemia"] },
       { q: "Would wheat in the injera batter lower anaemia in real life?", why: "The study measured absorption in 22 women. It didn't measure haemoglobin over months.", s: ["et-tef-iron"] },
-      { q: "Why did anaemia rise between 2011 and 2016?", why: "The surveys show the change and which groups had more. They can't show the cause.", s: ["et-anaemia-trend"] },
+      { q: "Why did anaemia rise between 2011 and 2016?", why: "The surveys show the change and which groups had more. They can't show the cause.", s: ["et-anaemia-map"] },
     ],
     terms: ["Haemoglobin", "Ferritin", "Haem and non-haem iron", "Phytate", "Hepcidin", "Red cell size", "Anaemia of inflammation"],
     lessons: ["minerals", "undernutrition-anaemia", "teff-and-injera", "infection"],

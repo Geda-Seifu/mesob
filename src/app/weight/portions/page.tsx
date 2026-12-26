@@ -48,7 +48,7 @@ export default function Page() {
           </tbody>
         </table>
       </section>
-      <p className="text-soft mt-4 max-w-[65ch]">A starting point, not a measurement. In a study of simple shapes and liquids, finger-width estimates were within 25% of the true weight four times out of five, and household measures did worse.<Cites ids={["hand-portions"]} order={REFS} /> Let your weekly weight correct it.</p>
+      <p className="text-soft mt-4 max-w-[65ch]">A starting point, not a measurement. In a study of simple shapes and liquids, finger-width estimates were within 25% of the true weight four times out of five, and household measures did worse. A fist is rougher: for rice and other loose foods it was often more than 50% too high, no better than a cup.<Cites ids={["hand-portions"]} order={REFS} /> Let your weekly weight correct it.</p>
 
       <section>
         <h2 className="title-md mb-6">Four habits that do the measuring</h2>

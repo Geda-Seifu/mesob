@@ -76,7 +76,7 @@ export const body: Stage = {
       ethiopia: [
         { text: "Eskista is real exercise. So are carrying water, farm work, hills and a fast walk instead of the taxi." },
         { text: "Addis sits at about 2,300 m, so effort feels harder for visitors from the lowlands. Start gently and give it a couple of weeks." },
-        { text: "In the 2015 national survey, too little exercise was among the factors linked with raised blood pressure and diabetes.", s: ["et-steps"] },
+        { text: "In the 2015 national survey, a larger waist for the hips was one of the few factors still linked with diabetes once the others were accounted for.", s: ["et-steps"] },
       ],
       faq: [
         { q: "How much exercise do I need?", a: "150 minutes of brisk walking a week plus strength work twice. That is 30 minutes on five days.", s: ["who-activity"] },
@@ -193,7 +193,7 @@ export const body: Stage = {
         { title: "Rh and pregnancy", text: "An Rh-negative mother with an Rh-positive baby can form antibodies that threaten a later pregnancy. An injection prevents it, so every pregnant woman should know her type.", s: ["text-anatomy"] },
         { title: "The blood type diet", text: "The idea is that each blood group should eat different foods. A systematic review found no evidence for any health benefit.", s: ["blood-cusack"] },
         { title: "Why some people feel better on it", text: "In 1,455 adults, the type A diet was linked with better health markers **whatever the person's real blood type**. It is rich in vegetables, and that helps anyone. A second study in overweight adults agreed.", s: ["blood-wang-2014", "blood-wang-2018"] },
-        { title: "A real but small link", text: "A meta-analysis found slightly higher odds of coronary heart disease in group A (14%) and lower in group O (15%). You can't change your group, and the advice is the same for all: don't smoke, eat well, move, check your blood pressure.", s: ["blood-cad"] },
+        { title: "A real but small link", text: "A meta-analysis found lower odds of coronary heart disease in group O (15%). Slightly higher odds in group A (14%) didn't hold in studies that followed people over time. You can't change your group, and the advice is the same for all: don't smoke, eat well, move, check your blood pressure.", s: ["blood-cad"] },
         { title: "Food that does change blood", text: "Iron, folate and B12 build red cells. Vitamin K helps clotting, so people on warfarin should keep their intake of greens steady and tell their doctor about changes.", s: ["who-anaemia", "text-openstax"] },
       ],
       table: {

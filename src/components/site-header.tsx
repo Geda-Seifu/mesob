@@ -13,6 +13,7 @@ const LINKS = [
   { href: "/weight", label: "Weight guide" },
   { href: "/recipes", label: "Recipes" },
   { href: "/foods", label: "Foods" },
+  { href: "/diseases", label: "Diseases" },
   { href: "/plate", label: "Plate checker" },
   { href: "/calculators", label: "Calculators" },
   { href: "/plan", label: "Study plan" },

@@ -20,6 +20,7 @@ npm run check:content -- --links   # also asks every URL, video and PubMed recor
 - The weight guide and dorm meals are in `src/content/weight.ts`. Meals list food ids and grams, and the totals add themselves up.
 - Food values are in `src/content/foods.json`, from USDA SR Legacy (`fdc` is the record number). Injera is estimated from teff flour.
 - Condition facts are in `src/content/facts.ts`. They state findings and open questions only, and the checker refuses advice wording.
+- Diseases are in `src/content/diseases.ts`, one line of cause and one of prevention each. The `ethiopia`, `rise` and `black` lines carry their own source and decide which filter shows the disease.
 - Recipes are in `src/content/recipes.ts`, with raw ingredients in `ingredients.json`. A food's `unit` is its household measure, and the checker fails if the measure shown is far from the grams counted.
 - Food groups and formulas are in `src/lib/nutrition.ts`.
 

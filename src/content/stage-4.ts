@@ -25,7 +25,7 @@ export const lifecycle: Stage = {
         { title: "Breastfeeding", text: "Start within an hour of birth, give only breast milk for six months, then continue with other foods to two years or beyond. Most mothers make enough milk even on a modest diet, but their own stores pay for it.", s: ["who-iycf"] },
       ],
       ethiopia: [
-        { text: "Nearly one in three pregnant women in Ethiopia has anaemia. The tablets given at antenatal visits matter, so take them away from coffee and tea.", s: ["et-anaemia-preg", "drinks-iron"] },
+        { text: "In the 2016 national survey, nearly one in three pregnant women had anaemia, and six in ten in Somali region. The tablets given at antenatal visits matter, so take them away from coffee and tea.", s: ["et-anaemia-preg", "drinks-iron"] },
         { text: "Exclusive breastfeeding under six months rose from 49% in 2005 to 59% in 2019. The most common extra given too early was water, which a baby on breast milk doesn't need, even in heat.", s: ["et-dhs", "who-complementary"] },
         { text: "Genfo, atmit, eggs, telba and chicken soup after birth are good traditions. Limiting eggs, milk or greens in pregnancy for fear of a big baby has no good basis." },
       ],
@@ -77,7 +77,7 @@ export const lifecycle: Stage = {
         { q: "When should I start food?", a: "At six months, with breast milk continuing to two years or beyond.", s: ["who-iycf"] },
         { q: "Can a baby under six months have water?", a: "No. Breast milk has all the water needed, even in heat. Other water brings infection and replaces milk.", s: ["who-complementary"] },
         { q: "When can a baby eat egg and meat?", a: "From six months, well cooked and mashed. They are among the best first foods for iron and protein.", s: ["who-complementary"] },
-        { q: "What about peanut allergy?", a: "Giving smooth peanut early protects. In high-risk babies, 1.9% became allergic when they ate it, against 13.7% who avoided it. With severe eczema or egg allergy, see a doctor first.", s: ["leap"] },
+        { q: "What about peanut allergy?", a: "Giving smooth peanut early protects. In babies with severe eczema or egg allergy and a clear skin test, 1.9% became allergic when they ate it, against 13.7% who avoided it. Those already reacting on the skin test gained too: 10.6% against 35.3%. With severe eczema or egg allergy, see a doctor first.", s: ["leap"] },
         { q: "My child refuses food. What helps?", a: "Offer again calmly, up to ten times or more. Eat together, let them touch food, and never force. Check growth and illness." },
       ],
       expert: [

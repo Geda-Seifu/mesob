@@ -1,4 +1,5 @@
 import { LESSONS } from "@/content";
+import { DISEASES } from "@/content/diseases";
 import { CONDITIONS } from "@/content/facts";
 import { RECIPES } from "@/content/recipes";
 import { DORM, GOALS } from "@/content/weight";
@@ -30,6 +31,8 @@ const FACT_ENTRIES = CONDITIONS.flatMap((c) => [
   ...c.open.map((o) => ({ href: `/facts/${c.slug}#open`, title: `${c.title}: facts`, am: "", section: o.q, text: o.why })),
 ]);
 
+const DISEASE_ENTRIES = DISEASES.map((d) => ({ href: `/diseases#${d.id}`, title: "Diseases", am: d.am ?? "", section: d.name, text: `${d.what}. ${d.cause}` }));
+
 const RECIPE_ENTRIES = RECIPES.map((r) => ({ href: `/recipes/${r.slug}`, title: "Recipes", am: r.am, section: r.name, text: `${r.line}. ${r.tip}` }));
 
 const FOOD_ENTRIES = FOODS.map((f) => ({
@@ -37,4 +40,4 @@ const FOOD_ENTRIES = FOODS.map((f) => ({
   text: `${Math.round(f.per100.kcal ?? 0)} kcal and ${f.per100.protein} g protein in 100 g`,
 }));
 
-export const SEARCH_INDEX = [...LESSON_ENTRIES, ...FACT_ENTRIES, ...RECIPE_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];
+export const SEARCH_INDEX = [...LESSON_ENTRIES, ...FACT_ENTRIES, ...DISEASE_ENTRIES, ...RECIPE_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];

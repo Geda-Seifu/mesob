@@ -61,7 +61,7 @@ export const practice: Stage = {
       ],
       concepts: [
         { title: "Relative risk", text: "Risk in one group divided by risk in the other. 0.8 means 20% lower, but 20% of what?", s: ["risk-communication"] },
-        { title: "Absolute difference", text: "Subtract one risk from the other. In LEAP, peanut allergy fell from 13.7% to 1.9%: a drop of 11.8 points.", s: ["leap"] },
+        { title: "Absolute difference", text: "Subtract one risk from the other. In LEAP, among high-risk babies with a clear skin test, peanut allergy fell from 13.7% to 1.9%: a drop of 11.8 points.", s: ["leap"] },
         { title: "Number needed to treat", text: "100 divided by the absolute difference in points. LEAP: 100 ÷ 11.8, so about 9 babies fed peanut prevent one allergy.", s: ["leap", "nnt"] },
         { title: "Confidence interval", text: "The range that fits the data. For a ratio, if it includes 1, no effect is still possible.", s: ["nnt"] },
         { title: "Odds ratio", text: "Close to relative risk when the outcome is rare. When it is common, it exaggerates." },
@@ -77,7 +77,7 @@ export const practice: Stage = {
         s: ["leap", "effort", "predimed"],
       },
       ethiopia: [
-        { text: "Practise with a local paper: khat chewers were underweight in about 30% of cases, others in about 25%. That is 5 points, from a survey that can't show cause.", s: ["et-khat"] },
+        { text: "Practise with a local paper: 32% of khat chewers were underweight, against 24% of others. That is 8 points among 502 men, a gap that could be chance before adjusting, from a survey that can't show cause.", s: ["et-khat"] },
         { text: "An odds ratio of ten for tapeworm in raw-beef eaters sounds like ten times the risk. Because tapeworm is common there, the true risk ratio is smaller.", s: ["et-taenia"] },
       ],
       faq: [
@@ -116,7 +116,7 @@ export const practice: Stage = {
       ],
       ethiopia: [
         { text: "The **Seqota Declaration** is the government's commitment to end childhood stunting by 2030, working across health, farming, water and education.", s: ["et-seqota"] },
-        { text: "A modelling study estimates that fortifying oil and wheat flour could cut the risk of inadequate micronutrient intake by 44%. The rural poor would still have gaps, because they buy less of these foods.", s: ["et-fortify"] },
+        { text: "A modelling study estimates that fortifying oil and wheat flour could cut the risk of inadequate micronutrient intake by up to 44%, if every producer met the standard. The poorest rural homes would gain only 17%, because they buy less of these foods.", s: ["et-fortify"] },
         { text: "Tigray, Afar and Amhara had the highest stunting in the 2019 survey. Children in rural areas had 40% stunting against 26% in towns.", s: ["et-dhs"] },
         { text: "Enset, sorghum, anchote and wild greens are part of resilience. They stretch the menu when rain fails." },
       ],
