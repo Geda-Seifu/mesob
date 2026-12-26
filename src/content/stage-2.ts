@@ -7,12 +7,60 @@ export const nutrients: Stage = {
   goal: "Know each nutrient: what it does, how much you need, where Ethiopian food supplies it and what goes wrong without it.",
   lessons: [
     {
+      slug: "reference-intakes",
+      title: "How much is enough: RDA, EAR and UL",
+      am: "በቂ መጠን ስንት ነው?",
+      summary: "Read any nutrient table correctly, and stop misusing it.",
+      hours: 2,
+      model: [
+        "Needs differ between people and spread like heights do.",
+        "**EAR** covers half of a group. **RDA** covers about 97.5%. **UL** is the highest intake that is unlikely to harm.",
+        "Eating less than the RDA is not the same as being deficient.",
+      ],
+      concepts: [
+        { title: "EAR", text: "The average requirement. Use it to judge a **group**: the share eating below it is roughly the share with inadequate intake.", s: ["nrv", "text-hawaii"] },
+        { title: "RDA", text: "Set two standard deviations above the average. Use it as a daily target for a **healthy person**.", s: ["text-hawaii"] },
+        { title: "AI", text: "An adequate intake: an informed estimate used when there isn't enough data for an RDA.", s: ["text-hawaii"] },
+        { title: "UL", text: "The upper level. Risk grows above it. For vitamin A it is 3,000 µg, for iron 45 mg, for zinc 40 mg.", s: ["lpi-a", "lpi-iron", "lpi-zinc"] },
+        { title: "Macronutrient ranges", text: "WHO gives ranges as a share of energy: carbohydrate 45–75%, protein 10–15%, fat at least 15% and about 30% at most.", s: ["who-diet"] },
+      ],
+      table: {
+        caption: "Which number answers which question?",
+        head: ["Question", "Use"],
+        rows: [
+          ["Is my own diet on target?", "RDA or AI"],
+          ["How many people here fall short?", "EAR"],
+          ["Is this supplement too strong?", "UL"],
+          ["Is this patient deficient?", "Blood test and signs, no table"],
+        ],
+        s: ["nrv", "text-hawaii"],
+      },
+      ethiopia: [
+        { text: "Ethiopian diets are high in phytate, so the iron and zinc targets set for Western diets can be too low here. Bioavailability changes the requirement.", s: ["et-tef-iron", "nrv"] },
+        { text: "Modellers of the national food guide used energy levels for groups, not for individuals.", s: ["et-fbdg"] },
+      ],
+      faq: [
+        { q: "Do I have to reach every RDA every day?", a: "No. Average over a week or so. The body stores many nutrients.", s: ["text-hawaii"] },
+        { q: "Why do countries give different numbers?", a: "They use different data, body weights and safety margins. A proposal exists for harmonised global values.", s: ["nrv"] },
+        { q: "Is 100% on a label my personal need?", a: "No. It is a general reference for comparing products.", s: ["fda-label"] },
+        { q: "Is more than the RDA better?", a: "Rarely. Once needs are met, extra gives no benefit and may approach the UL.", s: ["text-hawaii"] },
+      ],
+      expert: [
+        { title: "The arithmetic", text: "RDA = EAR + 2 SD. When the spread is unknown, 10% of the EAR is assumed, so RDA = 1.2 × EAR.", s: ["text-hawaii"] },
+        { title: "The iron exception", text: "Iron needs in women are skewed by heavy periods, so the simple cut-point method fails. Experts use a probability method.", s: ["nrv"] },
+        { title: "The classic mistake", text: "Reporting \"80% were below the RDA\" as deficiency. Most people below the RDA still meet their own need.", s: ["nrv"] },
+      ],
+      videos: [
+        { id: "hATpmEY-m8A", note: "The four terms in two minutes." },
+        { id: "AKTwQZO0pFM", note: "A full lecture with the bell curve." },
+      ],
+    },
+    {
       slug: "carbohydrates",
       title: "Carbohydrates and fibre",
       am: "ካርቦሃይድሬት እና አሰር",
       summary: "Judge a carbohydrate by its quality, not by fear.",
       hours: 3,
-      why: "Injera, bread, kolo, kinche, potatoes: carbohydrate is most of what Ethiopia eats. Calling all of it \"bad\" is wrong, and so is ignoring the difference between a bowl of kinche and a bottle of soft drink.",
       model: [
         "Carbohydrates are beads on a string. **Sugars** are one or two beads. **Starch** is a long string your enzymes can cut. **Fibre** is a string your enzymes can't cut.",
         "The longer and better wrapped the string, the slower glucose arrives in your blood.",
@@ -30,30 +78,23 @@ export const nutrients: Stage = {
         { text: "The Ethiopian guidelines set a tighter limit than WHO: under 30 g of sugar, sweets and soft drinks a day. Three teaspoons in each of three cups of buna or tea is already about 36 g.", s: ["et-fbdg"] },
         { text: "Kolo, kinche, genfo and beso made from whole barley or wheat keep the bran, and with it the fibre." },
       ],
+      faq: [
+        { q: "Is injera fattening?", a: "No single food is. A large injera is a big portion of starch, so size and the oil in the wot decide. Keep it to about a quarter of the plate if you are watching weight or glucose.", s: ["niddk-diabetes"] },
+        { q: "Is honey healthier than sugar?", a: "Barely. WHO counts honey as free sugar, exactly like table sugar.", s: ["who-diet"] },
+        { q: "Should I cut carbohydrates to lose weight?", a: "Only if it suits you. In a year-long trial, healthy low-carb and healthy low-fat diets gave the same average loss.", s: ["dietfits"] },
+        { q: "Is fruit too sugary?", a: "No. The sugar in whole fruit comes with fibre and water and isn't a free sugar. Juice is different: it counts.", s: ["who-diet"] },
+        { q: "Is brown bread always whole grain?", a: "No. Colour can come from malt or caramel. The first ingredient should be whole wheat or another whole grain." },
+      ],
+      expert: [
+        { title: "Fibre is several things", text: "Soluble, thick fibre (oats, barley, legumes) slows glucose and lowers LDL. Insoluble fibre (bran) adds bulk. Resistant starch, found in cooled cooked starches, feeds colon bacteria.", s: ["text-hawaii"] },
+        { title: "Insulin at the cell", text: "Insulin moves GLUT4 transporters to the surface of muscle and fat cells. Working muscle does the same without insulin, which is why a walk after a meal lowers glucose.", s: ["text-anatomy"] },
+        { title: "Glycogen", text: "The liver keeps blood glucose steady between meals. Muscle keeps its glycogen for itself. Each gram is stored with water, so the first kilos lost on low-carb diets are mostly water.", s: ["text-anatomy"] },
+        { title: "Fructose", text: "It is handled mostly by the liver. Large amounts from sweet drinks promote liver fat. The amount in whole fruit doesn't raise that worry.", s: ["niddk-liver-diet"] },
+      ],
       videos: [
         { id: "wxzc_2c6GMg", note: "How carbohydrates affect blood sugar." },
         { id: "jQi84TnstI4", note: "The chemistry, kept clear." },
         { id: "EtnTuTX4L24", note: "A long university lecture on fibre. The speaker argues a strong case, so practise your evidence skills on it." },
-      ],
-      practice: {
-        title: "Count your free sugar",
-        steps: [
-          "For two days, count every teaspoon of sugar you add (one level teaspoon is about 4 g).",
-          "Add the sugar from soft drinks, juice and sweets using the labels.",
-          "Compare with 30 g (Ethiopian guideline) and 50 g (WHO, on 2,000 kcal).",
-          "Choose one cut you could live with for a month, such as half a spoon less in each cup.",
-        ],
-      },
-      checklist: [
-        "I can explain sugars, starch and fibre",
-        "I can define free sugars and give the limits",
-        "I can name five fibre-rich Ethiopian foods",
-        "I can say what GI does and doesn't tell you",
-      ],
-      quiz: [
-        { q: "Which one contains free sugars by the WHO definition?", options: ["A whole orange", "Boiled carrots", "Honey", "Plain milk"], answer: 2, why: "Honey counts, as do syrups, juice and added sugar. Sugars in whole fruit, vegetables and milk don't." },
-        { q: "The minimum daily fibre WHO advises for adults is:", options: ["5 g", "15 g", "25 g", "60 g"], answer: 2, why: "At least 25 g of naturally occurring fibre from food." },
-        { q: "Why does glycemic load add to glycemic index?", options: ["It counts vitamins", "It accounts for the amount of carbohydrate eaten", "It measures fat", "It applies only to fruit"], answer: 1, why: "A high-GI food in a tiny portion may have little effect. Load includes the quantity." },
       ],
     },
     {
@@ -62,7 +103,6 @@ export const nutrients: Stage = {
       am: "ፕሮቲን",
       summary: "Work out protein needs and meet them with fasting and non-fasting meals.",
       hours: 3,
-      why: "Protein builds muscle, enzymes, antibodies and children. In a country where many people eat no animal food for much of the year, knowing how to combine plant proteins is a real skill.",
       model: [
         "Protein is a sentence spelled with twenty letters, the **amino acids**. Nine of them your body can't make. They must come from food.",
         "If one letter runs out, the sentence stops, however many of the others you have. That scarce letter is the **limiting amino acid**.",
@@ -93,30 +133,23 @@ export const nutrients: Stage = {
         { text: "The guidelines ask for 80–120 g of legumes every day, plus 60 g of eggs or meat and 300–400 g of dairy on days when you eat animal foods.", s: ["et-fbdg"] },
         { text: "A thin shiro is mostly water. The protein depends on how much flour goes into the pot." },
       ],
+      faq: [
+        { q: "How much protein do I need?", a: "About 0.83 g per kg of body weight. That is 50 g for a 60 kg adult. Older people need 1.0–1.2 g, and people building muscle up to about 1.6 g.", s: ["efsa-protein", "protage", "protein-training"] },
+        { q: "Can I get enough while fasting?", a: "Yes, with legumes twice a day plus nuts and seeds. A thin shiro isn't enough: use more flour or add whole lentils and beans.", s: ["et-fbdg"] },
+        { q: "Do I need protein powder?", a: "No. It is only convenient food. Eggs, milk, lentils and fish do the same job.", s: ["issn-protein"] },
+        { q: "Does a high-protein diet damage kidneys?", a: "It hasn't been shown to harm healthy kidneys at usual intakes. In kidney disease, too much can make things worse, so get a personal target.", s: ["niddk-ckd", "protage"] },
+        { q: "Is soy safe for men?", a: "Yes. A pooled analysis of 41 studies found no effect on testosterone or oestrogen.", s: ["men-soy"] },
+      ],
+      expert: [
+        { title: "DIAAS", text: "The current quality score compares the digestible essential amino acids in a food with what people need. The lowest one, the limiting amino acid, sets the score. For cereals it is lysine.", s: ["text-hawaii"] },
+        { title: "Leucine and the per-meal dose", text: "Leucine switches on muscle building through mTOR. About 0.25 g of good protein per kg in a meal, or 20–40 g, gets close to the maximum. Older muscle needs the upper end.", s: ["issn-protein", "protage"] },
+        { title: "Nitrogen balance", text: "Protein is about 16% nitrogen, so nitrogen × 6.25 gives protein. Intake minus losses is positive in growth, pregnancy and recovery, and negative in illness and hunger.", s: ["text-hawaii"] },
+        { title: "When protein is burned", text: "If energy is too low, amino acids are stripped of nitrogen and used as fuel, and the liver makes urea. Meet energy first or the protein is wasted.", s: ["text-anatomy"] },
+      ],
       videos: [
         { id: "9ssCKw-7OvQ", note: "Amino acids and proteins, briefly." },
         { id: "x-1yifFU1r8", note: "How protein is digested and absorbed." },
         { id: "vBV5Us7OzZc", note: "What \"complete protein\" does and doesn't mean." },
-      ],
-      practice: {
-        title: "Plan a fasting day that meets your protein",
-        steps: [
-          "Multiply your weight in kg by 0.83. That is your target in grams.",
-          "Using the table above, plan a day with no animal foods that reaches it.",
-          "Weigh one normal serving of cooked lentils or shiro at home, so you know what 100 g looks like.",
-          "Check that a grain and a legume both appear at least once.",
-        ],
-      },
-      checklist: [
-        "I can calculate a protein target from body weight",
-        "I can explain limiting amino acids and complementary proteins",
-        "I can plan a fasting day that meets protein needs",
-        "I can name who needs more and who must be careful",
-      ],
-      quiz: [
-        { q: "A healthy 70 kg adult needs about how much protein a day?", options: ["28 g", "58 g", "105 g", "140 g"], answer: 1, why: "70 × 0.83 ≈ 58 g." },
-        { q: "Which amino acid is grain usually short of?", options: ["Lysine", "Methionine", "Leucine", "Glycine"], answer: 0, why: "Grains lack lysine, and legumes are rich in it. That is why the pairing works." },
-        { q: "Must you eat grain and legume in the same meal?", options: ["Yes, always", "No, across the day is enough for healthy adults", "Only when fasting", "Only children must"], answer: 1, why: "The body keeps a pool of amino acids, so variety over the day is enough for healthy adults." },
       ],
     },
     {
@@ -125,7 +158,6 @@ export const nutrients: Stage = {
       am: "ስብ እና ዘይት",
       summary: "Choose cooking fats with reasons and set a sensible amount.",
       hours: 3,
-      why: "Fat was blamed for everything, then forgiven for everything. The evidence is calmer: you need some, the type matters, and the amount adds up fast in cooking.",
       model: [
         "Picture fat molecules as sticks. **Saturated** fats are straight, pack tightly and are usually solid at room temperature. **Unsaturated** fats are bent, so they stay liquid.",
         "**Industrial trans fat** is a bent stick forced nearly straight. It behaves worse than either.",
@@ -144,30 +176,74 @@ export const nutrients: Stage = {
         { text: "Telba (flaxseed) is rich in alpha-linolenic acid, the plant omega-3. Grind it, because whole seeds tend to pass through undigested.", s: ["harvard-source"] },
         { text: "In the 2015 national survey, 68.7% of adults had low HDL and 21% had high triglycerides.", s: ["et-steps"] },
       ],
+      faq: [
+        { q: "Which oil should I cook with?", a: "Everyday: sunflower, nug, canola or olive, in small amounts. Keep niter kibbeh, palm and coconut for flavour, since they are mostly saturated.", s: ["who-diet"] },
+        { q: "Is niter kibbeh healthy?", a: "It is tasty, and mostly saturated fat. A teaspoon for flavour fits. A base of it in every wot doesn't.", s: ["who-diet"] },
+        { q: "Do eggs raise cholesterol?", a: "A little in some people. For most, saturated fat affects LDL more than the cholesterol in eggs. An egg a day is reasonable for healthy adults.", s: ["harvard-source"] },
+        { q: "Is coconut oil a superfood?", a: "No. It is one of the most saturated fats, and saturated fat raises LDL.", s: ["who-diet"] },
+        { q: "Can I reuse frying oil?", a: "Avoid it when dark, smoky, foamy or bad-smelling. Strain it, don't overheat it, and don't top up old oil." },
+      ],
+      expert: [
+        { title: "LDL causes heart disease", text: "Genetic, cohort and drug-trial evidence agree. Risk follows both how high LDL is and how many years it stays high.", s: ["ldl-causal"] },
+        { title: "What trials of saturated fat show", text: "Cutting it for at least two years lowered combined cardiovascular events by about 21% in a Cochrane review, with little effect on deaths. Replacing it with polyunsaturated fat worked best on paper.", s: ["satfat-review"] },
+        { title: "Women convert more omega-3", text: "Young women turned about 21% of the plant omega-3 ALA into EPA and 9% into DHA. Young men managed about 8% and 0–4%. Telba helps, but it doesn't fully replace fish.", s: ["lpi-efa"] },
+        { title: "Lipoproteins", text: "Chylomicrons carry food fat, VLDL carries liver fat, LDL delivers cholesterol, HDL returns it. ApoB counts the harmful particles directly, one per particle.", s: ["text-anatomy"] },
+      ],
       videos: [
         { id: "QhUrc4BnPgg", note: "Shapes of fats and why they matter." },
         { id: "brs2nMubr84", note: "Saturated, unsaturated and trans, animated." },
         { id: "EixIyh1gshM", note: "What raises cholesterol." },
       ],
-      practice: {
-        title: "Audit the household oil",
-        steps: [
-          "Mark the level on the oil bottle today and again after seven days.",
-          "Divide what was used by the number of people and by seven. One tablespoon is about 14 g.",
-          "Compare with 15–20 g per person per day.",
-          "Cook one wot with half the oil and a longer, slower onion base, then ask the family if they noticed.",
-        ],
-      },
-      checklist: [
-        "I can sort common fats into saturated, unsaturated and trans",
-        "I can name the two essential fatty acids",
-        "I know my household's daily oil per person",
-        "I can explain why the replacement matters",
+    },
+    {
+      slug: "metabolism",
+      title: "Metabolism: fed, fasting and starving",
+      am: "ሜታቦሊዝም",
+      summary: "Follow glucose, fat and protein through a day, and through a long fast.",
+      hours: 4,
+      model: [
+        "After a meal, **insulin says store**. Between meals, **glucagon says release**.",
+        "All fuels meet at one crossroads, acetyl-CoA, and end as ATP, CO₂ and water.",
+        "The brain comes first. Much of fasting metabolism exists to feed it.",
       ],
-      quiz: [
-        { q: "Which is mainly saturated fat?", options: ["Sunflower oil", "Niter kibbeh", "Telba", "Avocado"], answer: 1, why: "Niter kibbeh is clarified butter. The others are mostly unsaturated." },
-        { q: "WHO's limit for saturated fat is:", options: ["1% of energy", "10% of energy", "30% of energy", "There is none"], answer: 1, why: "10% for saturated, 1% for trans, and about 30% for total fat." },
-        { q: "The best replacement for butter, for heart health, is:", options: ["Sugar", "White flour", "Unsaturated oil", "Coconut oil"], answer: 2, why: "Unsaturated fat lowers LDL compared with saturated fat. Coconut oil is itself high in saturated fat." },
+      concepts: [
+        { title: "Fed: up to about 4 hours", text: "Insulin rises. Glucose is burned or stored as glycogen, extra becomes fat, and amino acids build protein.", s: ["text-anatomy"] },
+        { title: "Fasting: overnight", text: "Glucagon rises. The liver breaks down glycogen, then makes glucose from lactate, glycerol and amino acids.", s: ["text-anatomy"] },
+        { title: "Starving: after days", text: "Fat becomes ketones, which feed the brain and spare muscle. When fat runs out, muscle goes quickly.", s: ["text-anatomy", "starvation"] },
+        { title: "Glucose to ATP", text: "Glycolysis splits glucose into two pyruvates. The Krebs cycle strips off electrons. The electron transport chain uses oxygen to make most of the ATP.", s: ["text-anatomy"] },
+        { title: "Fat to ATP", text: "Fatty acids are cut two carbons at a time (beta-oxidation) into acetyl-CoA. Fat can't be turned back into glucose, apart from its small glycerol part.", s: ["text-anatomy"] },
+      ],
+      table: {
+        caption: "Who burns what",
+        head: ["Tissue", "After a meal", "Long fast"],
+        rows: [
+          ["Brain", "Glucose", "Ketones and some glucose"],
+          ["Red blood cells", "Glucose only", "Glucose only"],
+          ["Muscle", "Glucose", "Fatty acids"],
+          ["Liver", "Amino acids, glucose", "Fatty acids"],
+        ],
+        s: ["text-anatomy", "starvation"],
+      },
+      ethiopia: [
+        { text: "Eating at 3 pm on a fasting day: the liver has used much of its glycogen and is making glucose. You are fasting, not starving." },
+        { text: "Beso, kolo and dabo refill glycogen, and misir protects muscle. The usual evening plate does both." },
+      ],
+      faq: [
+        { q: "Does fasting burn muscle?", a: "Some protein is used for glucose, most in the first days. Ketones then reduce it. Protein before and after, and strength work, limit it.", s: ["starvation"] },
+        { q: "Is ketosis dangerous?", a: "Mild ketosis from fasting is normal. Ketoacidosis, mostly in type 1 diabetes, is a different thing and an emergency.", s: ["text-anatomy"] },
+        { q: "Can sugar turn into fat?", a: "Yes, when energy is in excess. More often, extra sugar is burned first while the fat you ate gets stored.", s: ["text-anatomy"] },
+        { q: "Why do I feel weak on day one of low carb?", a: "Glycogen and its water fall, sodium is lost, and the brain hasn't yet adapted to ketones." },
+        { q: "Do B vitamins speed up metabolism?", a: "Only if you were short. They are parts of the machinery, not fuel.", s: ["text-hawaii"] },
+      ],
+      expert: [
+        { title: "Control points", text: "Phosphofructokinase sets the pace of glycolysis. Insulin activates acetyl-CoA carboxylase, whose product, malonyl-CoA, blocks fat from entering mitochondria. So you don't store and burn fat at once." },
+        { title: "Vitamins in the pathway", text: "Thiamine (B1) opens the gate from pyruvate to acetyl-CoA. Riboflavin (FAD) and niacin (NAD) carry electrons. Without B1, lactate builds up and the brain and heart fail." },
+        { title: "Cori and alanine cycles", text: "Muscle sends lactate and alanine to the liver, which rebuilds glucose and sends it back. The alanine route also carries nitrogen safely to urea." },
+        { title: "Starvation is not stress", text: "In plain starvation, metabolism slows and protein is spared. In sepsis, burns or trauma, it speeds up and muscle melts despite feeding. That is why sick patients need more protein.", s: ["starvation"] },
+      ],
+      videos: [
+        { id: "_Arg55jfC5E", note: "The fed state, clearly drawn." },
+        { id: "DHGxAvqT6tg", note: "What fasting does, hour by hour." },
       ],
     },
     {
@@ -176,7 +252,6 @@ export const nutrients: Stage = {
       am: "ቫይታሚኖች",
       summary: "Match each key vitamin to its job, its Ethiopian sources and its deficiency.",
       hours: 4,
-      why: "There are 13 vitamins, and you don't need to memorise them all at once. Six of them explain most of the problems you will meet here: A, D, B12, folate, C and the group of B vitamins that release energy.",
       model: [
         "**Fat-soluble** vitamins (A, D, E, K) travel with fat and are stored. You can go weeks without them, and you can also overdose.",
         "**Water-soluble** vitamins (C and the B group) are mostly not stored for long, so you need them regularly. B12 is the exception, with stores in the liver that last years.",
@@ -207,30 +282,24 @@ export const nutrients: Stage = {
         { text: "A meta-analysis estimated 63 neural tube defects per 10,000 children in Ethiopia, a high rate, and found folic acid in early pregnancy to be protective.", s: ["et-ntd"] },
         { text: "Gomen cooked briefly with a spoon of oil is one of the best value sources of vitamin A in the market." },
       ],
+      faq: [
+        { q: "Should I take a daily multivitamin?", a: "Most people who eat varied food don't need one. Real reasons are pregnancy, vegan eating, older age with low B12, or a tested deficiency.", s: ["lpi-b12", "who-ifa"] },
+        { q: "Why am I low in vitamin D in a sunny country?", a: "Covered skin, indoor work, darker skin and pollution all cut production. Sun through glass doesn't count.", s: ["lpi-d", "et-vitd"] },
+        { q: "Does vitamin C prevent colds?", a: "Not for most people. Regular use shortens a cold slightly. Starting once you are ill does very little." },
+        { q: "I am vegan or fast most of the year. What about B12?", a: "Fasting seasons alone rarely empty the stores, which last for years. Lifelong vegans need fortified food or a supplement.", s: ["lpi-b12"] },
+        { q: "Can vitamins be dangerous?", a: "Yes. Too much A harms the liver and an unborn baby. Too much D raises blood calcium. High-dose B6 over a long time damages nerves.", s: ["lpi-a", "lpi-d", "lpi-b6"] },
+      ],
+      expert: [
+        { title: "Vitamin A units", text: "1 µg RAE is 1 µg of retinol, but 12 µg of beta-carotene from food. The adult upper limit is 3,000 µg, and it applies to preformed vitamin A only, not to carrots or gomen.", s: ["lpi-a"] },
+        { title: "Vitamin D is a hormone", text: "Skin makes D3, the liver turns it into 25(OH)D (the one to test), and the kidney makes active calcitriol. So liver and kidney disease can cause deficiency despite sunshine.", s: ["lpi-d"] },
+        { title: "Folate and B12 interlock", text: "Without B12, folate is trapped in a form cells can't use. Both shortages give large red cells. High folic acid can correct the blood while B12 nerve damage continues, so check B12 first.", s: ["lpi-folate", "lpi-b12"] },
+        { title: "Folic acid counts for more", text: "1 µg of food folate equals 1 µg DFE. Folic acid eaten with food counts as 1.7, and on an empty stomach as 2.", s: ["lpi-folate"] },
+        { title: "How B12 fails", text: "It needs stomach acid, intrinsic factor and a healthy terminal ileum. Atrophic gastritis affects 10–30% of people over 60, and H. pylori is a common cause.", s: ["lpi-b12"] },
+      ],
       videos: [
         { id: "ISZLTJH5lYg", note: "How vitamins work." },
         { id: "XYjmFvp7EnY", note: "Overview by group." },
         { id: "HD6gDkWgyxs", note: "A full lecture. Pause and take notes on one vitamin at a time." },
-      ],
-      practice: {
-        title: "Build your vitamin card",
-        steps: [
-          "Make one card for each of A, D, folate, B12 and C: job, two local sources, deficiency sign.",
-          "Look at your food record. Tick the cards you covered yesterday.",
-          "Add one raw or lightly cooked vitamin C food to today's main meal.",
-          "Test yourself on the cards tomorrow and again in a week.",
-        ],
-      },
-      checklist: [
-        "I can sort vitamins into fat-soluble and water-soluble",
-        "I can give the job, source and deficiency of A, D, folate, B12 and C",
-        "I can say who is at risk of B12 deficiency and why",
-        "I can explain why megadoses are risky",
-      ],
-      quiz: [
-        { q: "Which vitamin is naturally found only in animal foods?", options: ["C", "Folate", "B12", "K"], answer: 2, why: "Plants don't make B12. Long-term vegans need fortified food or a supplement." },
-        { q: "Night blindness suggests a lack of vitamin:", options: ["A", "B12", "C", "D"], answer: 0, why: "Vitamin A forms part of the light-sensing pigment in the eye." },
-        { q: "Why is folic acid advised before pregnancy begins?", options: ["It prevents nausea", "The neural tube closes very early", "It raises the baby's weight only", "It replaces iron"], answer: 1, why: "The neural tube forms in the first weeks, often before a woman knows she is pregnant." },
       ],
       care: "Don't start high-dose vitamin A or D without a test and a clinician's advice, especially in pregnancy.",
     },
@@ -240,7 +309,6 @@ export const nutrients: Stage = {
       am: "ማዕድናት",
       summary: "Get more iron out of the same plate and explain why salt is iodised.",
       hours: 4,
-      why: "Iron, iodine and zinc shape how children learn, how mothers survive birth and how tired you feel at work. Ethiopian diets often contain iron on paper that the body never receives. You can change that with timing and combinations.",
       model: [
         "Iron comes through two doors. **Haem** iron from meat and fish has its own private entrance. **Non-haem** iron from plants queues at a busy gate.",
         "Vitamin C and meat open the gate wider. **Phytate** in grains and legumes, and **polyphenols** in tea and coffee, block it.",
@@ -273,30 +341,24 @@ export const nutrients: Stage = {
         { text: "Iodine deficiency remained a public health problem among school children studied in southwest Ethiopia. Keep iodised salt covered and dry.", s: ["et-iodine"] },
         { text: "The buna ceremony right after lunch is lovely, and hard on iron. Moving it an hour later keeps both." },
       ],
+      faq: [
+        { q: "Is teff really rich in iron?", a: "Less than its fame. Much of the measured iron is soil, and phytate blocks most of the rest. It helps, but it won't cure anaemia.", s: ["et-tef-soil", "et-tef-iron"] },
+        { q: "When should I drink coffee or tea?", a: "At least an hour after eating. Tea with a meal cut iron absorption by about 37%, and waiting an hour halved that.", s: ["tea-iron"] },
+        { q: "What should I eat with lentils for iron?", a: "Something fresh with vitamin C: tomato, green pepper, lemon or orange. A little meat or fish helps too.", s: ["who-anaemia", "lpi-iron"] },
+        { q: "Which salt should I buy?", a: "Iodised, kept in a closed container. Pink or sea salt has no useful extra minerals and may contain no iodine.", s: ["who-sodium", "lpi-iodine"] },
+        { q: "Can I get calcium without milk?", a: "Yes: calcium-fortified foods, small fish eaten with bones, gomen, sesame and teff. Spinach is a poor source, because oxalate holds its calcium.", s: ["lpi-calcium", "usda-fdc"] },
+      ],
+      expert: [
+        { title: "Hepcidin controls iron", text: "The liver releases it when stores are full or when there is inflammation. It closes ferroportin, the cell's iron exit, so iron stays locked away. Infection can therefore cause anaemia despite good intake.", s: ["lpi-iron"] },
+        { title: "The iron budget", text: "The body holds 2.3 g in women and 3.8 g in men, recycles about 20 mg a day from old red cells, and absorbs only 1–2 mg to cover losses.", s: ["lpi-iron"] },
+        { title: "Haem and non-haem", text: "Haem iron is only 10–15% of the iron meat eaters take in, but up to 40% of what they absorb. Non-haem iron depends on the meal.", s: ["lpi-iron"] },
+        { title: "Every other day", text: "In iron-depleted women, tablets on alternate days were absorbed better than daily ones, because each dose raises hepcidin for about a day. Ask your clinician before changing a prescription.", s: ["iron-alternate"] },
+        { title: "Minerals compete", text: "Zinc of 50 mg a day or more for weeks blocks copper. A high-salt diet increases calcium lost in urine. Large single supplements cause most of the trouble; food rarely does.", s: ["lpi-zinc", "lpi-calcium"] },
+      ],
       videos: [
         { id: "34FTvJZCrt4", note: "Trace elements and what each does." },
         { id: "tzIPjcHyQak", note: "How lack of iodine leads to goitre." },
         { id: "s0hPJii3DDo", note: "Micronutrient deficiencies as a whole." },
-      ],
-      practice: {
-        title: "Redesign one meal for iron",
-        steps: [
-          "Take your usual lunch and list what helps iron absorption and what blocks it.",
-          "Add a vitamin C food: tomato salad, green pepper, lemon juice or papaya.",
-          "Move tea or coffee to at least one hour after eating for a week.",
-          "Check that the salt at home says it is iodised, and store it in a closed container.",
-        ],
-      },
-      checklist: [
-        "I can explain haem and non-haem iron",
-        "I can name two helpers and two blockers of iron absorption",
-        "I can say why iodised salt matters in pregnancy",
-        "I moved my coffee away from my main meal",
-      ],
-      quiz: [
-        { q: "What improves iron absorption from misir wot?", options: ["Black tea with the meal", "Fresh tomato and green pepper salad", "Extra bran", "Coffee straight after"], answer: 1, why: "Vitamin C helps absorb plant iron. Tea, coffee and bran reduce it." },
-        { q: "Why might the iron figure for teff mislead you?", options: ["Teff has no iron", "Much can be soil iron, and phytate limits absorption", "Iron is destroyed by baking", "Teff iron is all haem iron"], answer: 1, why: "Studies in Ethiopia found most iron in injera batter came from soil, and absorption was very low." },
-        { q: "Iodine deficiency in pregnancy mainly threatens the baby's:", options: ["Teeth", "Brain development", "Hair", "Appetite"], answer: 1, why: "Iodine is essential for thyroid hormone, which guides brain development." },
       ],
       care: "Don't take iron tablets on a guess. Tiredness has many causes, and too much iron is harmful. Ask for a haemoglobin or ferritin test first.",
     },
@@ -306,7 +368,6 @@ export const nutrients: Stage = {
       am: "ውሃ",
       summary: "Judge hydration sensibly and know how to use ORS.",
       hours: 2,
-      why: "Water is the nutrient you would miss first. It is also where simple knowledge saves lives, because diarrhoea kills children by drying them out, and the treatment costs a few cents.",
       model: [
         "Your body is more than half water, kept at a steady saltiness.",
         "Lose water and the blood gets saltier. The brain notices, makes you thirsty and tells the kidneys to save water, so **urine turns dark**.",
@@ -323,29 +384,21 @@ export const nutrients: Stage = {
         { text: "Safe water matters as much as enough water. If the source is doubtful, boil or treat it, and store it in a covered container with a narrow neck or a tap.", s: ["who-foodsafety", "who-diarrhoea"] },
         { text: "On strict fasting days without water, plan your drinking for the open hours and avoid heavy work in the midday heat." },
       ],
+      faq: [
+        { q: "Do I need eight glasses a day?", a: "It is a handy rule, not a law. Adequate total water is about 2.0 litres for women and 2.5 for men, and that includes food.", s: ["efsa-water"] },
+        { q: "Do coffee and tea dehydrate me?", a: "Not at normal amounts. They count towards fluid. Alcohol does make you lose water." },
+        { q: "How do I use ORS?", a: "Dissolve one full packet in exactly the volume of safe water printed on it. Give small sips often, keep feeding, and add zinc for children. Too little water makes it dangerous.", s: ["who-diarrhoea"] },
+        { q: "When is diarrhoea an emergency?", a: "Sunken eyes, no tears or urine, unusual sleepiness, unable to drink, blood in stool, or a very young baby. Go now, and give ORS on the way.", s: ["who-diarrhoea"] },
+        { q: "Does lemon or warm water burn fat?", a: "No. Water helps only when it replaces sweet drinks." },
+      ],
+      expert: [
+        { title: "Two compartments", text: "About two thirds of body water is inside cells, with potassium. One third is outside, with sodium. Sodium therefore sets the volume of blood.", s: ["text-anatomy"] },
+        { title: "ADH and aldosterone", text: "ADH keeps water when blood gets concentrated. Aldosterone keeps sodium when blood volume falls. Older people respond less and feel less thirst.", s: ["text-anatomy"] },
+        { title: "Low blood sodium", text: "In marathon runners and some patients, it is caused by too much water relative to sodium. Headache, confusion and seizures follow. More plain water makes it worse.", s: ["text-hawaii"] },
+      ],
       videos: [
         { id: "9iMGFqMmUFs", note: "What dehydration does." },
         { id: "i0h7N1ukZ4A", note: "Why \"eight glasses\" is a rule of thumb rather than a law." },
-      ],
-      practice: {
-        title: "Learn ORS before you need it",
-        steps: [
-          "Buy one packet of ORS from a pharmacy and read the instructions in full.",
-          "Find a container at home that measures the exact volume of clean water it asks for.",
-          "Teach one parent you know how to mix it and when to go to a health centre.",
-          "Track your own urine colour for three days and note when it is darkest.",
-        ],
-      },
-      checklist: [
-        "I can explain how the body signals dehydration",
-        "I can explain why ORS has both sugar and salt",
-        "I know the danger signs that need a health centre",
-        "I have ORS at home and know how to mix it",
-      ],
-      quiz: [
-        { q: "Why does ORS contain sugar as well as salt?", options: ["For taste only", "Glucose helps the gut absorb sodium and water", "To stop infection", "To raise energy intake"], answer: 1, why: "Glucose and sodium are absorbed together, and water follows." },
-        { q: "During a child's diarrhoea you should:", options: ["Stop all food", "Stop breastfeeding", "Give ORS and zinc and keep feeding", "Give only tea"], answer: 2, why: "ORS replaces losses, zinc shortens the illness, and feeding protects against malnutrition." },
-        { q: "Dark yellow urine in a healthy adult usually means:", options: ["Kidney failure", "They should drink more", "Too much protein", "Nothing at all"], answer: 1, why: "It is commonly a sign of concentrated urine. Colour that stays dark or turns red or brown needs a check-up." },
       ],
       care: "Take a child to a health facility quickly if they can't drink, vomit everything, have blood in the stool, sunken eyes, or are very sleepy or floppy.",
     },

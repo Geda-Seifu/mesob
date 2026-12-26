@@ -12,7 +12,6 @@ export const lifecycle: Stage = {
       am: "እርግዝና እና ጡት ማጥባት",
       summary: "Give safe, evidence-based food advice before, during and after pregnancy.",
       hours: 4,
-      why: "Nutrition before and during pregnancy shapes the health of two people for decades. It is also a time crowded with food taboos, some harmless and some that take the best foods away from the person who needs them most.",
       model: [
         "Pregnancy is mostly about **quality before quantity**. Extra energy needs are small at first, but the need for iron and folate jumps.",
         "The baby is built from the mother's stores. If they start empty, both go short.",
@@ -30,30 +29,23 @@ export const lifecycle: Stage = {
         { text: "Exclusive breastfeeding under six months rose from 49% in 2005 to 59% in 2019. The most common extra given too early was water, which a baby on breast milk doesn't need, even in heat.", s: ["et-dhs", "who-complementary"] },
         { text: "Genfo, atmit, eggs, telba and chicken soup after birth are good traditions. Limiting eggs, milk or greens in pregnancy for fear of a big baby has no good basis." },
       ],
+      faq: [
+        { q: "Should I eat for two?", a: "No. Nothing extra in the first trimester, then about 340 kcal, then 450. That is one good snack or small meal.", s: ["niddk-pregnancy"] },
+        { q: "When should I start folic acid?", a: "Before pregnancy if you can. The neural tube closes in the first weeks, often before you know.", s: ["who-ifa", "lpi-folate"] },
+        { q: "Do eggs, milk or meat make the baby too big?", a: "No good evidence says so. Avoiding them removes protein, iron and B12 just when they are needed." },
+        { q: "How do I cope with nausea?", a: "Small dry snacks, cold foods, ginger and frequent sips. Vitamin B6 has trial support, so ask at your clinic. If you can't keep water down, go in.", s: ["lpi-b6"] },
+        { q: "Which foods increase breast milk?", a: "None reliably. Frequent feeding does. Eat enough and drink to thirst. Telba and atmit are fine as food.", s: ["who-iycf"] },
+      ],
+      expert: [
+        { title: "Physiological dilution", text: "Plasma grows more than red cells, so haemoglobin falls normally. The anaemia cut-off drops from 120 to 110 g/L, and to 105 in the second trimester.", s: ["who-hb"] },
+        { title: "Gestational diabetes", text: "Placental hormones raise insulin resistance after mid-pregnancy. If the pancreas can't keep up, glucose rises. Food spread over the day and walking come first, then insulin if needed." },
+        { title: "Iodine", text: "Needs rise to 250 µg a day, because the baby depends on the mother's thyroid hormone early on. Iodised salt is the practical source.", s: ["lpi-iodine"] },
+        { title: "Early life programming", text: "Undernutrition in the womb is linked with later diabetes and heart disease. It is one reason stunting and obesity can meet in the same life." },
+      ],
       videos: [
         { id: "gCDoimwhSVM", note: "Folic acid and iron, from a public health service." },
         { id: "7-LY2Fq3Pmo", note: "Nursing school summary of needs in pregnancy." },
         { id: "BIa4Atx1gXs", note: "Benefits of breastfeeding for both." },
-      ],
-      practice: {
-        title: "One day's plate for a pregnant woman",
-        steps: [
-          "Plan a full non-fasting day for a woman in her second trimester using market foods.",
-          "Mark sources of iron, folate, calcium, protein and iodine.",
-          "Add the timing of her iron tablet and her coffee.",
-          "Write a fasting version, then list what is harder to cover and why she may choose the exemption.",
-        ],
-      },
-      checklist: [
-        "I know the WHO iron and folic acid doses",
-        "I can state extra energy needs by trimester",
-        "I can list foods to avoid with reasons",
-        "I can answer three local food taboos kindly",
-      ],
-      quiz: [
-        { q: "When is folic acid most useful for preventing neural tube defects?", options: ["After birth", "In the last month", "Before conception and in the first weeks", "Only while breastfeeding"], answer: 2, why: "The neural tube closes very early, so starting before conception is ideal." },
-        { q: "Extra energy needed in the first trimester, at a healthy starting weight:", options: ["None", "300 kcal", "600 kcal", "Double"], answer: 0, why: "Needs rise from the second trimester." },
-        { q: "A three-month-old on breast milk in hot weather needs:", options: ["Extra water", "Sugar water", "Breast milk only", "Thin atmit"], answer: 2, why: "Breast milk contains enough water. Other fluids bring infection risk and displace milk." },
       ],
       care: "This lesson supports antenatal care and does not replace it. Bleeding, severe headache, swelling of the face, fever or reduced movement of the baby need urgent care.",
     },
@@ -63,7 +55,6 @@ export const lifecycle: Stage = {
       am: "የመጀመሪያዎቹ 1,000 ቀናት",
       summary: "Feed a baby from six months to two years with local foods.",
       hours: 4,
-      why: "From conception to the second birthday, brain and body grow faster than they ever will again. Most stunting happens in this window, and much of it is hard to reverse later. No topic in this course has a higher return.",
       model: [
         "At six months, breast milk alone stops being enough. A gap opens, and complementary food has to fill it.",
         "A baby's stomach is tiny. So each spoon must be **thick, varied and frequent**.",
@@ -82,32 +73,24 @@ export const lifecycle: Stage = {
         { text: "Improve genfo or atmit by cooking it thick, then stirring in egg, ground peanut or legume flour, mashed gomen or carrot, and a little oil.", s: ["who-iycf"] },
         { text: "One egg a day is among the simplest strong additions where families can manage it. Fasting rules are not meant for small children.", s: ["et-fast-children"] },
       ],
+      faq: [
+        { q: "When should I start food?", a: "At six months, with breast milk continuing to two years or beyond.", s: ["who-iycf"] },
+        { q: "Can a baby under six months have water?", a: "No. Breast milk has all the water needed, even in heat. Other water brings infection and replaces milk.", s: ["who-complementary"] },
+        { q: "When can a baby eat egg and meat?", a: "From six months, well cooked and mashed. They are among the best first foods for iron and protein.", s: ["who-complementary"] },
+        { q: "What about peanut allergy?", a: "Giving smooth peanut early protects. In high-risk babies, 1.9% became allergic when they ate it, against 13.7% who avoided it. With severe eczema or egg allergy, see a doctor first.", s: ["leap"] },
+        { q: "My child refuses food. What helps?", a: "Offer again calmly, up to ten times or more. Eat together, let them touch food, and never force. Check growth and illness." },
+      ],
+      expert: [
+        { title: "The energy gap", text: "A baby's stomach is small, so watery porridge fills it before it feeds. Thickness, a little oil and ground nuts raise energy per spoon.", s: ["who-complementary"] },
+        { title: "Why iron comes first", text: "Stores from birth run low at about six months, and breast milk has little. Delayed cord clamping raises the starting stock.", s: ["lpi-iron"] },
+        { title: "Growth faltering has many causes", text: "Food, repeated infection, poor sanitation, the mother's own nutrition and care all interact. Food alone closes only part of the stunting gap.", s: ["who-malnutrition"] },
+      ],
       videos: [
         { id: "y3QxIcLoRe4", note: "Why the window matters." },
         { id: "MM380ou7rS4", note: "UNICEF: when to start solid food." },
         { id: "zZk9yQrWdAg", note: "UNICEF: feeding from 6 to 12 months." },
         { id: "AR_07ZbeDPw", note: "Ethiopian TV spot on variety." },
         { id: "AJncJ3j3ZBk", note: "Ethiopian TV spot on thickness." },
-      ],
-      practice: {
-        title: "Cook the better bowl",
-        steps: [
-          "Cook a small thin atmit and a small thick enriched genfo with egg, legume flour and mashed vegetable.",
-          "Do the spoon test: tilt the spoon. Does it stay or run off?",
-          "Count the food groups in each bowl.",
-          "Write a five-line guide in Amharic that a new mother could keep on the wall.",
-        ],
-      },
-      checklist: [
-        "I can state when, how often, how thick and how varied",
-        "I can enrich a cereal porridge with local foods",
-        "I can list what to avoid under one and under two",
-        "I can explain stunting to a parent without blame",
-      ],
-      quiz: [
-        { q: "An 8-month-old should have complementary food:", options: ["Once a day", "2–3 times a day", "6 times a day", "Not yet"], answer: 1, why: "2–3 times at 6–8 months, plus breast milk, then 3–4 times from 9 months." },
-        { q: "What best improves thin barley atmit?", options: ["More sugar", "More water", "Cook it thick with egg and legume flour", "A stock cube"], answer: 2, why: "Thickness gives energy, and egg with legume adds protein, fat and micronutrients." },
-        { q: "Why no honey before 12 months?", options: ["It causes allergy", "Risk of infant botulism", "It is too sweet", "It blocks iron"], answer: 1, why: "Honey can carry spores that a baby's gut can't yet control." },
       ],
       care: "A child who is losing weight, has swollen feet, or has an arm measurement in the red zone needs a health facility the same day.",
     },
@@ -117,7 +100,6 @@ export const lifecycle: Stage = {
       am: "ልጆች እና ታዳጊዎች",
       summary: "Support growth, school performance and a calm relationship with food.",
       hours: 3,
-      why: "Teenagers grow almost as fast as toddlers while skipping breakfast, buying snacks and hearing new messages about their bodies. Habits and bones built now last.",
       model: [
         "Division of responsibility: **the adult decides what, when and where. The child decides whether and how much.**",
         "Growth is a curve and not a single number. A steady line matters more than being at the middle.",
@@ -134,29 +116,22 @@ export const lifecycle: Stage = {
         { text: "Biscuits, chips and sweet drinks near schools are the cheapest foods to sell and the poorest to eat. WHO reports that 86% of adolescents worldwide don't move enough.", s: ["who-inactivity"] },
         { text: "In central Ethiopia, about 10% of schoolchildren studied were overweight or obese, while 19% were underweight: both problems in the same classrooms.", s: ["et-vitd"] },
       ],
+      faq: [
+        { q: "My child is a picky eater. Should I worry?", a: "Not if growth is steady and they are active. You choose what and when, they choose how much." },
+        { q: "Will milk or eggs make my child taller?", a: "They help a child reach their own height by adding protein, zinc and calcium. They can't go beyond the genes." },
+        { q: "Does sugar make children hyperactive?", a: "Controlled studies don't show it. Sugar does cause tooth decay and pushes out better food.", s: ["who-diet"] },
+        { q: "Is it safe for teenagers to lift weights?", a: "Yes, with good technique and supervision. It strengthens bone and doesn't stop growth.", s: ["who-activity"] },
+        { q: "My teenager skips meals and hides food. What do I do?", a: "Stay calm and speak privately. Fast weight change, fear of food or vomiting needs a health professional soon.", s: ["nimh-ed"] },
+      ],
+      expert: [
+        { title: "Reading a growth chart", text: "The line matters more than the point. Crossing two major centile lines, or a flat stretch, needs an explanation. A Z-score of −2 marks stunting or wasting.", s: ["who-growth"] },
+        { title: "Peak bone mass", text: "Most of the adult skeleton is built by the end of the teens. Calcium, vitamin D, protein, periods and impact exercise all feed it, and it is hard to make up later.", s: ["lpi-calcium"] },
+        { title: "Puberty and iron", text: "Growth and larger blood volume raise iron needs in both sexes. Girls stay high because of periods, while boys drop once growth ends.", s: ["lpi-iron"] },
+      ],
       videos: [
         { id: "NflISIq7V8w", note: "What stunting is and what it does later." },
         { id: "TsZlTe_4LTU", note: "WHO on childhood obesity." },
         { id: "wAIQhuTzGCI", note: "A talk on why children's nutrition is everybody's business." },
-      ],
-      practice: {
-        title: "Five lunchboxes",
-        steps: [
-          "Design five school lunchboxes, each with at least four food groups and no sweet drink.",
-          "Keep each within a real daily budget from your area.",
-          "Let a child or teenager choose their favourite two and improve the rest with them.",
-        ],
-      },
-      checklist: [
-        "I can read a growth chart in outline",
-        "I can explain iron and calcium needs in the teen years",
-        "I can apply the division of responsibility",
-        "I have five affordable lunchboxes",
-      ],
-      quiz: [
-        { q: "Can you use BMI 25 as the overweight cut-off for a 10-year-old?", options: ["Yes", "No, use BMI-for-age", "Only for boys", "Only if tall"], answer: 1, why: "Children are judged against age and sex standards." },
-        { q: "Why do teenage girls need more iron than boys?", options: ["They grow taller", "Menstrual losses", "They eat less meat", "They sleep less"], answer: 1, why: "Menstruation adds iron losses on top of growth." },
-        { q: "In the division of responsibility, the child decides:", options: ["What is served", "When meals happen", "Whether and how much to eat", "Where to eat"], answer: 2, why: "The adult sets what, when and where. The child listens to their own hunger." },
       ],
     },
     {
@@ -165,7 +140,6 @@ export const lifecycle: Stage = {
       am: "ጤናማ እርጅና",
       summary: "Protect muscle, bone and appetite after 60.",
       hours: 2,
-      why: "Older people need less energy but no fewer nutrients, so each bite must count for more. Losing muscle is what turns an active grandparent into a dependent one, and much of it can be slowed.",
       model: [
         "Muscle is a savings account. From middle age, small withdrawals happen every year.",
         "**Protein is the deposit and strength exercise is the bank.** One doesn't work well without the other.",
@@ -182,29 +156,20 @@ export const lifecycle: Stage = {
         { text: "Strict fasting in old age can speed muscle loss. Talk with the person and their priest or imam about what is wise." },
         { text: "Eating together is a strength of Ethiopian homes. Older people who eat alone tend to eat less." },
       ],
+      faq: [
+        { q: "Is weight loss normal with age?", a: "No. Losing 5% in six months without trying needs a check for illness, low mood, teeth or medicines." },
+        { q: "Is it too late to build muscle at 70?", a: "No. Strength training works at every age. Start with standing up from a chair, twice a week.", s: ["who-activity"] },
+        { q: "Do older people need less food?", a: "Less energy, but more protein and the same or more vitamins and minerals. Each meal has to count for more.", s: ["protage"] },
+        { q: "Which supplements make sense?", a: "Vitamin D if sunlight is low, and B12 if tests are low. Calcium from food first.", s: ["lpi-d", "lpi-b12", "lpi-calcium"] },
+      ],
+      expert: [
+        { title: "Sarcopenia", text: "Loss of strength and muscle with age. Test grip or five chair stands. Older muscle resists the protein signal, so aim for 25–30 g at each main meal.", s: ["protage"] },
+        { title: "Anorexia of ageing", text: "Weaker smell and taste, slower stomach emptying, loneliness and medicines all lower appetite. Fortify food (milk powder, egg, oil) before buying supplements." },
+        { title: "Bone", text: "Resorption outruns formation after midlife, faster in women after menopause. Fracture prevention combines bone, muscle and fall prevention.", s: ["nhs-osteo"] },
+      ],
       videos: [
         { id: "fcXxI_htZS0", note: "Nutrition in healthy ageing, in short." },
         { id: "Bh2WWrLGGJY", note: "Mayo Clinic podcast on fighting muscle loss." },
-      ],
-      practice: {
-        title: "Help one older person",
-        steps: [
-          "Ask an older relative what they ate yesterday and estimate the protein.",
-          "Compare with their weight × 1.0–1.2 g, unless they have kidney disease.",
-          "Agree on one easy addition, such as an egg at breakfast.",
-          "Do ten slow chair stands together, three days this week, with something to hold.",
-        ],
-      },
-      checklist: [
-        "I can explain sarcopenia simply",
-        "I can set a protein target for a person over 65",
-        "I know the signs that call for a B12 test",
-        "I helped one older person make a change",
-      ],
-      quiz: [
-        { q: "Compared with younger adults, healthy people over 65 need:", options: ["Less protein", "The same", "More protein per kg", "No protein at night"], answer: 2, why: "1.0–1.2 g/kg against 0.83 g/kg." },
-        { q: "What protects muscle best?", options: ["Protein alone", "Rest", "Protein with strength exercise", "Vitamin C"], answer: 2, why: "Exercise is the signal and protein is the material." },
-        { q: "Who should not raise protein without advice?", options: ["People with severe kidney disease", "People with grey hair", "Women", "Anyone over 60"], answer: 0, why: "Severe kidney disease may call for limiting protein." },
       ],
       care: "Unplanned weight loss in an older person is a warning sign. It needs a medical check and not only more food.",
     },

@@ -12,7 +12,6 @@ export const table: Stage = {
       am: "የኢትዮጵያ የአመጋገብ መመሪያ",
       summary: "Use the six food groups and eleven messages to judge any plate.",
       hours: 3,
-      why: "Ethiopia published its first food-based dietary guidelines in 2022, built on local foods, seasons, prices and fasting. For daily life here they are more useful than any imported food pyramid.",
       model: [
         "The guide is drawn as a **meskel flower**. Each petal is a food group, and a glass of water sits in the centre.",
         "One petal is not a flower. A big plate of injera with a little shiro is one large petal and one small one.",
@@ -29,30 +28,21 @@ export const table: Stage = {
         { text: "The guidelines apply to everyone over two years old. Younger children have their own feeding advice, covered in stage 4.", s: ["et-fbdg"] },
         { text: "Diet modelling was done separately for non-fasting, intermittent fasting and continuous fasting diets, so fasting was planned for from the start.", s: ["et-fbdg"] },
       ],
+      faq: [
+        { q: "What should one plate look like?", a: "About half vegetables, a quarter injera or other staple, a quarter legumes, egg, fish or meat, with a little oil.", s: ["niddk-diabetes", "et-fbdg"] },
+        { q: "How many food groups should I eat a day?", a: "Aim for all six. On fasting days aim for five and put extra weight on legumes, nuts and seeds.", s: ["et-fbdg"] },
+        { q: "I can't afford meat and fruit daily. What first?", a: "Legumes daily, any dark green leaf, an egg when possible, and whatever fruit is in season. These give the most nutrition per birr." },
+        { q: "Is 100–200 g of fruit and vegetables enough?", a: "It is the national first step. WHO's target is 400 g, about five handfuls.", s: ["et-fbdg", "who-diet"] },
+      ],
+      expert: [
+        { title: "How a food guide is built", text: "Experts model real diets, prices and gaps, then find the smallest changes that meet nutrient targets. The result has to be something people would eat, not only something that adds up.", s: ["et-fbdg"] },
+        { title: "Diversity scores", text: "Women's minimum diversity is at least 5 of 10 food groups in 24 hours. It predicts micronutrient adequacy for a population. It doesn't diagnose one person." },
+        { title: "Energy density and nutrient density", text: "Energy density is kcal per gram. Nutrient density is nutrients per kcal. Gomen is low in the first and high in the second, which is ideal for weight control. Small children need food high in both." },
+      ],
       videos: [
         { id: "ry1fmlajMgA", note: "The researchers explain how the guidelines were developed." },
         { id: "Qhc0KoJcYOE", note: "Amharic TV segment on eating a balanced diet." },
         { id: "r_l81U9ifbo", note: "A longer Amharic explainer. Compare its food groups with the official six." },
-      ],
-      practice: {
-        title: "Score three days on the plate checker",
-        steps: [
-          "Open the plate checker on this site and tick what you ate at each main meal today.",
-          "Note which groups are missing most often.",
-          "Choose the cheapest food from a missing group at your market and add it tomorrow.",
-          "Repeat for three days and see if you reach six.",
-        ],
-      },
-      checklist: [
-        "I can list the six food groups with two local foods each",
-        "I know the four-per-meal, six-per-day target",
-        "I can recall the limits for salt, sugar, oil and alcohol",
-        "I have scored three days of eating",
-      ],
-      quiz: [
-        { q: "How many food groups should each meal contain?", options: ["At least 2", "At least 3", "At least 4", "All 6"], answer: 2, why: "At least four groups per meal and six per day." },
-        { q: "Which plate already has four groups?", options: ["Injera with shiro", "Injera, misir wot cooked in oil, and gomen", "Bread with tea", "Pasta with oil"], answer: 1, why: "Cereal, legume, fat and vegetable make four." },
-        { q: "The Ethiopian daily salt limit is:", options: ["Under 2 g", "Under 5 g", "Under 10 g", "No limit"], answer: 1, why: "Under 5 g, about a level teaspoon from all sources, the same as WHO." },
       ],
     },
     {
@@ -61,7 +51,6 @@ export const table: Stage = {
       am: "ጤፍ እና እንጀራ",
       summary: "Explain what teff really offers, without the superfood hype.",
       hours: 3,
-      why: "Teff is sold abroad as a miracle and eaten at home without a second thought. The truth is in between. It is an excellent whole grain with a real iron absorption problem that better fermentation can improve.",
       model: [
         "A teff grain is so small that it is nearly always milled whole. The bran and germ come along, bringing fibre, minerals and phytate.",
         "**Ersho**, the starter, is a living community of yeasts and bacteria. They eat sugars, make acid and gas, and open the eyes of the injera.",
@@ -79,30 +68,22 @@ export const table: Stage = {
         { text: "Injera mixed with sorghum, barley, maize or rice changes the fibre, blood sugar response and gluten content. In one small test, corn injera had a much higher glycemic index than teff (97 against 36).", s: ["et-gi"] },
         { text: "One large injera is a big portion of starch. For people with diabetes, how much matters more than which colour." },
       ],
+      faq: [
+        { q: "Is teff gluten-free?", a: "Pure teff is. Mixed injera often contains wheat or barley, and mills can contaminate it. With coeliac disease, ask every time.", s: ["niddk-celiac"] },
+        { q: "Is teff good for diabetes?", a: "Better than many refined starches in one small test (GI 36), but portion still decides. Keep injera to a quarter of the plate.", s: ["et-gi", "niddk-diabetes"] },
+        { q: "Red or white teff?", a: "Whichever you like or can afford. The difference is small, and part of the extra iron in darker teff is soil.", s: ["et-tef-soil"] },
+        { q: "Does injera contain probiotics?", a: "No. Baking kills the microbes. What remains is lower phytate and the taste." },
+        { q: "How can I get more iron from injera?", a: "Replace a tenth of the teff with whole wheat flour before fermenting, unless someone must avoid gluten. Add a vitamin C salad and keep coffee for later.", s: ["et-tef-iron", "tea-iron"] },
+      ],
+      expert: [
+        { title: "Phytase does the work", text: "Phytic acid binds iron and zinc. The enzyme phytase cuts it apart in an acidic, wet batter. Teff has little active phytase and wheat has more, which explains the wheat trick.", s: ["et-tef-iron"] },
+        { title: "Aim for a ratio", text: "Lowering phytate a little changes little. Iron absorption improves clearly when the phytate to iron molar ratio falls below about 1, and vitamin C softens the effect.", s: ["et-tef-iron"] },
+        { title: "Reading a food table", text: "Teff's iron ranges widely between tables because of soil and threshing on the ground. Always ask how a sample was cleaned, and compare cooked with cooked.", s: ["et-tef-soil", "usda-fdc"] },
+      ],
       videos: [
         { id: "DVKRdPjZHu0", note: "How teff is grown and harvested, and why soil gets in." },
         { id: "sDOZn7SfRoI", note: "Scientists define fermented foods and how they differ from probiotics." },
         { id: "1sISguPDlhY", note: "Food, fibre and gut microbes." },
-      ],
-      practice: {
-        title: "Run a batter experiment",
-        steps: [
-          "Make two small batches: one with your usual teff, one with a tenth of it replaced by whole wheat flour (not if anyone avoids gluten).",
-          "Ferment both for the same number of days.",
-          "Record smell, bubbles, texture, taste and the number of eyes.",
-          "Weigh one finished injera and work out its energy and protein from the teff figures as a rough estimate.",
-        ],
-      },
-      checklist: [
-        "I can explain what ersho does",
-        "I can say why phytate matters and two ways to lower it",
-        "I can correct the claim that teff alone fixes anaemia",
-        "I know when injera isn't gluten-free",
-      ],
-      quiz: [
-        { q: "Why did adding whole wheat flour help iron absorption?", options: ["Wheat has more iron", "Wheat brings phytase, which breaks down phytate", "Wheat has gluten", "It lowers the acid"], answer: 1, why: "Teff has little phytase of its own. Wheat phytase breaks down phytate during fermentation." },
-        { q: "Is injera a source of live probiotics?", options: ["Yes, always", "No, baking kills the microbes", "Only red teff", "Only on day one"], answer: 1, why: "The heat of the mitad kills them. Fermentation still improves the food before baking." },
-        { q: "A person with coeliac disease can safely eat:", options: ["Any injera", "Pure teff injera with no cross-contact", "Teff and barley injera", "Wheat injera, fermented long"], answer: 1, why: "Only pure teff kept away from wheat and barley is safe. Fermentation doesn't remove gluten reliably." },
       ],
     },
     {
@@ -111,7 +92,6 @@ export const table: Stage = {
       am: "ሽሮ፣ ምስር፣ ጎመን እና ወጥ",
       summary: "Cook the same dishes with more nutrition and less salt and oil.",
       hours: 3,
-      why: "What happens in the pot decides whether a cheap plate is excellent or just filling. Small habits, such as when you add the salt and how long you boil the gomen, repeat hundreds of times a year.",
       model: [
         "A wot has four levers: **base** (onion, slowly cooked), **body** (legume, vegetable or meat), **fat**, and **salt with spice**.",
         "Turn the body up, and the fat and salt down. Berbere, garlic, ginger, korerima and slow onions carry the flavour.",
@@ -129,29 +109,21 @@ export const table: Stage = {
         { text: "Another study linked the disease to eating grass pea alone, eating the immature seeds, and mixing it with too little cereal. In hard times, mixing it with other grains and legumes matters.", s: ["et-grasspea-23"] },
         { text: "Red pepper, groundnut and maize are the Ethiopian foods most studied for **aflatoxin**, a mould poison that harms the liver. Buy dry, store dry, and throw out anything mouldy. Cooking doesn't destroy it reliably.", s: ["et-aflatoxin", "who-mycotoxins"] },
       ],
+      faq: [
+        { q: "Is shiro a good source of protein?", a: "Yes when thick. A thin shiro is mostly water and oil. More flour or added lentils fixes it." },
+        { q: "How much oil should go in a wot?", a: "The guideline is 15–20 g a person for the whole day, a bit over a tablespoon. For a family of five, that is about five tablespoons a day across all dishes.", s: ["et-fbdg"] },
+        { q: "Is guaya safe?", a: "Occasionally and mixed with other foods, yes. As the main food for weeks or months it can cause permanent leg weakness.", s: ["et-grasspea", "et-grasspea-23"] },
+        { q: "Can I cut mould off and use the rest?", a: "Not with grain, nuts or berbere. The poison spreads where you can't see it and cooking doesn't reliably destroy it. Throw it out.", s: ["who-mycotoxins"] },
+        { q: "How do I cut salt without losing taste?", a: "Reduce it a little each week, use garlic, ginger, lemon and unsalted berbere, and drop the stock cube first.", s: ["who-sodium", "who-diet"] },
+      ],
+      expert: [
+        { title: "Lathyrism", text: "Grass pea contains ODAP, a compound that overstimulates nerve cells. Drought raises the danger twice: the plant survives when others fail, and people have little else to mix it with.", s: ["et-grasspea", "et-grasspea-23"] },
+        { title: "Aflatoxin", text: "It is activated in the liver, damages DNA and multiplies the liver cancer risk of hepatitis B. Drying, sorting and dry storage prevent it. So does the hepatitis B vaccine, by removing the partner." },
+        { title: "Matrix effects", text: "Whole lentils, ground shiro and lentil flour have the same nutrients on paper, but intact cell walls slow digestion. Structure changes the glucose response, not only content." },
+      ],
       videos: [
         { id: "UN241iV3VKA", note: "A hospital programme on using legumes daily." },
         { id: "6hFxSJcq-KU", note: "What cooking does to nutrients in vegetables." },
-      ],
-      practice: {
-        title: "Rewrite one family recipe",
-        steps: [
-          "Cook your usual shiro or misir and measure everything: flour, oil, salt, water.",
-          "Work out salt and oil per person.",
-          "Cook it again with a third less salt and oil, double the garlic, and more legume.",
-          "Serve both without saying which is which and write down the reactions.",
-        ],
-      },
-      checklist: [
-        "I can name the four levers of a wot",
-        "I cook gomen in a way that keeps its vitamins",
-        "I know my household's salt per person",
-        "I can explain the risks of guaya and mouldy pepper",
-      ],
-      quiz: [
-        { q: "Which habit keeps the most vitamin C in gomen?", options: ["Boil long and throw out the water", "Cook briefly in little water", "Soak chopped leaves overnight", "Reheat several times"], answer: 1, why: "Vitamin C is lost to heat, water and time." },
-        { q: "The main danger of eating grass pea as a staple for months is:", options: ["Goitre", "Permanent leg weakness", "Night blindness", "Kidney stones"], answer: 1, why: "It causes neurolathyrism, which can't be reversed." },
-        { q: "How should you handle mouldy berbere?", options: ["Roast it well", "Sun-dry it and use it", "Throw it away", "Mix it with fresh berbere"], answer: 2, why: "Aflatoxin survives ordinary cooking and drying." },
       ],
     },
     {
@@ -160,7 +132,6 @@ export const table: Stage = {
       am: "የምግብ ደህንነት",
       summary: "Explain the risks of tere siga and raw milk, and prevent most food poisoning.",
       hours: 3,
-      why: "Tere siga, kitfo and fresh milk are loved foods with real risks. People will keep eating them, so an expert has to explain the risk honestly and offer safer ways, without scolding.",
       model: [
         "Food becomes dangerous in three ways: something **arrives** (from hands, soil, the animal), it **grows** (in warmth and time), or it **survives** (undercooking).",
         "Break any link and most illness disappears.",
@@ -177,30 +148,22 @@ export const table: Stage = {
         { text: "Bring raw milk to the boil before drinking it or making ayib. Souring it into ergo doesn't reliably kill Brucella.", s: ["who-brucellosis"] },
         { text: "Fasting ends with a feast. Large amounts of meat left warm for hours at Fasika or Gena are a perfect growth chamber, so cook in batches and reheat until steaming." },
       ],
+      faq: [
+        { q: "Is kitfo safe?", a: "Fully cooked, yes. Raw always carries some risk, and leb leb lowers it without removing it. Pregnant women, children and ill people should have it cooked.", s: ["who-foodsafety", "et-taenia"] },
+        { q: "Do lemon, mitmita or areke kill the germs?", a: "No. None of them makes raw meat safe.", s: ["who-foodsafety"] },
+        { q: "Is raw milk more nutritious?", a: "Not in any way that matters. Boiling loses a little vitamin and removes Brucella and other dangerous bacteria.", s: ["who-brucellosis"] },
+        { q: "How long can cooked wot stay out?", a: "No more than two hours at room temperature. Then chill it, and reheat until steaming all through.", s: ["who-fivekeys"] },
+        { q: "Do I have tapeworm?", a: "Moving white segments in the stool are the classic sign. It is easily treated, so ask for a stool test and proper medicine.", s: ["who-taenia"] },
+      ],
+      expert: [
+        { title: "The danger zone", text: "Bacteria grow fast between 5 and 60 °C. Cook the centre to 70 °C, and cool leftovers in shallow containers.", s: ["who-fivekeys"] },
+        { title: "HACCP", text: "List hazards, find the steps that control them, set a limit, monitor, correct, record. In a kitchen, the critical steps are usually cooking, cooling and reheating." },
+        { title: "Infection or toxin", text: "Vomiting within hours suggests a toxin already in the food, and reheating may not destroy it. Diarrhoea and fever a day or more later suggest infection." },
+      ],
       videos: [
         { id: "ONkKy68HEIM", note: "The five keys, by WHO itself." },
         { id: "2SLhWgHEIc8", note: "How beef tapeworm infects and is treated." },
         { id: "ih8Pm5ki7_0", note: "Brucellosis: causes, symptoms, treatment." },
-      ],
-      practice: {
-        title: "Inspect your own kitchen",
-        steps: [
-          "Follow one meal from market to plate and note each point where something could arrive, grow or survive.",
-          "Check: separate board or washing for raw meat? Soap by the sink? Leftovers covered and cooled?",
-          "Fix the single weakest point this week.",
-          "Practise a kind, one-minute explanation of raw meat risk for a family member who loves it.",
-        ],
-      },
-      checklist: [
-        "I can recite the five keys",
-        "I can explain tapeworm and brucellosis simply",
-        "I can say who should never eat raw meat or milk",
-        "I fixed one weak point in my kitchen",
-      ],
-      quiz: [
-        { q: "Does lemon or mitmita make raw meat safe?", options: ["Yes, acid kills everything", "Yes, if left an hour", "No", "Only for beef"], answer: 2, why: "Neither reliably kills parasites or bacteria. Thorough cooking does." },
-        { q: "Long-lasting, returning fever after drinking raw milk suggests:", options: ["Scurvy", "Brucellosis", "Goitre", "Lactose intolerance"], answer: 1, why: "Brucellosis is a classic cause and needs medical treatment." },
-        { q: "Which step stops bacteria from growing?", options: ["Keeping cooked food warm on the table all day", "Keeping food properly hot or cold", "Adding more berbere", "Covering it at room temperature"], answer: 1, why: "Bacteria multiply at room temperature. Steaming hot or cold storage stops growth." },
       ],
       care: "Fever lasting more than a few days, blood in the stool, or worm segments need a clinic visit. Avoid treating yourself with traditional kosso, which can be toxic in the wrong dose.",
     },
@@ -210,7 +173,6 @@ export const table: Stage = {
       am: "ጾም እና ረመዳን",
       summary: "Plan a fast that is faithful and well nourished, and know who needs medical advice.",
       hours: 4,
-      why: "Millions of Ethiopians avoid animal foods for much of the year, or fast from dawn to sunset in Ramadan. Done well, it can be a healthy pattern. Done with only injera, thin shiro and fried snacks, it leaves gaps.",
       model: [
         "Fasting changes two dials: **what** you eat (no animal foods in Tsom) and **when** you eat (a later first meal, or dawn to sunset in Ramadan).",
         "When animal foods leave the plate, three things go with them: **B12, much of the calcium, and easily absorbed iron and zinc**. Plan replacements for each.",
@@ -229,30 +191,22 @@ export const table: Stage = {
         { text: "A strong fasting plate: injera, thick shiro or misir, gomen with a little oil, tomato and green pepper salad, avocado, and telba or peanut." },
         { text: "Iftar and suhoor: begin with water and dates or fruit, then a proper meal with legumes and vegetables. Keep sambusa and sweets small. Don't skip suhoor." },
       ],
+      faq: [
+        { q: "Is Orthodox fasting healthy?", a: "It can be. It tends to lower LDL cholesterol. The weak points are protein, B12, calcium and vitamin D, and fried food can cancel the benefit.", s: ["fasting-review"] },
+        { q: "Will I lose muscle while fasting?", a: "Some, if you eat little protein. Adults in one study lost fat-free mass. Legumes twice a day and strength work protect you.", s: ["et-fast-adults"] },
+        { q: "I have diabetes. Can I fast?", a: "Ask your clinician first, weeks ahead. With insulin or sulfonylureas, long gaps can cause dangerous lows. Never change doses alone.", s: ["niddk-diabetes", "niddk-hypo"] },
+        { q: "Should I fast while pregnant or breastfeeding?", a: "Medically it is wiser not to restrict. Most traditions allow an exemption, so talk to your priest or imam.", s: ["et-fast-mothers"] },
+        { q: "What should I break the fast with?", a: "Water, something light such as fruit or soup, then a normal plate with legumes and vegetables. Go slowly on meat and butter after long fasts." },
+      ],
+      expert: [
+        { title: "What the body does in a long gap", text: "Liver glycogen covers most of the first night. After that the liver makes glucose from amino acids, lactate and glycerol, and ketones rise. A daily fast ends long before starvation.", s: ["text-anatomy", "starvation"] },
+        { title: "Fasting-day protein arithmetic", text: "For 50 g: thick shiro or lentils at two meals (about 30 g), injera (about 12 g), and a handful of peanuts or sesame (about 8 g). Calculate it once, then cook by eye.", s: ["usda-fdc"] },
+        { title: "Why results are mixed", text: "Studies differ in fast length, fish, oil and season, and few have a control group. LDL is the consistent finding. Treat the rest as open.", s: ["fasting-review"] },
+      ],
       videos: [
         { id: "5-Q3T9luo2U", note: "An Amharic introduction to the benefits. It presents the positive side only." },
         { id: "ISyyfuIyCOY", note: "Harvard's one-minute summary of intermittent fasting for weight loss." },
         { id: "4UkZAwKoCP8", note: "A researcher's enthusiastic case. Much of it rests on animal studies, so listen critically." },
-      ],
-      practice: {
-        title: "Build a seven-day fasting menu",
-        steps: [
-          "Plan seven days of fasting meals with a legume at least twice a day.",
-          "Mark where protein, iron with vitamin C, calcium and healthy fat come from each day.",
-          "Check each day reaches at least five food groups without animal foods.",
-          "Price it at your local market and adjust until it is affordable.",
-        ],
-      },
-      checklist: [
-        "I can name the nutrients at risk while fasting and their replacements",
-        "I can describe what studies do and don't show",
-        "I can list who should get advice before fasting",
-        "I have a seven-day fasting menu",
-      ],
-      quiz: [
-        { q: "Which nutrient can't be replaced by any natural plant food during a very long fast?", options: ["Vitamin C", "Vitamin B12", "Fibre", "Potassium"], answer: 1, why: "B12 comes only from animal foods, fortified foods or supplements. Liver stores cover ordinary fasting periods for most healthy people." },
-        { q: "What did the systematic review find most clearly?", options: ["Large weight loss", "Lower total and LDL cholesterol", "Cure of diabetes", "Higher HDL"], answer: 1, why: "Cholesterol fell. Evidence on weight and glucose was limited and conflicting." },
-        { q: "A person on insulin wants to fast. The best first step is:", options: ["Stop insulin on fasting days", "Halve every dose", "Make a plan with their clinician beforehand", "Eat only dates"], answer: 2, why: "Fasting with insulin risks low blood sugar. Doses and monitoring must be planned by a professional." },
       ],
       care: "If you are pregnant, breastfeeding, diabetic, have kidney or heart disease, take daily medicine, or have had an eating disorder, speak with a clinician before fasting.",
     },
@@ -262,7 +216,6 @@ export const table: Stage = {
       am: "ቡና፣ ጠጅ፣ ጠላ እና ጫት",
       summary: "Give balanced advice on the drinks and leaves of social life.",
       hours: 2,
-      why: "These are part of hospitality, worship, work and friendship. Good advice respects that and still tells the truth about dose and risk.",
       model: [
         "**Caffeine** blocks the signal for tiredness. It borrows energy from tonight's sleep.",
         "**Alcohol** is broken down into a substance that damages cells. The risk begins at low amounts and rises with each drink.",
@@ -280,29 +233,21 @@ export const table: Stage = {
         { text: "Home-brewed tella, tej and araki vary widely in strength, so counting glasses can mislead. The national message includes them for that reason.", s: ["et-fbdg"] },
         { text: "In a study of about 500 men in Addis Ababa, roughly 3 in 10 khat chewers were underweight, against about 1 in 4 of the others. A survey like this can't prove that khat was the cause.", s: ["et-khat"] },
       ],
+      faq: [
+        { q: "How many cups of buna are safe?", a: "Up to 400 mg of caffeine a day for healthy adults, roughly four small cups depending on strength. In pregnancy stay under 200 mg.", s: ["efsa-caffeine"] },
+        { q: "Does coffee cause gastritis or ulcers?", a: "Not ulcers. H. pylori and painkillers cause most of those. If coffee hurts you, cut down.", s: ["niddk-ulcer-causes"] },
+        { q: "Is a little tej or wine good for the heart?", a: "Don't drink for health. WHO says no level is risk-free, because alcohol causes cancer.", s: ["who-alcohol"] },
+        { q: "Does khat help you lose weight?", a: "It hides hunger. It also harms sleep, gut and heart, and appetite returns.", s: ["khat-review"] },
+        { q: "Is coffee husk or leaf tea caffeine-free?", a: "No. Both contain caffeine, usually less than coffee." },
+      ],
+      expert: [
+        { title: "Caffeine", text: "It blocks adenosine, the signal for tiredness. Half is cleared in about five hours, longer in pregnancy and with the pill, and faster in smokers." },
+        { title: "How alcohol harms", text: "The liver turns ethanol into acetaldehyde, which damages DNA. The process also favours fat storage in the liver and uses up thiamine and folate." },
+        { title: "Wernicke's encephalopathy", text: "Confusion, unsteady walking and abnormal eye movement in a heavy drinker or starved patient means thiamine deficiency. Give thiamine before glucose. It is an emergency." },
+      ],
       videos: [
         { id: "U59fUpjqhfE", note: "Two doctors on caffeine's risks and benefits." },
         { id: "gCrmFbgT37I", note: "What alcohol does in the body." },
-      ],
-      practice: {
-        title: "A one-week buna diary",
-        steps: [
-          "Record each cup of coffee and tea: time, size, sugar, and how long after eating.",
-          "Record your bedtime and how you slept.",
-          "In the second half of the week, stop caffeine after 2 pm and keep an hour's gap after meals.",
-          "Compare the two halves honestly.",
-        ],
-      },
-      checklist: [
-        "I know the caffeine limits for adults and in pregnancy",
-        "I can explain why coffee studies don't prove benefit",
-        "I can state WHO's position on alcohol",
-        "I can discuss khat without judging",
-      ],
-      quiz: [
-        { q: "The daily caffeine level considered safe for healthy, non-pregnant adults is up to:", options: ["100 mg", "400 mg", "800 mg", "1,200 mg"], answer: 1, why: "Up to 400 mg across the day, with single doses up to 200 mg." },
-        { q: "WHO's position on alcohol is:", options: ["One glass a day is good for the heart", "No level is free of risk", "Only spirits are harmful", "Home-brewed drinks are safe"], answer: 1, why: "Risk begins at low levels and rises with the amount." },
-        { q: "To protect iron absorption, drink buna:", options: ["With the meal", "Just before eating", "At least an hour after the meal", "Only with milk"], answer: 2, why: "A one-hour gap weakened the inhibiting effect in a controlled trial of tea. Milk makes no difference." },
       ],
       care: "Someone who drinks heavily every day should not stop suddenly without medical help. Withdrawal can be dangerous.",
     },

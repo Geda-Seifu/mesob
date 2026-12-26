@@ -1,16 +1,18 @@
-import { Clock, ListChecks, Play, TriangleAlert } from "lucide-react";
+import { Clock, MessageCircleQuestion, Play, TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { Checklist } from "@/components/checklist";
 import { CourseNav } from "@/components/course-nav";
+import { CycleGuide } from "@/components/cycle-guide";
+import { Disclosure } from "@/components/disclosure";
+import { FinishLesson } from "@/components/finish-lesson";
 import { Flower } from "@/components/flower";
 import { PageToc } from "@/components/page-toc";
 import { Photo } from "@/components/photo";
-import { Quiz } from "@/components/quiz";
 import { Cites, Rich } from "@/components/rich";
 import { VideoPlayer } from "@/components/video-player";
 import { LESSONS, findLesson } from "@/content";
+import { PHASES } from "@/content/cycle";
 import { SOURCES, type SourceId } from "@/content/sources";
 import type { Lesson } from "@/content/types";
 import videoData from "@/content/videos.json";
@@ -33,18 +35,17 @@ export async function generateMetadata({ params }: PageProps<"/learn/[slug]">): 
 
 /** References are numbered in the order the lesson first mentions them. */
 function referenceOrder(l: Lesson): SourceId[] {
-  return [...new Set([...l.concepts.flatMap((c) => c.s ?? []), ...(l.table?.s ?? []), ...l.ethiopia.flatMap((c) => c.s ?? [])])];
+  const cited = [...(l.visual ? PHASES : []), ...l.concepts, ...(l.table ? [l.table] : []), ...l.ethiopia, ...l.faq, ...l.expert];
+  return [...new Set(cited.flatMap((c) => c.s ?? []))];
 }
 
 const SECTIONS = [
-  ["why", "Why it matters"],
-  ["picture", "The picture to hold"],
-  ["ideas", "Key ideas"],
+  ["short", "The short answer"],
+  ["ideas", "Key facts"],
   ["ethiopia", "On the Ethiopian table"],
+  ["faq", "Questions and answers"],
+  ["expert", "Expert level"],
   ["watch", "Watch"],
-  ["do", "Your task"],
-  ["quiz", "Check yourself"],
-  ["finish", "Finish the lesson"],
   ["references", "References"],
 ] as const;
 
@@ -79,25 +80,26 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           <ul className="text-soft mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
             <li className="flex items-center gap-2"><Clock className="text-muted size-4" strokeWidth={1.75} aria-hidden />About {l.hours} hours</li>
             <li className="flex items-center gap-2"><Play className="text-muted size-4" strokeWidth={1.75} aria-hidden />{l.videos.length} videos</li>
-            <li className="flex items-center gap-2"><ListChecks className="text-muted size-4" strokeWidth={1.75} aria-hidden />{l.quiz.length} questions</li>
+            <li className="flex items-center gap-2"><MessageCircleQuestion className="text-muted size-4" strokeWidth={1.75} aria-hidden />{l.faq.length} questions answered</li>
           </ul>
         </header>
 
-        <section id="why">
-          <h2 className={h2}>Why it matters</h2>
-          <p>{l.why}</p>
-        </section>
-
-        <section id="picture">
-          <h2 className={h2}>The picture to hold</h2>
+        <section id="short">
+          <h2 className={h2}>The short answer</h2>
           <p className="text-[1.375rem] leading-normal"><Rich text={lead} /></p>
-          <div className="text-soft mt-5 grid gap-4">
+          <div className="text-soft mt-4 grid gap-3">
             {rest.map((m) => <p key={m}><Rich text={m} /></p>)}
           </div>
+          {l.visual === "cycle" && (
+            <div className="mt-8">
+              <CycleGuide />
+              <p className="text-muted mt-3 text-[0.9375rem]">Sources for the guide:<Cites ids={[...new Set(PHASES.flatMap((p) => p.s))]} order={refs} /></p>
+            </div>
+          )}
         </section>
 
         <section id="ideas">
-          <h2 className={h2}>Key ideas</h2>
+          <h2 className={h2}>Key facts</h2>
           <dl className="border-b">
             {l.concepts.map((c) => (
               <div key={c.title} className="grid gap-x-8 gap-y-1.5 border-t py-5 sm:grid-cols-[10.5rem_1fr]">
@@ -137,6 +139,21 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           </ul>
         </section>
 
+        <section id="faq">
+          <h2 className={h2}>Questions and answers</h2>
+          <div className="border-b">
+            {l.faq.map((f, i) => <Disclosure key={f.q} title={f.q} open={i === 0}><Rich text={f.a} /><Cites ids={f.s} order={refs} /></Disclosure>)}
+          </div>
+        </section>
+
+        <section id="expert">
+          <h2 className="title-md">Expert level</h2>
+          <p className="text-soft mt-2 mb-6">Mechanisms, cut-offs and arguments. Open what you need.</p>
+          <div className="border-b">
+            {l.expert.map((c) => <Disclosure key={c.title} title={c.title}><Rich text={c.text} /><Cites ids={c.s} order={refs} /></Disclosure>)}
+          </div>
+        </section>
+
         {l.care && (
           <section className="panel flex gap-4 p-6">
             <TriangleAlert className="text-bad mt-1 size-5 shrink-0" strokeWidth={1.75} aria-hidden />
@@ -157,25 +174,8 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           </ol>
         </section>
 
-        <section id="do">
-          <h2 className={h2}>{l.practice.title}</h2>
-          <ol className="border-b">
-            {l.practice.steps.map((s, i) => (
-              <li key={s} className="grid grid-cols-[2rem_1fr] border-t py-4">
-                <span aria-hidden className="text-leaf font-medium tabular-nums">{i + 1}</span>{s}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="quiz">
-          <h2 className={h2}>Check yourself</h2>
-          <Quiz key={slug} questions={l.quiz} id={slug} />
-        </section>
-
-        <section id="finish">
-          <h2 className={h2}>Finish the lesson</h2>
-          <Checklist slug={slug} items={l.checklist} next={next ? { slug: next.slug, title: next.title } : null} />
+        <section aria-label="Finish the lesson">
+          <FinishLesson key={slug} slug={slug} next={next ? { slug: next.slug, title: next.title } : null} />
         </section>
 
         <section id="references">

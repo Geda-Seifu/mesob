@@ -5,7 +5,8 @@ export type Cited = { text: string; s?: SourceId[] };
 
 export type Concept = Cited & { title: string };
 
-export type Quiz = { q: string; options: string[]; answer: number; why: string };
+/** A question people really ask, answered in the first sentence. */
+export type Faq = { q: string; a: string; s?: SourceId[] };
 
 export type Table = { caption: string; head: string[]; rows: string[][]; s: SourceId[] };
 
@@ -17,17 +18,18 @@ export type Lesson = {
   /** One line: what you will be able to do. */
   summary: string;
   hours: number;
-  why: string;
-  /** The picture to hold in your head. */
+  /** The whole lesson in three lines. */
   model: string[];
+  /** An interactive guide shown under the short answer. */
+  visual?: "cycle";
   concepts: Concept[];
   table?: Table;
   ethiopia: Cited[];
+  faq: Faq[];
+  /** Mechanisms, cut-offs and arguments, for readers who want to go further. */
+  expert: Concept[];
   /** In viewing order. `note` says why it is here and what to watch out for. */
   videos: { id: string; note: string }[];
-  practice: { title: string; steps: string[] };
-  checklist: string[];
-  quiz: Quiz[];
   /** Shown as a safety note when the topic touches medical care. */
   care?: string;
 };

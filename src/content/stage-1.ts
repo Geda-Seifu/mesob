@@ -12,7 +12,6 @@ export const foundations: Stage = {
       am: "ሥነ-ምግብ ምንድን ነው?",
       summary: "Name the nutrients, the four marks of a healthy diet and the three faces of malnutrition.",
       hours: 3,
-      why: "Most food advice you meet online starts in the middle: eat this, avoid that. A professional starts with a map. Once you know the classes of nutrients and what a healthy diet has to achieve, every later topic has a place to sit.",
       model: [
         "Think of food as deliveries to a building site. **Macronutrients** (carbohydrate, protein, fat) arrive in bulk, as fuel and bricks.",
         "**Micronutrients** (vitamins and minerals) are the tools. You need tiny amounts, but the work stops without them.",
@@ -30,30 +29,22 @@ export const foundations: Stage = {
         { text: "In the 2019 national survey, 37% of children under five were stunted and 7% were wasted. Rural children were stunted more often than urban children (40% against 26%).", s: ["et-dhs"] },
         { text: "At the same time, in the 2015 national STEPS survey, metabolic syndrome was more common in women (8.6%) than men (1.8%), and city living was linked to raised blood pressure and diabetes. That is the double burden inside one country.", s: ["et-steps"] },
       ],
+      faq: [
+        { q: "What is a healthy diet, in one sentence?", a: "Enough food, from many groups, mostly plants and whole foods, with little salt, sugar and saturated fat, and safe to eat.", s: ["who-diet"] },
+        { q: "Do vitamins give you energy?", a: "No. Only carbohydrate, protein, fat and alcohol carry calories. Vitamins help release that energy, so extra tablets don't energise someone who isn't deficient.", s: ["text-hawaii"] },
+        { q: "Can an overweight person be malnourished?", a: "Yes. Someone can have too much energy and too little iron, folate or vitamin D at the same time.", s: ["who-malnutrition"] },
+        { q: "What is the difference between stunting and wasting?", a: "Stunting is being too short for your age, from long-term shortage. Wasting is being too thin for your height, usually from recent hunger or illness.", s: ["who-malnutrition"] },
+        { q: "Nutritionist or dietitian?", a: "Dietitians train to treat patients. \"Nutritionist\" is protected in some countries and open to anyone in others, so ask about the degree and the licence." },
+      ],
+      expert: [
+        { title: "Essential, and conditionally essential", text: "An essential nutrient can't be made in the body, or not in sufficient amounts. Some become essential only in illness, prematurity or rapid growth. That is why hospital needs differ from healthy needs.", s: ["text-hawaii"] },
+        { title: "Hidden hunger", text: "Micronutrient deficiency without visible thinness. Test for it by thinking in food groups: a full stomach of one staple can still leave iron, zinc, vitamin A and B12 short.", s: ["who-malnutrition"] },
+        { title: "Think in patterns", text: "People eat meals, not nutrients. Swapping one food always changes another, so ask \"instead of what?\" before judging any food." },
+      ],
       videos: [
         { id: "xyQY8a-ng6g", note: "Start here. A short, visual reason to care." },
         { id: "jGqKer32Xuo", note: "The same introduction in Amharic, at university level." },
         { id: "VfQtq4YTPso", note: "Two-hour overview for when you want depth. Split it over several days." },
-      ],
-      practice: {
-        title: "Write your starting point",
-        steps: [
-          "For one ordinary day, write down everything you eat and drink, with the time. Don't change anything yet.",
-          "Mark each item as mostly carbohydrate, protein, fat, or fruit and vegetables.",
-          "Score the day against the four marks: adequate, balanced, moderate, diverse. One sentence each.",
-          "Keep this page. You will repeat it at the end of the course and compare.",
-        ],
-      },
-      checklist: [
-        "I can name the six classes of nutrients and say which give energy",
-        "I can explain adequacy, balance, moderation and diversity with my own meals",
-        "I can describe the three faces of malnutrition",
-        "I have a one-day food record saved",
-      ],
-      quiz: [
-        { q: "Which of these supplies energy?", options: ["Iron", "Vitamin C", "Fat", "Water"], answer: 2, why: "Only carbohydrate, protein, fat (and alcohol) supply energy. Iron helps carry oxygen, but it holds no calories." },
-        { q: "A child is too short for their age. This is called:", options: ["Wasting", "Stunting", "Overweight", "Oedema"], answer: 1, why: "Stunting is low height-for-age, from long-term undernutrition. Wasting is low weight-for-height, usually recent." },
-        { q: "An RDA is best described as:", options: ["The minimum to stay alive", "A treatment dose for deficiency", "An intake that covers nearly all healthy people in a group", "The most you can safely eat"], answer: 2, why: "RDAs are planning targets for healthy groups. The safe maximum is a separate value, the upper limit." },
       ],
     },
     {
@@ -62,7 +53,6 @@ export const foundations: Stage = {
       am: "የምግብ መፈጨት",
       summary: "Follow one bite of injera with misir from mouth to bloodstream.",
       hours: 4,
-      why: "You are not what you eat. You are what you digest and absorb. This is why two foods with the same iron on paper can give your body very different amounts, and why stomach and gut problems lead to deficiencies.",
       model: [
         "The gut is one long tube, open at both ends. Food inside it is still, in a sense, **outside** your body.",
         "Digestion cuts food into pieces small enough to pass through the wall. Absorption is the crossing.",
@@ -79,31 +69,24 @@ export const foundations: Stage = {
         { text: "Follow the plate: the starch in injera becomes glucose, lentil protein becomes amino acids, the oil in the wot needs bile, and much of the fibre goes on to your gut microbes." },
         { text: "Teff carries plenty of phytic acid, which holds on to iron. In one trial, young women absorbed a median of only 1.5% of the added iron from a 100% teff injera meal.", s: ["et-tef-iron"] },
       ],
+      faq: [
+        { q: "How long does digestion take?", a: "The stomach takes a few hours, and the whole journey usually one to three days. Fat, fibre and large meals slow the early part." },
+        { q: "Do I need detox teas or colon cleanses?", a: "No. The liver and kidneys clear waste, and the bowel empties itself. Cleanses can cause diarrhoea and salt loss." },
+        { q: "Does drinking water with food weaken digestion?", a: "No. The stomach adjusts its acid. Water with a meal is fine." },
+        { q: "Why do beans give me gas?", a: "Your gut bacteria ferment sugars you can't digest. Soak, throw away the water, cook until soft and increase portions slowly.", s: ["text-hawaii"] },
+        { q: "Are fermented foods good for the gut?", a: "Probably. In a 17-week trial, 18 adults eating more fermented food gained microbe variety and lowered some inflammatory markers. It was small, and injera is baked, so its microbes are dead.", s: ["fermented-trial"] },
+      ],
+      expert: [
+        { title: "Hormones run the gut", text: "Gastrin starts acid. Secretin brings bicarbonate. Cholecystokinin releases bile and enzymes and signals fullness. GLP-1 slows emptying and raises insulin, which is what the newer obesity medicines copy.", s: ["text-anatomy"] },
+        { title: "Where each nutrient is absorbed", text: "Iron mainly in the duodenum. Most sugars, amino acids and fats in the jejunum. B12 and bile salts in the terminal ileum. Know which part is diseased or removed and you can predict the deficiency.", s: ["text-anatomy", "lpi-b12"] },
+        { title: "How glucose gets in", text: "SGLT1 carries glucose together with sodium, and water follows. That single transporter is the reason ORS works.", s: ["text-anatomy", "who-diarrhoea"] },
+        { title: "Micelles and chylomicrons", text: "Bile salts pack digested fat into micelles. Gut cells rebuild it into triglyceride and ship it in chylomicrons through the lymph. Bile or pancreas trouble therefore means losing A, D, E and K too.", s: ["text-anatomy"] },
+      ],
       videos: [
         { id: "Og5xAdC8EUI", note: "The whole journey in five minutes." },
         { id: "yIoTRGfcMqM", note: "Part 1 of three. Structure of the tract." },
         { id: "pqgcEIaXGME", note: "Part 2. Mouth to stomach." },
         { id: "jGme7BRkpuQ", note: "Part 3. Small intestine onward: the most important part for nutrition." },
-      ],
-      practice: {
-        title: "Draw the journey",
-        steps: [
-          "Without looking anything up, draw the tract from mouth to anus and label each organ.",
-          "Beside each organ write what happens there to starch, protein and fat.",
-          "Watch part 3 again and correct your drawing in another colour.",
-          "Explain it aloud in Amharic or English to someone in under three minutes.",
-        ],
-      },
-      checklist: [
-        "I can name the organs in order and the main job of each",
-        "I can say where starch, protein and fat are digested, and by what",
-        "I can explain what bile does",
-        "I can define bioavailability and give an example",
-      ],
-      quiz: [
-        { q: "Where are most nutrients absorbed?", options: ["Stomach", "Small intestine", "Large intestine", "Mouth"], answer: 1, why: "The small intestine has the enzymes and the enormous surface area. The large intestine mostly recovers water and salts." },
-        { q: "What does bile do?", options: ["Digests protein", "Breaks fat into small droplets", "Kills bacteria", "Absorbs glucose"], answer: 1, why: "Bile emulsifies fat so that the enzyme lipase can reach it. Bile itself is not an enzyme." },
-        { q: "Two foods contain equal iron, but you absorb more from one. The difference is:", options: ["Energy density", "Bioavailability", "Glycemic index", "Satiety"], answer: 1, why: "Bioavailability is the share absorbed and used, which depends on the form of the nutrient and what is eaten with it." },
       ],
     },
     {
@@ -112,7 +95,6 @@ export const foundations: Stage = {
       am: "ኃይል እና ሜታቦሊዝም",
       summary: "Estimate energy needs and explain energy balance without myths.",
       hours: 4,
-      why: "Weight change, hunger, growth and sport all run on energy. If you can estimate needs and explain where energy goes, you can answer most weight questions calmly and correctly.",
       model: [
         "Your body is a house with the lights always on. Most of the bill is simply **keeping it running**: heart, brain, liver, body heat.",
         "Moving about is the second cost, and the one you control most.",
@@ -130,31 +112,24 @@ export const foundations: Stage = {
         { text: "The Ethiopian guidelines were modelled on three energy levels: 1,250 kcal a day for children aged 2 to 5, 2,300 kcal for ages 6 to 18 and over 65, and 2,700 kcal for adults 19 to 64. These represent groups, so they are not personal targets.", s: ["et-fbdg"] },
         { text: "The oil or niter kibbeh in a wot changes its energy quickly, because fat has more than twice the energy of starch per gram. Measuring oil with a spoon is the easiest change to make." },
       ],
+      faq: [
+        { q: "How many calories do I need?", a: "Estimate resting energy with your weight, height, age and sex, then multiply by activity. The calculator does it. Watch your weight for a few weeks and adjust, because the formula can miss by a few hundred.", s: ["mifflin"] },
+        { q: "Do I have a slow metabolism?", a: "Usually not. Resting energy follows body size, muscle, age and sex. Big unexplained changes in weight deserve a thyroid test." },
+        { q: "Does eating at night make you fat?", a: "Not by itself. Total intake matters most, but late eating often adds extra food and disturbs sleep." },
+        { q: "Do small frequent meals speed up metabolism?", a: "No. The energy used for digestion depends on what you eat in total, not on how many times you eat." },
+        { q: "Why has my weight loss stopped?", a: "A smaller body burns less, and hunger rises. The old deficit has become the new balance. Check portions and oil, add steps and strength work, or accept a stable new weight.", s: ["text-hawaii"] },
+      ],
+      expert: [
+        { title: "Thermic effect of food", text: "Protein costs about 20–30% of its energy to process, carbohydrate 5–10% and fat 0–3%. It is a real edge for protein, and a small one." },
+        { title: "Adaptive thermogenesis", text: "During weight loss, energy use drops by more than the lost tissue explains. Less fidgeting, lower leptin and thyroid signals all take part." },
+        { title: "Respiratory quotient", text: "CO₂ produced divided by O₂ used: 1.0 when burning carbohydrate, about 0.7 for fat, about 0.8 for protein. Indirect calorimetry uses it to show which fuel a patient is burning.", s: ["text-anatomy"] },
+        { title: "The 7,700 kcal rule", text: "One kilogram of body fat stores roughly 7,700 kcal. Dividing a deficit by that number overpredicts loss, because spending falls as weight falls." },
+      ],
       videos: [
         { id: "VEQaH4LruUo", note: "What a calorie is." },
         { id: "fR3NxCR9z2U", note: "Nutrients and their fates in the body." },
         { id: "kb146Y1igTQ", note: "Metabolic rate, fed and fasting states." },
         { id: "eJ9Zjc-jdys", note: "Optional biochemistry: how cells make ATP." },
-      ],
-      practice: {
-        title: "Estimate and sanity-check",
-        steps: [
-          "Use the energy calculator on this site to estimate your resting and daily needs.",
-          "Work it out once by hand with the equation above and confirm you get the same number.",
-          "Take any packaged food. Multiply its grams of carbohydrate, protein and fat by 4, 4 and 9 and compare with the label.",
-          "Measure the oil used in one pot of wot, then divide by the number of people eating.",
-        ],
-      },
-      checklist: [
-        "I know the energy per gram of each macronutrient and of alcohol",
-        "I can list the three parts of daily energy use in order",
-        "I can use the Mifflin-St Jeor equation and state its limits",
-        "I can explain why cutting intake rarely gives the exact loss predicted",
-      ],
-      quiz: [
-        { q: "A food has 30 g carbohydrate, 10 g protein and 10 g fat. Roughly how much energy?", options: ["200 kcal", "250 kcal", "310 kcal", "450 kcal"], answer: 1, why: "30×4 + 10×4 + 10×9 = 120 + 40 + 90 = 250 kcal." },
-        { q: "For most people, the largest part of daily energy use is:", options: ["Exercise", "Digesting food", "Resting metabolism", "Thinking hard"], answer: 2, why: "Keeping organs working and the body warm costs the most, even for many active people." },
-        { q: "Which nutrient has the most energy per gram?", options: ["Protein", "Fat", "Starch", "Sugar"], answer: 1, why: "Fat has 9 kcal per gram. Protein, starch and sugar have about 4." },
       ],
       care: "Energy targets are for learning. Don't use them to restrict food during pregnancy, breastfeeding, childhood or illness, or if you have or have had an eating disorder.",
     },
@@ -164,7 +139,6 @@ export const foundations: Stage = {
       am: "ማስረጃን መመዘን",
       summary: "Tell a strong study from a weak one and spot misleading claims.",
       hours: 4,
-      why: "This is the lesson that separates an expert from a fan. Nutrition is full of confident voices. If you can ask what kind of study it was, compared with what, in whom, and how large the effect was, you can keep learning for life without being fooled.",
       model: [
         "Picture a ladder. At the bottom: opinions and testimonies. Then laboratory and animal work. Then studies that **observe** people. Then trials that **change** something at random. At the top: careful reviews of all the good studies.",
         "Climbing the ladder means more ways to rule out other explanations.",
@@ -181,31 +155,24 @@ export const foundations: Stage = {
         { text: "Practise on a real example. A 2023 study reported that Ethiopian Orthodox fasting lowered weight. It followed people before and after, without randomising them, so changes in activity or season could play a part. The average loss was also under 1 kg.", s: ["et-fast-adults"] },
         { text: "Much research on food comes from rich countries. Before applying a result here, ask whether the food, the usual diet and the health problems are similar." },
       ],
+      faq: [
+        { q: "Why do nutrition headlines keep changing?", a: "One study is news, but knowledge is the pile. Look for systematic reviews and guidelines, which change slowly." },
+        { q: "What is the strongest kind of evidence?", a: "A good systematic review of good trials. When trials aren't possible, several consistent cohort studies with a dose effect and a mechanism can still be convincing." },
+        { q: "Is a result \"significant\" if p is below 0.05?", a: "Statistically, yes. It says nothing about size. Ask how big the effect is and whether anyone would feel it." },
+        { q: "Can I trust a study paid for by a company?", a: "Read it with more care. Look at what it was compared with, whether the outcome was fixed in advance, and whether independent studies agree." },
+        { q: "Where do I look something up?", a: "WHO first, then Cochrane reviews, then PubMed with the word \"systematic review\". Leave social media to last." },
+      ],
+      expert: [
+        { title: "GRADE", text: "Trials start at high certainty and observational studies at low. Bias, inconsistency, indirectness, imprecision and unpublished results lower it. A large effect or a dose response can raise it." },
+        { title: "Substitution models", text: "A cohort can't tell you that a food is \"bad\", only how it compares with what replaces it. Saturated fat looks different against sugar than against olive oil.", s: ["who-diet", "satfat-review"] },
+        { title: "Measurement error", text: "Food recalls miss oil, sugar and alcohol. Random error hides real links, and shared error can invent false ones. Biomarkers such as urinary sodium help check.", s: ["text-hawaii"] },
+        { title: "Reverse causation", text: "Early illness changes eating and weight before diagnosis. Good cohorts leave out the first years of follow-up to test for it." },
+      ],
       videos: [
         { id: "OaOzXEWIXY4", note: "Levels of evidence in three minutes." },
         { id: "Jd3gFT0-C4s", note: "The main study designs, clearly drawn." },
         { id: "_luU3I03JwE", note: "How epidemiology thinks." },
         { id: "rro1atBl12Q", note: "A doctor's ten-minute method for reading a paper." },
-      ],
-      practice: {
-        title: "Investigate one claim",
-        steps: [
-          "Pick a food claim you saw on TikTok, Telegram or YouTube this week.",
-          "Search PubMed for it. Add the words \"systematic review\".",
-          "Write down: type of study, who took part, what was compared, how big the difference was, who paid.",
-          "Give your verdict in two sentences: what is known, and how sure we are.",
-        ],
-      },
-      checklist: [
-        "I can place a study on the evidence ladder",
-        "I can explain confounding with an example of my own",
-        "I can turn a relative risk into absolute numbers",
-        "I have checked one real claim on PubMed",
-      ],
-      quiz: [
-        { q: "People who drink coffee live longer in a cohort study. What can you conclude?", options: ["Coffee extends life", "Coffee and longer life are associated", "Everyone should start drinking coffee", "The study is worthless"], answer: 1, why: "An observational study shows association. Coffee drinkers may differ in other ways." },
-        { q: "What is the main benefit of randomisation?", options: ["It makes the study cheaper", "It makes groups similar at the start", "It guarantees people follow the diet", "It removes the need for statistics"], answer: 1, why: "Random assignment balances known and unknown differences, so later differences are more likely due to the diet." },
-        { q: "Risk rises from 1 in 1,000 to 2 in 1,000. The absolute increase is:", options: ["100%", "50%", "0.1 percentage points", "2 percentage points"], answer: 2, why: "The relative risk doubled, but the absolute change is one extra case per 1,000 people." },
       ],
     },
   ],

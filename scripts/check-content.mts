@@ -1,18 +1,20 @@
 /**
- * Guards the course data: every citation, video and quiz answer must resolve.
+ * Guards the course data: every citation, video and answer must resolve.
  * Run with `npm run check:content`. Add `--links` to also request every URL.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { SOURCES } from "../src/content/sources.ts";
+import { PHASES } from "../src/content/cycle.ts";
 import type { Stage } from "../src/content/types.ts";
 import { bmi, groupsCovered, restingEnergy } from "../src/lib/nutrition.ts";
 
 const videos: Record<string, { title: string; seconds: number }> = JSON.parse(
   readFileSync(new URL("../src/content/videos.json", import.meta.url), "utf8"),
 );
-const files = await Promise.all([1, 2, 3, 4, 5, 6, 7].map((n) => import(`../src/content/stage-${n}.ts`)));
+const names = ["stage-1", "stage-2", "stage-3", "stage-4", "stage-5", "women-men", "stage-6", "stage-7"];
+const files = await Promise.all(names.map((n) => import(`../src/content/${n}.ts`)));
 const stages: Stage[] = files.map((m) => Object.values(m)[0] as Stage);
 const lessons = stages.flatMap((s) => s.lessons);
 
@@ -21,11 +23,12 @@ const PUBMED = "pubmed.ncbi.nlm.nih.gov";
 const usedSources = new Set<string>();
 const usedVideos = new Set<string>();
 const slugs = new Set<string>();
+const questions = new Set<string>();
 
 for (const l of lessons) {
   assert(!slugs.has(l.slug), `duplicate slug ${l.slug}`);
   slugs.add(l.slug);
-  const cited = [...l.concepts, ...l.ethiopia, ...(l.table ? [{ s: l.table.s }] : [])].flatMap((c) => c.s ?? []);
+  const cited = [...l.concepts, ...l.ethiopia, ...l.faq, ...l.expert, ...(l.table ? [{ s: l.table.s }] : [])].flatMap((c) => c.s ?? []);
   assert(cited.length >= 3, `${l.slug}: too few citations`);
   for (const id of cited) {
     assert(id in SOURCES, `${l.slug}: unknown source ${id}`);
@@ -37,15 +40,24 @@ for (const l of lessons) {
     assert(!usedVideos.has(v.id), `${l.slug}: repeated video ${v.id}`);
     usedVideos.add(v.id);
   }
-  for (const q of l.quiz) {
-    assert(q.options[q.answer], `${l.slug}: bad answer for "${q.q}"`);
-    assert.equal(new Set(q.options).size, q.options.length, `${l.slug}: repeated option in "${q.q}"`);
+  assert(l.model.length >= 2 && l.model.length <= 4, `${l.slug}: the short answer is two to four lines`);
+  assert(l.faq.length >= 4 && l.expert.length >= 3, `${l.slug}: needs more questions or depth`);
+  // Short on purpose: an answer that needs more than 60 words belongs in two.
+  for (const t of [...l.faq.map((f) => f.a), ...l.expert.map((c) => c.text), ...l.concepts.map((c) => c.text)])
+    assert(t.split(" ").length <= 60, `${l.slug}: too long: "${t.slice(0, 50)}"`);
+  for (const f of l.faq) {
+    assert(f.q.endsWith("?"), `${l.slug}: not a question: "${f.q}"`);
+    assert(!questions.has(f.q), `repeated question "${f.q}"`);
+    questions.add(f.q);
   }
   if (l.table) for (const r of l.table.rows) assert.equal(r.length, l.table.head.length, `${l.slug}: uneven table`);
-  for (const t of [l.why, ...l.model, ...l.concepts.map((c) => c.text), ...l.ethiopia.map((c) => c.text)])
+  for (const t of [...l.model, ...l.faq.map((f) => f.a), ...l.expert.map((c) => c.text), ...l.concepts.map((c) => c.text), ...l.ethiopia.map((c) => c.text)])
     assert.equal(t.split("**").length % 2, 1, `${l.slug}: unclosed bold in "${t.slice(0, 40)}"`);
 }
 for (const id of Object.keys(videos)) assert(usedVideos.has(id), `video ${id} is listed but unused`);
+
+for (const id of PHASES.flatMap((p) => p.s)) assert(id in SOURCES, `cycle guide: unknown source ${id}`);
+PHASES.forEach((p, i) => assert.equal(p.days[0], i ? PHASES[i - 1].days[1] + 1 : 1, `cycle guide: gap before ${p.name}`));
 
 // Formulas, checked against values worked out by hand.
 assert.equal(bmi(60, 165).toFixed(1), "22.0");
@@ -54,7 +66,7 @@ assert.equal(restingEnergy("male", 70, 175, 30), 1648.75);
 assert.deepEqual(groupsCovered(new Set(["Injera", "Shiro", "Cooking oil", "Gomen"])), ["grain", "legume", "produce", "fat"]);
 
 const unused = Object.keys(SOURCES).filter((id) => !usedSources.has(id) && !id.startsWith("cur-"));
-console.log(`${lessons.length} lessons, ${usedVideos.size} videos, ${usedSources.size} sources cited. All references resolve.`);
+console.log(`${lessons.length} lessons, ${questions.size} questions, ${usedVideos.size} videos, ${usedSources.size} sources cited. All references resolve.`);
 if (unused.length) console.log(`Not cited yet: ${unused.join(", ")}`);
 
 if (process.argv.includes("--links")) {

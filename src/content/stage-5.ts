@@ -12,7 +12,6 @@ export const body: Stage = {
       am: "የክብደት አስተዳደር",
       summary: "Set a safe goal, build a plan that lasts, and recognise when weight isn't the issue.",
       hours: 5,
-      why: "No field sells more false hope. The honest version is slower and kinder, and it works better: modest goals, food you like, enough protein and fibre, movement, sleep, and patience.",
       model: [
         "Body weight is defended by a thermostat. When you lose weight, hunger rises and energy use falls. This is **biology and not weak will**.",
         "So the best plan is the one you can still follow next year.",
@@ -33,32 +32,25 @@ export const body: Stage = {
         { text: "At a gursha-rich table, eat slowly, serve vegetables first, and accept with thanks and small bites." },
         { text: "Being too thin is common here too. To gain weight: more meals, thicker porridge, nuts, avocado, eggs and milk, with strength training." },
       ],
+      faq: [
+        { q: "What is the best diet for weight loss?", a: "The one you can still follow in a year. Healthy low-fat and healthy low-carb came out equal in a year-long trial.", s: ["dietfits"] },
+        { q: "How fast should I lose weight?", a: "About half a kilo a week, or 5–10% of your weight in six months.", s: ["niddk-weight"] },
+        { q: "How do I lose belly fat?", a: "You can't choose where fat leaves. Overall loss, walking, strength work, sleep and less alcohol shrink the waist too." },
+        { q: "Do slimming teas and lemon water work?", a: "No. Teas often contain laxatives, so you lose water and salt, not fat." },
+        { q: "Do weight-loss injections work?", a: "Yes, GLP-1 medicines work while you take them. They need a prescriber, follow-up and food habits alongside. Never buy them online.", s: ["who-glp1"] },
+        { q: "How do I gain weight healthily?", a: "Add 300–500 kcal a day with nuts, avocado, eggs, milk and thicker porridge, and train for strength." },
+      ],
+      expert: [
+        { title: "Where fat sits matters", text: "Fat around the organs drives insulin resistance and fatty liver more than fat on hips and thighs. Waist above half your height is a simple warning sign." },
+        { title: "The body defends its weight", text: "Weight loss lowers leptin and raises ghrelin for a long time. Regain is biology and not weak will, so plan maintenance from the first day." },
+        { title: "Protect muscle", text: "Without protein and resistance work, a real share of lost weight is lean tissue. Aim for 1.2–1.6 g of protein per kg and train twice a week.", s: ["protein-training", "issn-protein"] },
+        { title: "Where BMI misleads", text: "It overstates fat in muscular people and understates it in older people. Risk also starts at a lower BMI in some Asian populations. Add waist, blood pressure and glucose." },
+      ],
       videos: [
         { id: "p-Yd4PdmYzg", note: "An obesity doctor explains why the body resists weight loss." },
         { id: "Aoh7tYBjeGc", note: "A Harvard lecture on how complex obesity is. The best hour in this lesson." },
         { id: "w02hgCoGwSg", note: "Stanford on GLP-1 medicines." },
         { id: "A8LC5kvx8eo", note: "An Ethiopian doctor on losing weight, in Amharic." },
-      ],
-      practice: {
-        title: "A twelve-week plan you could keep",
-        steps: [
-          "Decide with honesty whether your weight needs to change at all. Use BMI, waist, blood pressure and how you feel.",
-          "If yes, set a 5% goal, and choose only two food habits and one movement habit.",
-          "Measure once a week at the same time, and write down the four-week average.",
-          "Every fourth week, keep what works and swap what doesn't. No punishment days.",
-        ],
-      },
-      checklist: [
-        "I can calculate BMI and state its limits",
-        "I can explain why the body resists weight loss",
-        "I can set a 5–10% goal over six months",
-        "I can reject a fad diet politely, with reasons",
-        "I know the signs of an eating disorder",
-      ],
-      quiz: [
-        { q: "A reasonable first goal for someone of 90 kg is:", options: ["20 kg in a month", "4.5–9 kg in six months", "BMI of 20 by summer", "No sugar for life"], answer: 1, why: "5–10% within six months brings real health benefits and is achievable." },
-        { q: "What did the DIETFITS trial show?", options: ["Low-carb wins", "Low-fat wins", "Similar loss on both healthy diets", "Genes decide the best diet"], answer: 2, why: "Average losses were 5.3 and 6.0 kg, not significantly different." },
-        { q: "Can exercises for the stomach burn belly fat specifically?", options: ["Yes, with enough sit-ups", "No, fat is lost across the body", "Yes, with a waist belt", "Only in men"], answer: 1, why: "Sit-ups strengthen the muscle. Where fat leaves first depends mostly on genes and sex." },
       ],
       care: "Fear of eating, bingeing, vomiting, laxative use, obsessive counting or missed periods are signs of an eating disorder, a serious and treatable illness. If this sounds like you or someone you love, skip the numbers here and talk to a health professional.",
     },
@@ -68,7 +60,6 @@ export const body: Stage = {
       am: "የአካል ብቃት እንቅስቃሴ",
       summary: "Write a weekly plan that meets WHO guidelines without a gym.",
       hours: 3,
-      why: "If movement were a pill, everybody would be prescribed it. It lowers the risk of heart disease, diabetes, several cancers, depression and falls, even when weight doesn't change.",
       model: [
         "Three ingredients: **heart** (brisk walking, running), **strength** (muscles working against resistance) and **less sitting**.",
         "Talk test: at moderate effort you can talk but not sing. At vigorous effort you can say only a few words.",
@@ -87,30 +78,22 @@ export const body: Stage = {
         { text: "Addis sits at about 2,300 m, so effort feels harder for visitors from the lowlands. Start gently and give it a couple of weeks." },
         { text: "In the 2015 national survey, too little exercise was among the factors linked with raised blood pressure and diabetes.", s: ["et-steps"] },
       ],
+      faq: [
+        { q: "How much exercise do I need?", a: "150 minutes of brisk walking a week plus strength work twice. That is 30 minutes on five days.", s: ["who-activity"] },
+        { q: "Is walking enough?", a: "It is an excellent base. Add something that challenges your muscles twice a week.", s: ["who-activity"] },
+        { q: "Should I exercise on an empty stomach?", a: "If it feels fine, yes. It doesn't burn more body fat over the week. With diabetes medicine, eat first and check glucose.", s: ["niddk-hypo"] },
+        { q: "Will weights make women bulky?", a: "No. Building large muscle takes years, heavy training and a lot of food. Expect strength, firmer shape and better bones." },
+        { q: "Which burns more fat, cardio or weights?", a: "Cardio uses more energy per session. Weights protect muscle. Together they beat either one." },
+      ],
+      expert: [
+        { title: "Measuring intensity", text: "One MET is resting. Moderate is 3–6 METs: you can talk but not sing. Vigorous is above 6: only a few words.", s: ["who-activity-2020"] },
+        { title: "Fuel by intensity", text: "Easy effort burns mostly fat, hard effort mostly glycogen. Training moves the crossover point up by adding mitochondria.", s: ["text-anatomy"] },
+        { title: "Progressive overload", text: "Work close to effort, then add load, repetitions or sets slowly. About ten hard sets per muscle a week suits most people." },
+      ],
       videos: [
         { id: "G2HU4NJ_M3c", note: "How much is enough, from a medical journal." },
         { id: "2tM1LFFxeKg", note: "What makes muscles grow." },
         { id: "BHY0FxzoKZE", note: "A neuroscientist on exercise and the brain." },
-      ],
-      practice: {
-        title: "Your first four weeks",
-        steps: [
-          "Week 1: walk briskly for 20 minutes on five days.",
-          "Week 2: walk 25–30 minutes on five days, and stand up once an hour when sitting.",
-          "Weeks 3 and 4: add two strength days: squats to a chair, wall or floor push-ups, a hip bridge, and a loaded bag row. Two sets of 8–12 each.",
-          "Write down what you did. Consistency is the only score.",
-        ],
-      },
-      checklist: [
-        "I can state the WHO targets for adults and children",
-        "I can judge intensity with the talk test",
-        "I have a four-week plan with strength work",
-        "I can explain benefits beyond weight",
-      ],
-      quiz: [
-        { q: "The weekly minimum of moderate activity for adults is:", options: ["60 minutes", "90 minutes", "150 minutes", "500 minutes"], answer: 2, why: "150–300 minutes, plus strength work on two days." },
-        { q: "You can talk but not sing. The intensity is:", options: ["Light", "Moderate", "Vigorous", "Maximal"], answer: 1, why: "That is the talk test for moderate effort." },
-        { q: "If weight doesn't change, exercise:", options: ["Is wasted", "Still improves health", "Should be doubled", "Is harmful"], answer: 1, why: "Blood pressure, blood sugar, mood, sleep and fitness improve regardless." },
       ],
       care: "Get a check-up before hard training if you have heart disease, chest pain, fainting, uncontrolled blood pressure or diabetes complications. Stop and seek help for chest pain or unusual breathlessness.",
     },
@@ -120,7 +103,6 @@ export const body: Stage = {
       am: "የስፖርት ምግብ",
       summary: "Fuel training and recovery with ordinary Ethiopian food.",
       hours: 3,
-      why: "Ethiopia's distance runners show the world what grain-based diets can support. You will learn the principles behind fuelling, and why most powders are optional.",
       model: [
         "Hard effort burns **glycogen**, a small tank of stored carbohydrate. Fat is a huge tank with a slow pipe.",
         "Before: fill the tank. During long efforts: top it up. After: refill and repair.",
@@ -138,29 +120,22 @@ export const body: Stage = {
         { text: "Beso, roasted barley flour mixed with water, is a traditional carbohydrate drink that travels well." },
         { text: "Hard training while fasting is possible, but move the main session close to a meal and plan legume protein twice." },
       ],
+      faq: [
+        { q: "What should I eat before training?", a: "Carbohydrate you digest well: injera with a little shiro 2–4 hours before, or a banana or bread within the hour.", s: ["issn-protein"] },
+        { q: "Do I have to drink protein within 30 minutes?", a: "No. The day's total matters more. Eat a mixed meal within a few hours.", s: ["issn-protein"] },
+        { q: "Is creatine safe?", a: "In healthy adults, yes, at 3–5 g a day. It is the best supported strength supplement. Avoid it with kidney disease unless a doctor agrees.", s: ["creatine"] },
+        { q: "Do I need a sports drink?", a: "Not under about an hour. For long, hot sessions, water with some sugar and a pinch of salt does the job.", s: ["acsm-nutrition"] },
+        { q: "Can I build muscle on plant foods?", a: "Yes. Eat a little more protein in total, from legumes, soy, nuts and grains across the day.", s: ["issn-protein"] },
+      ],
+      expert: [
+        { title: "Carbohydrate by training load", text: "Light days 3–5 g per kg, about an hour a day 5–7, 1–3 hours 6–10, extreme loads 8–12. Match the plate to the day and not to the week.", s: ["acsm-nutrition"] },
+        { title: "During long exercise", text: "30–60 g of carbohydrate an hour beyond an hour or so, and up to 90 g with glucose and fructose mixed for very long events. Practise it in training.", s: ["acsm-nutrition"] },
+        { title: "Energy availability", text: "Food energy minus exercise energy, per kg of fat-free mass. When it stays low, the body switches off reproduction, bone building and immunity. It happens to men too.", s: ["reds"] },
+        { title: "Sweat test", text: "Weigh before and after an hour of training. Each kilo lost is about a litre. Aim to lose under 2% of body weight.", s: ["acsm-nutrition"] },
+      ],
       videos: [
         { id: "QGdTT71CL-k", note: "Practical basics from a hospital sports team." },
         { id: "MVqRf0fY7Jo", note: "University lecture on nutrition and performance." },
-      ],
-      practice: {
-        title: "Fuel one training week",
-        steps: [
-          "Mark your week's hard, easy and rest days.",
-          "Plan more injera, kinche or potato on hard days and more vegetables on rest days.",
-          "Calculate your protein at 1.2–1.6 g per kg if you strength train, and split it across meals.",
-          "Weigh yourself before and after one long session to see how much fluid you lose.",
-        ],
-      },
-      checklist: [
-        "I can explain glycogen and why carbohydrate matters",
-        "I can set protein for a person who trains",
-        "I can plan food before, during and after",
-        "I can recognise signs of under-fuelling",
-      ],
-      quiz: [
-        { q: "Extra muscle gain from protein levels off near:", options: ["0.8 g/kg", "1.6 g/kg", "3 g/kg", "5 g/kg"], answer: 1, why: "A meta-analysis of 49 studies found no further gain above about 1.6 g/kg a day." },
-        { q: "The main fuel for hard running is:", options: ["Protein", "Carbohydrate", "Vitamins", "Water"], answer: 1, why: "High intensity relies on glycogen and blood glucose." },
-        { q: "A runner has lost her periods while training hard. This is:", options: ["Normal for athletes", "A warning sign of too little energy", "Proof of fitness", "Caused by water"], answer: 1, why: "It suggests low energy availability and needs medical attention." },
       ],
     },
     {
@@ -169,7 +144,6 @@ export const body: Stage = {
       am: "እንቅልፍ፣ ጭንቀት እና የምግብ ፍላጎት",
       summary: "See how sleep and stress steer hunger, and act on it.",
       hours: 2,
-      why: "Many people fight their appetite when the real problem is five hours of sleep. This lesson joins the dots between tired, stressed and hungry.",
       model: [
         "Two messengers: **ghrelin** says \"eat\" and **leptin** says \"we have enough stored\".",
         "Short sleep turns the first up and the second down. You wake up hungrier, and the hunger points at sweet and starchy food.",
@@ -185,29 +159,21 @@ export const body: Stage = {
         { text: "Late dinners, evening buna and phones in bed stack up. Moving the last coffee to before 2 pm is often the easiest win." },
         { text: "Coming home for shared meals is protective. Eating with others slows the meal and lowers stress." },
       ],
+      faq: [
+        { q: "Does poor sleep cause weight gain?", a: "It pushes that way. Short sleep raises hunger and gives you more hours to eat. It is one cause among many.", s: ["sleep-hormones"] },
+        { q: "What time should I stop coffee?", a: "Around 2 pm, or eight hours before bed if you are sensitive." },
+        { q: "How do I stop stress eating?", a: "Eat regular meals so you aren't starving, name the feeling, wait ten minutes, then choose. If it happens often with loss of control, ask for help.", s: ["nimh-ed"] },
+        { q: "Can food cure depression?", a: "No. A better diet may help mood a little. Depression needs real care.", s: ["upf-umbrella"] },
+      ],
+      expert: [
+        { title: "Appetite wiring", text: "Leptin (fat stores) and insulin say \"enough\". Ghrelin (empty stomach) says \"eat\". The hypothalamus weighs them, and the reward system can overrule both.", s: ["text-anatomy"] },
+        { title: "Cortisol", text: "Long stress keeps cortisol up, which raises glucose and favours energy-dense food and belly fat. The effect in daily life is modest and varies a lot.", s: ["text-anatomy"] },
+        { title: "Body clock", text: "Glucose tolerance is better in the morning than late at night. Night-shift workers do best with small, light meals at night and their main meals by day." },
+      ],
       videos: [
         { id: "YVfyYrEmzgM", note: "How the body knows it is full." },
         { id: "r6pItuOoGxc", note: "Sleep and what you eat, in two minutes." },
         { id: "iV7NLxV18EY", note: "Yale doctors on sleep and weight." },
-      ],
-      practice: {
-        title: "Seven nights, seven notes",
-        steps: [
-          "Each morning write hours slept, and hunger at 11 am from 1 to 10.",
-          "For the last four nights, fix one bedtime, no caffeine after 2 pm, and no phone for the last 30 minutes.",
-          "Look for a pattern in your own numbers.",
-        ],
-      },
-      checklist: [
-        "I can explain ghrelin and leptin",
-        "I know recommended sleep by age",
-        "I can separate hunger from tiredness or stress",
-        "I have a week of sleep and hunger notes",
-      ],
-      quiz: [
-        { q: "After short sleep, ghrelin tends to:", options: ["Rise", "Fall", "Disappear", "Stay the same"], answer: 0, why: "Ghrelin, the hunger signal, rose 28% in the study." },
-        { q: "Why be careful with that study?", options: ["It was done on mice", "Only 12 men for two days", "It had no measurements", "It was about children"], answer: 1, why: "Small and short studies suggest ideas but need confirmation." },
-        { q: "Recommended nightly sleep for adults:", options: ["4–5 hours", "5–6 hours", "7–9 hours", "10–12 hours"], answer: 2, why: "Under 7 hours is linked to more health problems." },
       ],
       care: "Loud snoring with pauses in breathing, weeks of poor sleep, or low mood that doesn't lift deserve professional help.",
     },
@@ -217,7 +183,6 @@ export const body: Stage = {
       am: "የደም ዓይነት",
       summary: "Know what your blood group matters for, and why the blood type diet doesn't hold up.",
       hours: 2,
-      why: "\"What should I eat for blood type O?\" is one of the most common questions people ask. Your blood type can save your life in a hospital. It just doesn't write your menu.",
       model: [
         "Red blood cells wear name tags called **antigens**. Type A wears A, B wears B, AB wears both and O wears none.",
         "Your blood carries **antibodies** against the tags you don't have. Give someone the wrong tag and their body attacks it.",
@@ -250,30 +215,23 @@ export const body: Stage = {
         { text: "One Ethiopian study found that people with group O were more likely to have neurolathyrism from grass pea. It is an interesting lead from one exploratory study. The protection is the same for every group: don't live on guaya.", s: ["et-grasspea"] },
         { text: "Donating blood is a good way to learn your type and help someone. Eat, drink water and make sure you aren't anaemic first." },
       ],
+      faq: [
+        { q: "Should I eat for my blood type?", a: "No. A systematic review found no evidence for it.", s: ["blood-cusack"] },
+        { q: "Then why did it work for my friend?", a: "Those diets add vegetables and remove junk food. The benefit appeared whatever the person's real blood type.", s: ["blood-wang-2014"] },
+        { q: "Which blood type is healthiest?", a: "None. Group O has slightly lower heart risk, and habits matter far more.", s: ["blood-cad"] },
+        { q: "I am Rh negative and pregnant. What now?", a: "Tell your clinic early. An anti-D injection protects this and later pregnancies.", s: ["text-anatomy"] },
+        { q: "What foods build blood?", a: "Iron (meat, lentils), folate (legumes, greens), B12 (animal foods), with vitamin C. Not beetroot juice.", s: ["who-anaemia"] },
+      ],
+      expert: [
+        { title: "What the letters are", text: "Sugars on the surface of red cells. A and B differ by one sugar and O has neither. You carry antibodies against the ones you lack.", s: ["text-anatomy"] },
+        { title: "Why O may protect", text: "People with group O have lower levels of von Willebrand factor and factor VIII, so blood clots a little less readily. It is a plausible reason for the small heart difference." },
+        { title: "Sickle cell and G6PD", text: "Inherited blood conditions do change advice. In G6PD deficiency, broad beans (baqela) and some medicines can break red cells suddenly. Dark urine after ful means go to hospital." },
+      ],
       videos: [
         { id: "xfZhb6lmxjk", note: "Why blood types matter." },
         { id: "qcZKbjYyOfE", note: "What happens with the wrong blood." },
         { id: "NMeLIv63QqE", note: "ABC Science asks whether you should eat for your type." },
         { id: "CW0LwL0XQVo", note: "A short debunking." },
-      ],
-      practice: {
-        title: "Answer the question everyone asks",
-        steps: [
-          "Find out your own blood type if you don't know it, by donating or at a clinic.",
-          "Write a 60-second reply to \"what should I eat for my blood type?\" that is kind and accurate.",
-          "Say it to two people and note what they still find hard to believe.",
-        ],
-      },
-      checklist: [
-        "I can explain antigens, antibodies and Rh",
-        "I can say who can give red cells to whom",
-        "I can explain why the blood type diet seems to work",
-        "I know why Rh matters in pregnancy",
-      ],
-      quiz: [
-        { q: "People felt healthier on the type A diet because:", options: ["They had type A blood", "It is rich in plants, which helps anyone", "It changes your blood type", "It has no carbohydrate"], answer: 1, why: "The benefit was the same whether or not the diet matched the person's blood type." },
-        { q: "Emergency red cells for a patient of unknown type:", options: ["AB+", "A+", "O−", "B−"], answer: 2, why: "O negative red cells carry no A, B or Rh antigen." },
-        { q: "Rh testing in pregnancy matters most when the mother is:", options: ["Rh positive", "Rh negative", "Type O", "Type AB"], answer: 1, why: "An Rh-negative mother can form antibodies against an Rh-positive baby's cells." },
       ],
     },
   ],

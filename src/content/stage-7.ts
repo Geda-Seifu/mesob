@@ -12,7 +12,6 @@ export const practice: Stage = {
       am: "መለያ፣ ማሟያዎች እና የተሳሳቱ እምነቶች",
       summary: "Read any label in a minute and judge any supplement.",
       hours: 3,
-      why: "Shops and social media now sell nutrition faster than science can check it. With a label, a calculator and five questions, you are hard to fool.",
       model: [
         "The front of a packet is advertising. **The back is information.**",
         "Ingredients are listed by weight, so the first three tell you most of the story.",
@@ -30,31 +29,72 @@ export const practice: Stage = {
         { text: "Imported powders, slimming teas and injections sold on Telegram may be fake or contain hidden drugs. Buy medicines and supplements only from licensed pharmacies." },
         { text: "Moringa (shiferaw), telba, tikur azmud and garlic are good foods. None replaces treatment for diabetes, blood pressure or cancer." },
       ],
+      faq: [
+        { q: "Are supplements safe because they are natural?", a: "No. Some interact with medicines, some are contaminated and a few contain hidden drugs.", s: ["acsm-nutrition"] },
+        { q: "What does \"no added sugar\" mean?", a: "No sugar was added. Juice or honey powder may still make it very sweet. Read the sugar line.", s: ["fda-label"] },
+        { q: "Is ultra-processed food really harmful?", a: "People ate about 500 kcal more a day on it in a controlled trial. Long-term harm is likely but the evidence is less certain.", s: ["upf-trial", "upf-umbrella"] },
+        { q: "Are GMOs or microwaves dangerous?", a: "Approved GM foods and microwave cooking haven't been shown to harm people. Use containers made for the microwave." },
+        { q: "Does apple cider vinegar help?", a: "It may blunt glucose after a meal slightly. It doesn't melt fat, and it damages teeth when undiluted." },
+      ],
+      expert: [
+        { title: "Serving tricks", text: "A small serving size can make sugar look low. Compare per 100 g. Under 5 g of sugar per 100 g is low, over 22.5 g is high." },
+        { title: "Health claims", text: "\"Supports immunity\" needs little proof. \"Reduces the risk of\" needs approval in most countries. The vaguer the wording, the weaker the evidence." },
+        { title: "When a supplement is a drug", text: "At doses far above food, a nutrient behaves like medicine, with side effects. Ask for the dose, the form, the trial and the upper limit.", s: ["nrv"] },
+      ],
       videos: [
         { id: "hzwnwLgmFOQ", note: "Reading a nutrition label." },
         { id: "qMCOXryzgDI", note: "Labels and carbohydrate, from Stanford." },
         { id: "h-QBbH4So-A", note: "BBC on the risks and benefits of vitamin pills." },
         { id: "tZV0JqAIofA", note: "The ultra-processed food trial explained. The channel sells a food app, so focus on the study." },
       ],
-      practice: {
-        title: "Supermarket field trip",
-        steps: [
-          "Photograph the labels of five packaged foods you or your family buy.",
-          "For each, note sugar, salt and the first three ingredients per 100 g.",
-          "Rank them, and find a better swap for the worst one.",
-          "Take one supplement advert from Telegram and answer the five questions in writing.",
-        ],
-      },
-      checklist: [
-        "I can read a label in five steps",
-        "I can compare products per 100 g",
-        "I can name who really needs supplements",
-        "I have written up one misleading advert",
+    },
+    {
+      slug: "research-statistics",
+      title: "The numbers inside a study",
+      am: "የጥናት ቁጥሮችን ማንበብ",
+      summary: "Read a results section and say what it means for one person.",
+      hours: 3,
+      model: [
+        "Every result has three parts: **how big, how sure, for whom.**",
+        "Relative numbers sell. Absolute numbers inform.",
+        "A confidence interval is more useful than a p-value.",
       ],
-      quiz: [
-        { q: "Ingredients read: sugar, palm oil, wheat flour, cocoa. What is there most of?", options: ["Cocoa", "Wheat flour", "Sugar", "Palm oil"], answer: 2, why: "Ingredients are listed from most to least by weight." },
-        { q: "To compare two packets fairly, use:", options: ["Per serving", "Per packet", "Per 100 g", "The front claim"], answer: 2, why: "Serving sizes differ between brands." },
-        { q: "Who has a clear reason to take B12?", options: ["Anyone tired", "A long-term strict vegan", "Every athlete", "Everybody with type O blood"], answer: 1, why: "Plant foods don't naturally supply B12." },
+      concepts: [
+        { title: "Relative risk", text: "Risk in one group divided by risk in the other. 0.8 means 20% lower, but 20% of what?", s: ["risk-communication"] },
+        { title: "Absolute difference", text: "Subtract one risk from the other. In LEAP, peanut allergy fell from 13.7% to 1.9%: a drop of 11.8 points.", s: ["leap"] },
+        { title: "Number needed to treat", text: "100 divided by the absolute difference in points. LEAP: 100 ÷ 11.8, so about 9 babies fed peanut prevent one allergy.", s: ["leap", "nnt"] },
+        { title: "Confidence interval", text: "The range that fits the data. For a ratio, if it includes 1, no effect is still possible.", s: ["nnt"] },
+        { title: "Odds ratio", text: "Close to relative risk when the outcome is rare. When it is common, it exaggerates." },
+      ],
+      table: {
+        caption: "The same trials, two ways of telling",
+        head: ["Trial", "Relative", "Absolute", "NNT"],
+        rows: [
+          ["Early peanut (LEAP)", "86% lower", "13.7% to 1.9%", "9"],
+          ["Hospital nutrition (EFFORT)", "15% lower", "27% to 23%", "25"],
+          ["Mediterranean diet with olive oil (PREDIMED)", "About 30% lower", "4.4% to 3.8%", "167"],
+        ],
+        s: ["leap", "effort", "predimed"],
+      },
+      ethiopia: [
+        { text: "Practise with a local paper: khat chewers were underweight in about 30% of cases, others in about 25%. That is 5 points, from a survey that can't show cause.", s: ["et-khat"] },
+        { text: "An odds ratio of ten for tapeworm in raw-beef eaters sounds like ten times the risk. Because tapeworm is common there, the true risk ratio is smaller.", s: ["et-taenia"] },
+      ],
+      faq: [
+        { q: "What does \"30% lower risk\" mean for me?", a: "Multiply it by your own risk. 30% off 10 in 100 is 3 people. 30% off 1 in 1,000 is almost nobody.", s: ["risk-communication"] },
+        { q: "What does p = 0.04 mean?", a: "If there were truly no effect, results at least this extreme would turn up 4% of the time. It isn't a 96% chance that the claim is true." },
+        { q: "How large should a study be?", a: "Large enough for a narrow confidence interval around an effect you care about. Look for a sample size calculation." },
+        { q: "How do I spot spin?", a: "The abstract celebrates a subgroup, a secondary outcome or a relative number while the main result was null." },
+      ],
+      expert: [
+        { title: "Why PREDIMED doesn't quite add up", text: "4.4% to 3.8% is about 14% by simple division, while the reported hazard ratio is 0.69. The model adjusts for time and baseline differences. Say which one you quote.", s: ["predimed"] },
+        { title: "Heterogeneity", text: "In a meta-analysis, I² shows how much results differ beyond chance. If it is high, ask why before trusting the average." },
+        { title: "Intention to treat", text: "Analyse people in the group they were assigned to, even if they quit. It keeps randomisation fair and shows what happens in real life.", s: ["leap"] },
+        { title: "Mendelian randomisation", text: "Genes are dealt at birth, like a coin toss. People born with lower LDL have less heart disease, which supports cause without a 40-year trial.", s: ["ldl-causal"] },
+      ],
+      videos: [
+        { id: "ELNt0XZYsAQ", note: "Why relative risks mislead, from Cambridge's risk communication centre." },
+        { id: "p-eUFZWPWXQ", note: "The two calculations, worked out." },
       ],
     },
     {
@@ -63,7 +103,6 @@ export const practice: Stage = {
       am: "የኅብረተሰብ ጤና እና የምግብ ዋስትና",
       summary: "Think beyond the plate: prices, farms, policy and programmes.",
       hours: 4,
-      why: "You can teach a mother about eggs all day, but if eggs cost a day's wage nothing changes. Experts look at the system around the plate as well as the person.",
       model: [
         "Ask \"why?\" three times. Why is this child stunted? Poor diet and illness. Why? Little money, unsafe water, a mother with no time. Why? Policy, markets, conflict, climate.",
         "**Nutrition-specific** actions work on diet directly. **Nutrition-sensitive** actions work through farming, water, schooling and income. You need both.",
@@ -81,31 +120,23 @@ export const practice: Stage = {
         { text: "Tigray, Afar and Amhara had the highest stunting in the 2019 survey. Children in rural areas had 40% stunting against 26% in towns.", s: ["et-dhs"] },
         { text: "Enset, sorghum, anchote and wild greens are part of resilience. They stretch the menu when rain fails." },
       ],
+      faq: [
+        { q: "Why are children stunted where food is grown?", a: "Diets are monotonous, infections frequent, mothers undernourished and cash scarce. Calories alone don't fix it.", s: ["who-malnutrition", "et-dhs"] },
+        { q: "What is the most cost-effective action?", a: "Salt iodisation, iron and folic acid in pregnancy, breastfeeding support, and salt reduction are among the best supported.", s: ["who-sodium", "who-ifa", "who-iycf"] },
+        { q: "Does fortification replace a varied diet?", a: "No. It fills gaps for people who buy the food. The rural poor buy less of it.", s: ["et-fortify"] },
+        { q: "What can I do in my own community?", a: "Teach thick porridge with egg or legume, promote iodised salt, support school gardens and refer thin children." },
+      ],
+      expert: [
+        { title: "The UNICEF framework", text: "Immediate causes: diet and disease. Underlying: food access, care, health services and sanitation. Basic: income, policy, conflict. A good programme names the level it acts on." },
+        { title: "Prevalence thresholds", text: "Stunting of 30% or more in under-fives is very high, and wasting of 15% or more is very high. Ethiopia's 37% stunting and 7% wasting fall in \"very high\" and \"medium\".", s: ["et-dhs"] },
+        { title: "Judging impact", text: "Before-and-after alone fools you, since rain and prices change too. Use a comparison group, a baseline and a plan written in advance." },
+        { title: "Emergency response", text: "Priorities: a general ration near 2,100 kcal a person a day, measles vaccine and vitamin A, protection of breastfeeding, MUAC screening, and treatment of wasting." },
+      ],
       videos: [
         { id: "zN5QxUitACs", note: "FAO defines the double burden in a minute." },
         { id: "E3YDaqWWvu8", note: "What stunting really means." },
         { id: "t--7V4XynzU", note: "The Seqota Declaration, from one of its funding partners." },
         { id: "5y2NvYaSoYM", note: "An in-depth seminar on the double burden. For the committed." },
-      ],
-      practice: {
-        title: "Map your neighbourhood's food",
-        steps: [
-          "Walk for 30 minutes and list every place that sells food and what it mostly sells.",
-          "Price a six-group day for a family of five at the nearest market.",
-          "Compare with a local daily wage.",
-          "Write one page: the biggest barrier to healthy eating here, and one change that is realistic.",
-        ],
-      },
-      checklist: [
-        "I can explain the four pillars of food security",
-        "I can separate nutrition-specific and nutrition-sensitive actions",
-        "I can describe the Seqota Declaration",
-        "I have priced a healthy day in my area",
-      ],
-      quiz: [
-        { q: "Which is a nutrition-sensitive action?", options: ["Vitamin A capsules", "Breastfeeding counselling", "Clean water supply", "Therapeutic food"], answer: 2, why: "Water works on an underlying cause. The others act on nutrition directly." },
-        { q: "Food is in the market but families can't afford it. Which pillar fails?", options: ["Availability", "Access", "Use", "Stability"], answer: 1, why: "Access covers having the means to get food." },
-        { q: "Fortified flour may miss the rural poor because:", options: ["They dislike it", "They mill their own grain and buy little of it", "It is unsafe", "It tastes different"], answer: 1, why: "Fortification reaches only people who buy the industrial product." },
       ],
     },
     {
@@ -114,7 +145,6 @@ export const practice: Stage = {
       am: "የምክር ክህሎት",
       summary: "Hold a useful nutrition conversation that respects the other person.",
       hours: 4,
-      why: "Facts rarely change eating. Trust, small steps and good questions do. This is the skill that turns your knowledge into something useful to others, and the last one before your capstone.",
       model: [
         "You are a guide on someone else's road. **They choose the destination.**",
         "Ask, listen, reflect, then offer. Most people do it backwards.",
@@ -132,31 +162,22 @@ export const practice: Stage = {
         { text: "Hospitality is love. Suggest ways to keep the love and change the dose: smaller gursha, water beside the soft drinks, a big salad on the feast table." },
         { text: "Use Amharic, Afaan Oromo or whichever language the person thinks in. Use their plate as the example, never a foreign one." },
       ],
+      faq: [
+        { q: "What do I say to someone who doesn't want to change?", a: "Ask what they care about and listen. Offer one fact with permission. Leave the door open.", s: ["text-openstax"] },
+        { q: "How many goals should I set?", a: "One or two, small and dated. Add more when they stick." },
+        { q: "How do I talk about weight without hurting?", a: "Ask permission, use their own words, and talk about sleep, energy, movement and food rather than size.", s: ["who-obesity"] },
+        { q: "When must I refer?", a: "Pregnancy problems, children not growing, eating disorders, kidney disease, insulin, unexplained weight loss, or anything outside your training.", s: ["text-openstax"] },
+      ],
+      expert: [
+        { title: "OARS in practice", text: "\"What would you like to be different?\" \"You cooked at home four times.\" \"You want change and the evenings are hard.\" \"So the plan is…\" Aim for more listening than talking.", s: ["text-openstax"] },
+        { title: "COM-B", text: "Behaviour needs capability, opportunity and motivation. Ask which one is missing. A person with no money for vegetables doesn't need another lecture on vitamins." },
+        { title: "Implementation intentions", text: "\"When I finish lunch, I will wait an hour before buna.\" Linking an action to a cue works better than a wish." },
+        { title: "Follow-up beats brilliance", text: "Regular contact predicts success better than the choice of diet. Book the next talk before ending this one." },
+      ],
       videos: [
         { id: "yfKapQH_Ue8", note: "Motivational interviewing for nutrition." },
         { id: "g7TG9J0E0eU", note: "A role play you can imitate." },
         { id: "Peg7kEE7rqE", note: "Writing up a case the way dietitians do." },
-      ],
-      practice: {
-        title: "Three real conversations",
-        steps: [
-          "Ask a friend: \"What, if anything, would you like to change about how you eat?\" Then listen for five minutes without giving advice.",
-          "Reflect what you heard and ask if you got it right.",
-          "Help them set one small goal in their own words, and check in a week later.",
-          "Do it with two more people. Write down what you would do differently.",
-        ],
-      },
-      checklist: [
-        "I can ask open questions and reflect",
-        "I can match help to a person's stage",
-        "I can write a small, specific goal",
-        "I know when to refer and to whom",
-        "I held three real conversations",
-      ],
-      quiz: [
-        { q: "Which is an open question?", options: ["Do you eat vegetables?", "How do you feel about your meals these days?", "You know salt is bad, right?", "Did you eat breakfast?"], answer: 1, why: "Open questions invite a story. The others invite yes or no." },
-        { q: "The best goal is:", options: ["Eat healthier", "Never eat sugar again", "One spoon of sugar in buna instead of two, starting Monday", "Lose weight fast"], answer: 2, why: "It is specific, small and easy to check." },
-        { q: "A friend asks you to adjust their insulin. You:", options: ["Suggest half", "Tell them to stop", "Refer them to their clinician", "Search online for a dose"], answer: 2, why: "Medicine doses are outside nutrition advice. Refer." },
       ],
       care: "Finishing this course gives you strong knowledge. It isn't a licence. Diagnosing or treating patients requires accredited training and registration.",
     },

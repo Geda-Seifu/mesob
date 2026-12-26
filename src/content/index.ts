@@ -5,9 +5,10 @@ import { lifecycle } from "./stage-4";
 import { nutrients } from "./stage-2";
 import { practice } from "./stage-7";
 import { table } from "./stage-3";
+import { womenMen } from "./women-men";
 import type { Lesson, Stage } from "./types";
 
-export const STAGES: Stage[] = [foundations, nutrients, table, lifecycle, body, clinical, practice];
+export const STAGES: Stage[] = [foundations, nutrients, table, lifecycle, body, womenMen, clinical, practice];
 
 export type LessonRef = { lesson: Lesson; stage: Stage; stageIndex: number; number: number };
 
