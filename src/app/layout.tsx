@@ -11,8 +11,10 @@ const ethiopic = Noto_Sans_Ethiopic({ variable: "--font-ethiopic", subsets: ["et
 
 export const metadata: Metadata = {
   title: { default: "Mesob: learn nutrition from the Ethiopian table", template: "%s · Mesob" },
+  authors: [{ name: "nezira.work", url: "https://nezira.work" }],
+  creator: "nezira.work",
   description:
-    "A free, step-by-step nutrition course built on university curricula, WHO guidance and Ethiopian research, with videos sorted for every lesson. No sign-in.",
+    "A free, step-by-step nutrition course built on university curricula, WHO guidance and Ethiopian research, with answers to common questions and sorted videos in every lesson. No sign-in.",
 };
 
 export const viewport: Viewport = {

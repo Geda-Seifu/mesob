@@ -46,12 +46,11 @@ export function StudyPlan({ outline }: { outline: Outline }) {
           {[1, 2, 3].map((n) => (
             <label key={n} className="choice">
               <input type="radio" name="pace" className="sr-only" checked={pace === n} onChange={() => setPace(n)} />
-              {n} a week, {Math.ceil(lessons.length / n) + 3} weeks
+              {n} a week, {Math.ceil(lessons.length / n)} weeks
             </label>
           ))}
         </div>
       </fieldset>
-      <p className="text-soft mt-3">The last three weeks are for a <Link className="link" href="/capstone">capstone project</Link>.</p>
 
       <ol className="mt-10">
         {weeks.map((week, i) => (

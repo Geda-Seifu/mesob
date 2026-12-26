@@ -11,9 +11,9 @@ export function ContinueButton({ outline }: { outline: Outline }) {
   const { done } = useProgress();
   const lessons = outline.flatMap((s) => s.lessons);
   const next = lessons.find((l) => !done.includes(l.slug));
-  const label = !next ? "Do a capstone project" : done.length ? `Continue: ${next.title}` : "Start lesson 1";
+  const label = !next ? "Review the course" : done.length ? `Continue: ${next.title}` : "Start lesson 1";
   return (
-    <Link href={next ? `/learn/${next.slug}` : "/capstone"} className="btn min-h-12 px-5">
+    <Link href={next ? `/learn/${next.slug}` : "/course"} className="btn min-h-12 px-5">
       {label} <ArrowRight className="size-[1.125rem] shrink-0" aria-hidden />
     </Link>
   );

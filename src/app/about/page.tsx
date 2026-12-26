@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { PageHead } from "@/components/page-head";
 import { SOURCES } from "@/content/sources";
@@ -8,14 +7,15 @@ export const metadata: Metadata = { title: "How the course was built" };
 
 const MAP = [
   ["Introduction to Human Nutrition; Critical Thinking", "Foundations"],
-  ["Human Anatomy and Physiology; Nutritional Biochemistry; Nutritional Metabolism", "Digestion, Energy, The nutrients"],
+  ["Human Anatomy and Physiology; Nutritional Biochemistry; Nutritional Metabolism", "Digestion, Energy, Metabolism, The nutrients"],
   ["Food Chemistry; Food Hygiene and Safety; Food Processing and Fortification", "The Ethiopian table; Public health"],
   ["Nutrition throughout the Life Cycle; Maternal, Infant and Child Nutrition", "Nutrition through life"],
   ["Sports Nutrition", "Exercise, Sports nutrition"],
+  ["Women's and men's health (added for this course)", "Women, men and the monthly cycle"],
   ["Nutritional Assessment; Diet Therapy I and II; Clinical Attachment", "Nutrition in illness"],
   ["Community and Public Health Nutrition; Food and Nutrition Security; Programme Planning", "Public health and food security"],
   ["Nutrition Education and Counseling", "Helping people change"],
-  ["Nutritional Epidemiology; Biostatistics; Research Methods; Senior Research Project", "How to judge a health claim; Capstone"],
+  ["Nutritional Epidemiology; Biostatistics; Research Methods; Senior Research Project", "How to judge a health claim; The numbers inside a study"],
 ];
 
 export default function Page() {
@@ -62,11 +62,15 @@ export default function Page() {
         </p>
       </section>
       <section>
+        <h2 className="title-md">Who made it</h2>
+        <p>Mesob is made by <a className="link" href="https://nezira.work" target="_blank" rel="noreferrer">nezira.work</a>.</p>
+      </section>
+      <section>
         <h2 className="title-md">Will this make me an expert?</h2>
         <p>
           It can give you broad, solid knowledge and good habits of evidence. To treat patients or call yourself a dietitian you need an accredited
           degree, supervised practice and registration. To go deeper for free, read <a className="link" href={SOURCES["text-hawaii"].url}>Human Nutrition</a> and{" "}
-          <a className="link" href={SOURCES["text-openstax"].url}>Nutrition for Nurses</a> alongside the lessons, then finish a <Link className="link" href="/capstone">capstone</Link>.
+          <a className="link" href={SOURCES["text-openstax"].url}>Nutrition for Nurses</a> alongside the lessons.
         </p>
       </section>
     </div>

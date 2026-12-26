@@ -9,10 +9,10 @@ import { Flower } from "./flower";
 import { SearchDialog } from "./search-dialog";
 
 const LINKS = [
+  { href: "/course", label: "Course" },
   { href: "/plan", label: "Study plan" },
   { href: "/plate", label: "Plate checker" },
   { href: "/calculators", label: "Calculators" },
-  { href: "/test", label: "Test" },
   { href: "/sources", label: "Sources" },
 ];
 

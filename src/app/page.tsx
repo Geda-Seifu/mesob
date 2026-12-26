@@ -2,23 +2,27 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { ContinueButton } from "@/components/continue-button";
-import { CourseProgress } from "@/components/course-progress";
+import { CycleGuide } from "@/components/cycle-guide";
+import { Disclosure } from "@/components/disclosure";
 import { Flower } from "@/components/flower";
 import { Photo } from "@/components/photo";
-import { Quiz } from "@/components/quiz";
-import { StageLessons } from "@/components/stage-list";
-import { LESSONS, TOTAL_HOURS, findLesson } from "@/content";
+import { Rich } from "@/components/rich";
+import { LESSONS, findLesson } from "@/content";
+import { SOURCES } from "@/content/sources";
 import videos from "@/content/videos.json";
-import { stagePhoto } from "@/lib/lesson-photos";
 import { OUTLINE } from "@/lib/outline";
 
-const STEPS = [
-  ["Read", "One clear picture, then the key ideas with numbered references"],
-  ["Apply", "What it means for injera, shiro, fasting and buna"],
-  ["Watch", "Videos in order, with a note on what each is good for"],
-  ["Do", "One task in your own kitchen, market or family"],
-  ["Prove", "A short quiz and a checklist before you move on"],
-];
+/** Real questions from the lessons, by lesson and position. */
+const ASKED = ([["carbohydrates", 0], ["minerals", 1], ["women-and-men", 3], ["fasting", 1], ["mens-health", 0], ["blood-types", 0]] as const).map(
+  ([slug, i]) => ({ lesson: LESSONS[findLesson(slug)].lesson, faq: LESSONS[findLesson(slug)].lesson.faq[i] }),
+);
+const QUESTIONS = LESSONS.reduce((n, { lesson }) => n + lesson.faq.length, 0);
+
+const FACTS = [
+  [Object.keys(SOURCES).length, "sources: WHO, Ethiopian research, Cochrane reviews and health institutes"],
+  [QUESTIONS, "common questions, each answered in a few lines"],
+  [Object.keys(videos).length, "videos, sorted into the order to watch them"],
+] as const;
 
 const TOOLS = [
   ["/plate", "Plate checker", "See which food groups your meal is missing"],
@@ -27,21 +31,21 @@ const TOOLS = [
 ];
 
 export default function Home() {
-  const sample = LESSONS[findLesson("wot-legumes-vegetables")].lesson.quiz.slice(0, 1);
   return (
     <>
       <section className="wrap grid items-center gap-10 pt-8 pb-4 lg:min-h-[min(calc(100dvh-4rem),54rem)] lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-8">
         <div className="enter">
           <h1 className="title-xl">Learn nutrition from the Ethiopian table</h1>
           <p className="text-soft mt-6 max-w-[34rem] text-lg leading-[1.65]">
-            {LESSONS.length} lessons in the order a nutrition degree teaches them, built on WHO guidance and Ethiopian
-            research, and explained with food you already eat.
+            {LESSONS.length} short lessons, from first principles to expert level. Every one gives you the answer first, then the evidence.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <ContinueButton outline={OUTLINE} />
-            <Link href="/plan" className="btn btn-quiet min-h-12 px-5">Plan my weeks</Link>
+            <Link href="/course" className="btn btn-quiet min-h-12 px-5">See the course</Link>
           </div>
-          <p className="text-muted mt-6 text-[0.9375rem]">Free, with no sign-in. Your progress stays in this browser.</p>
+          <p className="text-muted mt-6 text-[0.9375rem]">
+            Free, with no sign-in. Made by <a className="link" href="https://nezira.work" target="_blank" rel="noreferrer">nezira.work</a>
+          </p>
         </div>
         <div className="enter relative [animation-delay:60ms]">
           <Photo id="table" eager className="aspect-[4/3] w-full lg:aspect-auto lg:h-[calc(100dvh-8rem)] lg:max-h-[46rem] lg:min-h-[32rem]" />
@@ -55,68 +59,78 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap pt-20 lg:pt-28">
-        <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
-          <div>
-            <h2 className="title-lg">Seven stages, from first bite to expert practice</h2>
-            <p className="text-soft mt-4 text-lg">About {TOTAL_HOURS} hours of study, with {Object.keys(videos).length} videos already sorted.</p>
-          </div>
-          <CourseProgress outline={OUTLINE} />
+      <section className="wrap grid items-start gap-x-16 gap-y-8 pt-20 lg:grid-cols-[5fr_7fr] lg:pt-28">
+        <div className="lg:sticky lg:top-24">
+          <h2 className="title-lg">Ask what you really want to know</h2>
+          <p className="text-soft mt-4 max-w-[42ch] text-lg">Every lesson answers the common questions on its topic, in a few lines.</p>
         </div>
+        <div className="border-b">
+          {ASKED.map(({ lesson, faq }, i) => (
+            <Disclosure key={faq.q} title={faq.q} open={i === 0}>
+              <p><Rich text={faq.a} /></p>
+              <Link href={`/learn/${lesson.slug}#faq`} className="link text-leaf mt-2 inline-block">{lesson.title}</Link>
+            </Disclosure>
+          ))}
+        </div>
+      </section>
 
-        <ol className="mt-12 grid gap-16 lg:mt-16 lg:gap-24">
-          {OUTLINE.map((stage, i) => (
-            <li key={stage.id} className="grid gap-x-16 gap-y-6 lg:grid-cols-[5fr_7fr]">
-              <div className="lg:sticky lg:top-24 lg:self-start">
-                <Photo id={stagePhoto(i)} className="aspect-[3/2] w-full" />
-                <h3 className="title-md mt-5">{i + 1}. {stage.title}</h3>
-                <p lang="am" className="text-muted mt-1">{stage.am}</p>
-                <p className="text-soft mt-3 max-w-[42ch]">{stage.goal}</p>
-              </div>
-              <StageLessons lessons={stage.lessons} />
+      <section className="wrap grid items-center gap-x-16 gap-y-8 pt-24 lg:grid-cols-[5fr_7fr] lg:pt-32">
+        <div>
+          <h2 className="title-lg">Food and training through the monthly cycle</h2>
+          <p className="text-soft mt-4 max-w-[42ch] text-lg">What each phase changes, what to eat, how to move, and which trends have no evidence.</p>
+          <Link href="/learn/menstrual-cycle" className="btn mt-6">Open the lesson</Link>
+        </div>
+        <CycleGuide />
+      </section>
+
+      <section className="wrap pt-24 lg:pt-32">
+        <h2 className="title-lg max-w-[20ch]">Eight stages, from the basics to expert practice</h2>
+        <ol className="mt-10 grid gap-x-16 md:grid-cols-2">
+          {OUTLINE.map((s, i) => (
+            <li key={s.id} className="border-t">
+              <Link href={`/course#${s.id}`} className="row -mx-3 grid h-full grid-cols-[1.75rem_1fr] gap-x-3 px-3 py-5">
+                <span className="text-leaf text-lg font-medium tabular-nums">{i + 1}</span>
+                <span>
+                  <span className="block text-lg leading-snug font-medium">{s.title}</span>
+                  <span className="text-soft mt-1 block">{s.goal}</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="wrap grid items-start gap-x-16 gap-y-10 pt-24 lg:grid-cols-[5fr_7fr] lg:pt-32">
+      <section className="wrap grid items-center gap-x-16 gap-y-10 pt-24 lg:grid-cols-[7fr_5fr] lg:pt-32">
+        <Photo id="harvest" className="aspect-[3/2] w-full" />
         <div>
-          <h2 className="title-lg">What you do in every lesson</h2>
-          <dl className="mt-8">
-            {STEPS.map(([name, text]) => (
-              <div key={name} className="grid grid-cols-[4.5rem_1fr] border-t py-3.5">
-                <dt className="font-medium">{name}</dt>
+          <h2 className="title-lg">See where the facts come from</h2>
+          <dl className="mt-8 border-b">
+            {FACTS.map(([n, text]) => (
+              <div key={text} className="grid grid-cols-[5rem_1fr] items-baseline border-t py-4">
+                <dt className="text-leaf text-2xl font-medium tabular-nums">{n}</dt>
                 <dd className="text-soft">{text}</dd>
               </div>
             ))}
           </dl>
-        </div>
-        <div className="panel p-5 sm:p-8">
-          <h3 className="text-muted mb-5 text-[0.9375rem] font-normal">Try a question from lesson 13</h3>
-          <Quiz questions={sample} id="sample" />
+          <Link href="/about" className="link mt-5 inline-block">How facts were checked, and the limits</Link>
         </div>
       </section>
 
       <section className="wrap pt-24 lg:pt-32">
-        <div className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[7fr_5fr]">
-          <Photo id="platter" className="aspect-[3/2] w-full" />
-          <div>
-            <h2 className="title-lg">Tools for your real meals</h2>
-            <ul className="mt-6 border-b">
-              {TOOLS.map(([href, name, text]) => (
-                <li key={href} className="border-t">
-                  <Link href={href} className="row -mx-3 flex items-center gap-4 px-3 py-4">
-                    <span className="flex-1">
-                      <span className="block text-lg font-medium">{name}</span>
-                      <span className="text-soft">{text}</span>
-                    </span>
-                    <ArrowRight className="text-muted size-[1.125rem]" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <h2 className="title-lg">Tools for your real meals</h2>
+        <ul className="mt-8 grid gap-x-10 md:grid-cols-3">
+          {TOOLS.map(([href, name, text]) => (
+            <li key={href} className="border-t">
+              <Link href={href} className="row -mx-3 flex items-center gap-4 px-3 py-5">
+                <span className="flex-1">
+                  <span className="block text-lg font-medium">{name}</span>
+                  <span className="text-soft">{text}</span>
+                </span>
+                <ArrowRight className="text-muted size-[1.125rem] shrink-0" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
