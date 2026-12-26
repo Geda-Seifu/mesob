@@ -59,14 +59,15 @@ export function SearchDialog() {
 
   return (
     <>
-      <button type="button" onClick={open} className="hover:bg-raised flex h-11 items-center gap-2 rounded-md px-3">
-        <Search className="size-5" aria-hidden />
+      <button type="button" onClick={open} className="row text-soft sm:bg-raised flex h-11 items-center gap-2.5 px-3 sm:mx-2 sm:h-9 sm:min-w-40">
+        <Search className="size-[1.125rem]" strokeWidth={1.75} aria-hidden />
         <span className="sr-only sm:not-sr-only">Search</span>
+        <kbd className="bg-card text-muted ml-auto hidden rounded-[5px] border px-1.5 font-sans text-xs leading-5 sm:block">Ctrl K</kbd>
       </button>
       <dialog
         ref={ref}
         aria-label="Search the course"
-        className="bg-ground text-ink m-0 mx-auto mt-[8dvh] w-[min(40rem,calc(100vw-2rem))] rounded-xl p-0 shadow-2xl"
+        className="bg-card text-ink m-0 mx-auto mt-[8dvh] w-[min(40rem,calc(100vw-2rem))] rounded-2xl p-0 shadow-[var(--shadow)]"
         onClick={(e) => e.target === ref.current && ref.current?.close()}
       >
         <div className="p-4">
@@ -92,9 +93,9 @@ export function SearchDialog() {
                 <Link
                   href={`/learn/${r.slug}`}
                   onClick={() => ref.current?.close()}
-                  className="hover:bg-raised focus-visible:bg-raised block rounded-md px-3 py-2"
+                  className="row focus-visible:bg-raised block px-3 py-2.5"
                 >
-                  <span className="font-semibold">{r.section}</span>
+                  <span className="font-medium">{r.section}</span>
                   {r.section !== r.title && <span className="text-soft"> in {r.title}</span>}
                   <span className="text-soft line-clamp-1 text-sm">{r.text}</span>
                 </Link>
