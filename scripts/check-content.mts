@@ -8,7 +8,9 @@ import { readFileSync } from "node:fs";
 import { SOURCES } from "../src/content/sources.ts";
 import { PHASES } from "../src/content/cycle.ts";
 import type { Stage } from "../src/content/types.ts";
-import { bmi, groupsCovered, restingEnergy } from "../src/lib/nutrition.ts";
+import { DORM, GOALS } from "../src/content/weight.ts";
+import { FOODS, type Item, isPlant, totals } from "../src/lib/foods.ts";
+import { activityKcal, bmi, groupsCovered, restingEnergy, weightPlan } from "../src/lib/nutrition.ts";
 
 const videos: Record<string, { title: string; seconds: number }> = JSON.parse(
   readFileSync(new URL("../src/content/videos.json", import.meta.url), "utf8"),
@@ -54,6 +56,46 @@ for (const l of lessons) {
   for (const t of [...l.model, ...l.faq.map((f) => f.a), ...l.expert.map((c) => c.text), ...l.concepts.map((c) => c.text), ...l.ethiopia.map((c) => c.text)])
     assert.equal(t.split("**").length % 2, 1, `${l.slug}: unclosed bold in "${t.slice(0, 40)}"`);
 }
+// The weight guide: sources, menus that add up, and fasting days without animal food.
+const byId = new Map(FOODS.map((f) => [f.id, f]));
+assert.equal(byId.size, FOODS.length, "repeated food id");
+const checkFaq = (where: string, faq: { q: string; a: string }[]) => {
+  for (const f of faq) {
+    assert(f.q.endsWith("?") && !questions.has(f.q), `${where}: repeated or not a question: "${f.q}"`);
+    assert(f.a.split(" ").length <= 60, `${where}: too long: "${f.q}"`);
+    questions.add(f.q);
+  }
+};
+const checkCited = (where: string, list: { s?: string[] }[]) => {
+  for (const id of list.flatMap((c) => c.s ?? [])) {
+    assert(id in SOURCES, `${where}: unknown source ${id}`);
+    usedSources.add(id);
+  }
+};
+const RANGE = { lose: [1400, 1800, 65], gain: [2600, 3100, 100] } as const;
+for (const [goal, g] of Object.entries(GOALS) as [keyof typeof RANGE, (typeof GOALS)["lose"]][]) {
+  checkCited(goal, [...g.rules, ...g.eatMore, ...g.eatLess, ...g.stuck, ...g.faq, g.trainingNote]);
+  checkFaq(goal, g.faq);
+  assert.equal(g.plate.reduce((n, p) => n + p.share, 0), 100, `${goal}: the plate must add up to 100`);
+  for (const v of g.videos) {
+    assert(videos[v.id]?.seconds > 0 && !usedVideos.has(v.id), `${goal}: unknown or repeated video ${v.id}`);
+    usedVideos.add(v.id);
+  }
+  for (const c of g.combos) totals(c.items);
+  for (const d of g.days) {
+    const items: Item[] = d.meals.flatMap((m) => m.items);
+    const t = totals(items);
+    const [min, max, protein] = RANGE[goal];
+    assert(t.kcal >= min && t.kcal <= max && t.protein >= protein, `${goal}, ${d.title}: ${Math.round(t.kcal)} kcal, ${Math.round(t.protein)} g protein`);
+    if (d.title.startsWith("Fasting")) for (const [id] of items) assert(isPlant(byId.get(id)!), `${goal}: ${id} on a fasting day`);
+  }
+}
+checkCited("dorm", [...DORM.safety, ...DORM.faq]);
+checkFaq("dorm", DORM.faq);
+for (const m of DORM.setups.flatMap((s) => s.meals)) totals(m.items);
+// Cited from the page itself rather than the content file.
+for (const id of ["usda-sr", "compendium", "fda-dv"]) usedSources.add(id);
+
 for (const id of Object.keys(videos)) assert(usedVideos.has(id), `video ${id} is listed but unused`);
 
 for (const id of PHASES.flatMap((p) => p.s)) assert(id in SOURCES, `cycle guide: unknown source ${id}`);
@@ -63,10 +105,16 @@ PHASES.forEach((p, i) => assert.equal(p.days[0], i ? PHASES[i - 1].days[1] + 1 :
 assert.equal(bmi(60, 165).toFixed(1), "22.0");
 assert.equal(restingEnergy("female", 60, 165, 25), 1345.25);
 assert.equal(restingEnergy("male", 70, 175, 30), 1648.75);
+assert.equal(Math.round(activityKcal(6, 60, 30)), 189);
+// 60 kg, 165 cm: 1345.25 x 1.4 = 1883.35 to stay. The second person would drop below resting energy, so the floor holds.
+assert.equal(weightPlan("lose", 60, 165, 1345.25, 1.4).kcal, 1383.35);
+assert.equal(weightPlan("lose", 50, 165, 1245.25, 1.4).kcal, 1245.25);
+assert.equal(Math.round(weightPlan("gain", 50, 165, 1245.25, 1.4).kcal), 2143);
+assert.equal(weightPlan("lose", 120, 160, 2000, 1.4).protein[0].toFixed(1), "76.8");
 assert.deepEqual(groupsCovered(new Set(["Injera", "Shiro", "Cooking oil", "Gomen"])), ["grain", "legume", "produce", "fat"]);
 
 const unused = Object.keys(SOURCES).filter((id) => !usedSources.has(id) && !id.startsWith("cur-"));
-console.log(`${lessons.length} lessons, ${questions.size} questions, ${usedVideos.size} videos, ${usedSources.size} sources cited. All references resolve.`);
+console.log(`${lessons.length} lessons, ${FOODS.length} foods, ${questions.size} questions, ${usedVideos.size} videos, ${usedSources.size} sources cited. All references resolve.`);
 if (unused.length) console.log(`Not cited yet: ${unused.join(", ")}`);
 
 if (process.argv.includes("--links")) {

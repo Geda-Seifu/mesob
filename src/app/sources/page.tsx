@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <div className="wrap [&>section]:max-w-4xl">
       <PageHead title="Sources">
-        <p>All {all.length} references behind the lessons. Inside a lesson, the numbers in brackets lead to the exact ones used.</p>
+        <p>All {all.length} references behind the lessons and the weight guide. On each page, the numbers in brackets lead to the exact ones used.</p>
       </PageHead>
       {GROUPS.map(([kind, name]) => (
         <section key={kind} className="mb-12">

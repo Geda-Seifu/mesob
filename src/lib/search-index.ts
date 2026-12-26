@@ -1,11 +1,30 @@
 import { LESSONS } from "@/content";
+import { DORM, GOALS } from "@/content/weight";
+import { FOODS } from "@/lib/foods";
 
 const plain = (s: string) => s.replaceAll("**", "");
 
-export const SEARCH_INDEX = LESSONS.flatMap(({ lesson: l }) => [
-  { slug: l.slug, title: l.title, am: l.am, section: l.title, text: `${l.summary} ${plain(l.model.join(" "))}` },
-  ...l.concepts.map((c) => ({ slug: l.slug, title: l.title, am: "", section: c.title, text: plain(c.text) })),
-  ...l.faq.map((c) => ({ slug: l.slug, title: l.title, am: "", section: c.q, text: plain(c.a) })),
-  ...l.expert.map((c) => ({ slug: l.slug, title: l.title, am: "", section: c.title, text: plain(c.text) })),
-  ...l.ethiopia.map((c) => ({ slug: l.slug, title: l.title, am: "", section: `Ethiopian table: ${plain(c.text).split(/[.,:]/)[0].slice(0, 60)}`, text: plain(c.text) })),
+const LESSON_ENTRIES = LESSONS.flatMap(({ lesson: l }) => [
+  { href: `/learn/${l.slug}`, title: l.title, am: l.am, section: l.title, text: `${l.summary} ${plain(l.model.join(" "))}` },
+  ...l.concepts.map((c) => ({ href: `/learn/${l.slug}`, title: l.title, am: "", section: c.title, text: plain(c.text) })),
+  ...l.faq.map((c) => ({ href: `/learn/${l.slug}`, title: l.title, am: "", section: c.q, text: plain(c.a) })),
+  ...l.expert.map((c) => ({ href: `/learn/${l.slug}`, title: l.title, am: "", section: c.title, text: plain(c.text) })),
+  ...l.ethiopia.map((c) => ({ href: `/learn/${l.slug}`, title: l.title, am: "", section: `Ethiopian table: ${plain(c.text).split(/[.,:]/)[0].slice(0, 60)}`, text: plain(c.text) })),
 ]);
+
+const GUIDE_ENTRIES = [
+  ...Object.entries(GOALS).flatMap(([goal, g]) => [
+    { href: `/weight/${goal}`, title: g.title, am: g.am, section: g.title, text: `${g.lead} ${plain(g.rules.map((r) => r.text).join(" "))}` },
+    ...g.combos.map((c) => ({ href: `/weight/${goal}#combos`, title: g.title, am: "", section: c.name, text: c.why ?? "" })),
+    ...g.faq.map((f) => ({ href: `/weight/${goal}#faq`, title: g.title, am: "", section: f.q, text: plain(f.a) })),
+  ]),
+  { href: "/weight/dorm", title: "Student and dorm food", am: "የተማሪ ምግብ", section: "Student and dorm food", text: DORM.shop.map((x) => x.list).join(", ") },
+  ...DORM.faq.map((f) => ({ href: "/weight/dorm#faq", title: "Student and dorm food", am: "", section: f.q, text: plain(f.a) })),
+];
+
+const FOOD_ENTRIES = FOODS.map((f) => ({
+  href: `/foods#${f.id}`, title: "Food table", am: f.am, section: f.name,
+  text: `${Math.round(f.per100.kcal ?? 0)} kcal and ${f.per100.protein} g protein in 100 g`,
+}));
+
+export const SEARCH_INDEX = [...LESSON_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];

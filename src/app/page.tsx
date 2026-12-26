@@ -10,12 +10,19 @@ import { Rich } from "@/components/rich";
 import { LESSONS, findLesson } from "@/content";
 import { SOURCES } from "@/content/sources";
 import videos from "@/content/videos.json";
+import { FOODS } from "@/lib/foods";
 import { OUTLINE } from "@/lib/outline";
 
 /** Real questions from the lessons, by lesson and position. */
 const ASKED = ([["carbohydrates", 0], ["minerals", 1], ["women-and-men", 3], ["fasting", 1], ["mens-health", 0], ["blood-types", 0]] as const).map(
   ([slug, i]) => ({ lesson: LESSONS[findLesson(slug)].lesson, faq: LESSONS[findLesson(slug)].lesson.faq[i] }),
 );
+
+const WEIGHT = [
+  ["/weight/lose", "Lose weight", "Stay full on fewer calories and keep your muscle"],
+  ["/weight/gain", "Gain weight", "Denser food, more meals and strength training"],
+  ["/weight/dorm", "Eat well in a dorm", "Cheap meals with no kitchen, a kettle or a hotplate"],
+];
 const QUESTIONS = LESSONS.reduce((n, { lesson }) => n + lesson.faq.length, 0);
 
 const FACTS = [
@@ -25,6 +32,7 @@ const FACTS = [
 ] as const;
 
 const TOOLS = [
+  ["/foods", "Food table", `Energy, protein and minerals in ${FOODS.length} foods`],
   ["/plate", "Plate checker", "See which food groups your meal is missing"],
   ["/calculators", "Calculators", "Estimate energy, protein, BMI and salt"],
   ["/plan", "Study plan", "Spread the lessons over weeks you can keep"],
@@ -83,6 +91,25 @@ export default function Home() {
         <CycleGuide />
       </section>
 
+      <section className="wrap grid items-center gap-x-16 gap-y-10 pt-24 lg:grid-cols-[7fr_5fr] lg:pt-32">
+        <Photo id="combo" className="aspect-[3/2] w-full" />
+        <div>
+          <h2 className="title-lg">Lose or gain weight with food you know</h2>
+          <p className="text-soft mt-4 text-lg">A daily target, the plate, full menus for ordinary and fasting days, and the exercise that fits.</p>
+          <ul className="mt-6 border-b">
+            {WEIGHT.map(([href, name, text]) => (
+              <li key={href} className="border-t">
+                <Link href={href} className="row -mx-3 flex items-center gap-4 px-3 py-4">
+                  <span className="flex-1"><span className="block text-lg font-medium">{name}</span><span className="text-soft">{text}</span></span>
+                  <ArrowRight className="text-muted size-[1.125rem] shrink-0" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/weight" className="btn mt-6">Get your daily target</Link>
+        </div>
+      </section>
+
       <section className="wrap pt-24 lg:pt-32">
         <h2 className="title-lg max-w-[20ch]">Eight stages, from the basics to expert practice</h2>
         <ol className="mt-10 grid gap-x-16 md:grid-cols-2">
@@ -118,7 +145,7 @@ export default function Home() {
 
       <section className="wrap pt-24 lg:pt-32">
         <h2 className="title-lg">Tools for your real meals</h2>
-        <ul className="mt-8 grid gap-x-10 md:grid-cols-3">
+        <ul className="mt-8 grid gap-x-10 md:grid-cols-2">
           {TOOLS.map(([href, name, text]) => (
             <li key={href} className="border-t">
               <Link href={href} className="row -mx-3 flex items-center gap-4 px-3 py-5">

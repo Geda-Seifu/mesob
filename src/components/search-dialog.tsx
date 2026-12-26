@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-type Entry = { slug: string; title: string; am: string; section: string; text: string };
+type Entry = { href: string; title: string; am: string; section: string; text: string };
 
 const normalise = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
@@ -71,7 +71,7 @@ export function SearchDialog() {
         onClick={(e) => e.target === ref.current && ref.current?.close()}
       >
         <div className="p-4">
-          <label className="sr-only" htmlFor="q">Search lessons and ideas</label>
+          <label className="sr-only" htmlFor="q">Search lessons, guides and foods</label>
           <input
             id="q"
             type="search"
@@ -89,9 +89,9 @@ export function SearchDialog() {
           )}
           <ul>
             {results.map((r) => (
-              <li key={`${r.slug}-${r.section}`}>
+              <li key={`${r.href}-${r.section}`}>
                 <Link
-                  href={`/learn/${r.slug}`}
+                  href={r.href}
                   onClick={() => ref.current?.close()}
                   className="row focus-visible:bg-raised block px-3 py-2.5"
                 >

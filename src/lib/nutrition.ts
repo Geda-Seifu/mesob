@@ -37,3 +37,20 @@ export type GroupId = (typeof FOOD_GROUPS)[number]["id"];
 export function groupsCovered(selected: ReadonlySet<string>): GroupId[] {
   return FOOD_GROUPS.filter((g) => [...g.foods, ...g.animal].some((f) => selected.has(f))).map((g) => g.id);
 }
+
+export type Goal = "lose" | "gain";
+
+/**
+ * A starting point for an adult, not a prescription. Losing takes 500 kcal off a day and
+ * gaining adds 400, but a plan to lose never goes under resting energy. Protein is set on
+ * the weight at BMI 25 when someone is above it, since fat tissue needs little.
+ */
+export function weightPlan(goal: Goal, kg: number, cm: number, rest: number, factor: number) {
+  const maintain = rest * factor;
+  const kcal = goal === "lose" ? Math.max(rest, maintain - 500) : maintain + 400;
+  const reference = Math.min(kg, 25 * (cm / 100) ** 2);
+  return { maintain, kcal, protein: [1.2 * reference, 1.6 * reference] as const };
+}
+
+/** Energy used, from metabolic equivalents: MET x 3.5 x kg / 200 per minute. */
+export const activityKcal = (met: number, kg: number, minutes: number) => ((met * 3.5 * kg) / 200) * minutes;

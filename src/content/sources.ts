@@ -206,6 +206,22 @@ export const SOURCES = define({
   "lpi-b6": { title: "Vitamin B6", org: "Linus Pauling Institute, Oregon State University", url: lpi("vitamins/vitamin-B6"), kind: "reference" },
   "lpi-carotenoids": { title: "Carotenoids", org: "Linus Pauling Institute, Oregon State University", url: lpi("dietary-factors/phytochemicals/carotenoids"), kind: "reference" },
 
+  // Weight guide
+  "usda-sr": { title: "FoodData Central, SR Legacy food composition database", org: "US Department of Agriculture", year: "2018", url: "https://fdc.nal.usda.gov/download-datasets/", kind: "reference" },
+  "fda-dv": { title: "Daily Value on the nutrition and supplement facts labels", org: "US FDA", url: "https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels", kind: "reference" },
+  "nhs-gain": { title: "Healthy ways to gain weight", org: "NHS", url: "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/", kind: "reference" },
+  "nhs-lose": { title: "Tips to help you lose weight", org: "NHS", url: "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/", kind: "reference" },
+  "niddk-gallstones": { title: "Dieting and gallstones", org: "NIDDK, NIH", url: niddk("digestive-diseases/gallstones/dieting"), kind: "reference" },
+  "compendium": { title: "2024 Adult Compendium of Physical Activities", org: "J Sport Health Sci", year: "2024", url: pm(38242596), kind: "reference" },
+  "protein-weight": { title: "The role of protein in weight loss and maintenance", org: "Am J Clin Nutr", year: "2015", url: pm(25926512), kind: "study" },
+  "aerobic-resistance": { title: "Aerobic and/or resistance training and body and fat mass in overweight adults", org: "J Appl Physiol", year: "2012", url: pm(23019316), kind: "study" },
+  "aerobic-dose": { title: "Aerobic exercise and weight loss in adults: dose-response meta-analysis", org: "JAMA Netw Open", year: "2024", url: pm(39724371), kind: "study" },
+  "pulses-weight": { title: "Dietary pulse consumption and body weight: meta-analysis of randomised trials", org: "Am J Clin Nutr", year: "2016", url: pm(27030531), kind: "study" },
+  "breakfast-weight": { title: "Effect of breakfast on weight and energy intake: meta-analysis of randomised trials", org: "BMJ", year: "2019", url: pm(30700403), kind: "study" },
+  "ssb-weight": { title: "Sugar-sweetened beverages and weight gain: meta-analysis", org: "Am J Clin Nutr", year: "2023", url: pm(36789935), kind: "study" },
+  "self-monitoring": { title: "Self-monitoring in weight loss: a systematic review", org: "J Am Diet Assoc", year: "2011", url: pm(21185970), kind: "study" },
+  "surplus": { title: "Is an energy surplus required to maximize muscle growth with resistance training?", org: "Front Nutr", year: "2019", url: pm(31482093), kind: "study" },
+
   "cur-bdu": { title: "BSc in Applied Human Nutrition, course breakdown", org: "Bahir Dar University", url: "https://bdu.edu.et/fcfe/sites/default/files/2025-01/BSc%20in%20applied%20human%20nutrition%20syllabus.pdf", kind: "curriculum" },
   "cur-davis": { title: "Nutrition Science, Bachelor of Science", org: "University of California, Davis", url: "https://catalog.ucdavis.edu/departments-programs-degrees/nutrition/nutrition-science-bs/", kind: "curriculum" },
   "cur-psu": { title: "Nutritional Sciences, B.S.", org: "Penn State University", url: "https://bulletins.psu.edu/undergraduate/colleges/health-human-development/nutritional-sciences-bs", kind: "curriculum" },

@@ -1,5 +1,6 @@
 import { Clock, MessageCircleQuestion, Play, TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CourseNav } from "@/components/course-nav";
@@ -9,11 +10,11 @@ import { FinishLesson } from "@/components/finish-lesson";
 import { Flower } from "@/components/flower";
 import { PageToc } from "@/components/page-toc";
 import { Photo } from "@/components/photo";
-import { Cites, Rich } from "@/components/rich";
+import { Cites, References, Rich } from "@/components/rich";
 import { VideoPlayer } from "@/components/video-player";
 import { LESSONS, findLesson } from "@/content";
 import { PHASES } from "@/content/cycle";
-import { SOURCES, type SourceId } from "@/content/sources";
+import type { SourceId } from "@/content/sources";
 import type { Lesson } from "@/content/types";
 import videoData from "@/content/videos.json";
 import { lessonPhoto } from "@/lib/lesson-photos";
@@ -137,6 +138,12 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           <ul className="grid gap-5">
             {l.ethiopia.map((e) => <li key={e.text}><Rich text={e.text} /><Cites ids={e.s} order={refs} /></li>)}
           </ul>
+          {slug === "weight-management" && (
+            <p className="mt-6 flex flex-wrap gap-3">
+              <Link href="/weight/lose" className="btn">Guide to losing</Link>
+              <Link href="/weight/gain" className="btn btn-quiet">Guide to gaining</Link>
+            </p>
+          )}
         </section>
 
         <section id="faq">
@@ -180,16 +187,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
 
         <section id="references">
           <h2 className={h2}>References</h2>
-          <ol className="text-soft marker:text-muted grid list-decimal gap-2.5 pl-7 text-[0.9375rem] leading-normal">
-            {refs.map((id, i) => {
-              const s = SOURCES[id];
-              return (
-                <li key={id} id={`ref-${i + 1}`} className="target:bg-leaf-wash rounded pl-1">
-                  <a className="link text-ink" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>, {s.org}{"year" in s && `, ${s.year}`}
-                </li>
-              );
-            })}
-          </ol>
+          <References ids={refs} />
         </section>
       </article>
 

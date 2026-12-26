@@ -10,10 +10,11 @@ import { SearchDialog } from "./search-dialog";
 
 const LINKS = [
   { href: "/course", label: "Course" },
-  { href: "/plan", label: "Study plan" },
+  { href: "/weight", label: "Weight guide" },
+  { href: "/foods", label: "Foods" },
   { href: "/plate", label: "Plate checker" },
   { href: "/calculators", label: "Calculators" },
-  { href: "/sources", label: "Sources" },
+  { href: "/plan", label: "Study plan" },
 ];
 
 export function SiteHeader() {
@@ -25,8 +26,8 @@ export function SiteHeader() {
     <Link
       key={l.href}
       href={l.href}
-      aria-current={pathname === l.href ? "page" : undefined}
-      className="row text-soft hover:text-ink aria-[current=page]:text-ink aria-[current=page]:bg-raised flex min-h-11 items-center px-3 whitespace-nowrap lg:min-h-9"
+      aria-current={pathname === l.href ? "page" : pathname.startsWith(`${l.href}/`) ? "true" : undefined}
+      className="row text-soft hover:text-ink aria-[current]:text-ink aria-[current]:bg-raised flex min-h-11 items-center px-3 whitespace-nowrap lg:min-h-9"
     >
       {l.label}
     </Link>

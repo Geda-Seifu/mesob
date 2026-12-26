@@ -1,6 +1,6 @@
 # Mesob ምሶብ
 
-A free, step-by-step nutrition course taught through Ethiopian food. 46 lessons in eight stages, 223 answered questions, 135 sorted videos, numbered references, a guide to the menstrual cycle, a plate checker and calculators. No accounts: progress stays in the browser.
+A free, step-by-step nutrition course taught through Ethiopian food. 46 lessons in eight stages, 240 answered questions, 140 sorted videos, numbered references, a guide to losing or gaining weight (with menus, exercise and dorm meals), a table of 59 foods with their minerals, a guide to the menstrual cycle, a plate checker and calculators. No accounts: progress stays in the browser.
 
 ## Run it
 
@@ -17,6 +17,8 @@ npm run check:content -- --links   # also asks every URL, video and PubMed recor
 - Lessons live in `src/content/stage-1.ts` to `stage-7.ts`, plus `women-men.ts`. The shape is in `types.ts`.
 - Every factual claim should list source ids from `sources.ts`.
 - Add a video's title, channel and length to `videos.json`, then use its id in a lesson.
+- The weight guide and dorm meals are in `src/content/weight.ts`. Meals list food ids and grams, and the totals add themselves up.
+- Food values are in `src/content/foods.json`, from USDA SR Legacy (`fdc` is the record number). Injera is estimated from teff flour.
 - Food groups and formulas are in `src/lib/nutrition.ts`.
 
 ## Limits

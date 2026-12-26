@@ -22,3 +22,19 @@ export function Cites({ ids, order }: { ids?: SourceId[]; order: SourceId[] }) {
     </span>
   );
 }
+
+/** The numbered list that `Cites` points to. */
+export function References({ ids }: { ids: SourceId[] }) {
+  return (
+    <ol className="text-soft marker:text-muted grid list-decimal gap-2.5 pl-7 text-[0.9375rem] leading-normal">
+      {ids.map((id, i) => {
+        const s = SOURCES[id];
+        return (
+          <li key={id} id={`ref-${i + 1}`} className="target:bg-leaf-wash rounded pl-1">
+            <a className="link text-ink" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>, {s.org}{"year" in s && `, ${s.year}`}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

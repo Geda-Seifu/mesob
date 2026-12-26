@@ -33,6 +33,7 @@
   --leaf-wash: #e6efe5;
   --on-leaf: #ffffff;
   --petal: #f3bd2e;
+  --plate-staple: #b9774a;
   --good: #1c7a45;
   --bad: #b3352a;
   --shadow: 0 1px 2px rgb(25 29 23 / 0.05), 0 10px 28px rgb(25 29 23 / 0.08);
@@ -50,6 +51,7 @@
   --leaf-wash: #22302a;
   --on-leaf: #122017;
   --petal: #ecb834;
+  --plate-staple: #c48a61;
   --good: #7fcf9c;
   --bad: #f0897d;
   --shadow: 0 0 0 1px rgb(236 239 232 / 0.07);
