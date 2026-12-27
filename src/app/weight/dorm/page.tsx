@@ -22,7 +22,6 @@ export default function Page() {
   return (
     <div className="wrap [&>section]:mt-20">
       <PageHead title="Student and dorm food">
-        <p lang="am" className="text-leaf mb-3">የተማሪ ምግብ</p>
         <p>Start from what you have in your room. Every meal takes ten minutes or less, except the hotplate ones.</p>
       </PageHead>
 

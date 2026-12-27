@@ -33,7 +33,6 @@ export default function Page() {
   return (
     <div className="wrap [&>section]:mt-20">
       <PageHead title="Portions without a scale">
-        <p lang="am" className="text-leaf mb-3">የምግብ መጠን</p>
         <p>Your hand is always with you, and bigger people have bigger hands. Use this for one main meal, three times a day.</p>
       </PageHead>
 

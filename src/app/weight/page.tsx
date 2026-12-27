@@ -8,12 +8,12 @@ import { WeightTarget } from "@/components/weight-target";
 export const metadata: Metadata = { title: "Weight guide", description: "How to lose or gain weight safely with Ethiopian food: a daily target, plates, menus, training and dorm meals." };
 
 const PATHS = [
-  ["/weight/lose", "Lose weight", "ክብደት መቀነስ", "Eat a little less, keep protein, walk and stay full"],
-  ["/weight/gain", "Gain weight", "ክብደት መጨመር", "Eat more often, make food denser, train for muscle"],
-  ["/weight/dorm", "Student and dorm food", "የተማሪ ምግብ", "Cheap meals with no kitchen, a kettle or a hotplate"],
-  ["/weight/portions", "Portions without a scale", "የምግብ መጠን", "Your hand, a cup and a spoon are enough"],
-  ["/recipes", "Recipes", "የምግብ አሰራር", "15 dishes with a lighter and a richer version"],
-  ["/foods", "What is in each food", "የምግብ ይዘት", "Energy, protein, fibre, minerals and vitamins"],
+  ["/weight/lose", "Lose weight", "Eat a little less, keep protein, walk and stay full"],
+  ["/weight/gain", "Gain weight", "Eat more often, make food denser, train for muscle"],
+  ["/weight/dorm", "Student and dorm food", "Cheap meals with no kitchen, a kettle or a hotplate"],
+  ["/weight/portions", "Portions without a scale", "Your hand, a cup and a spoon are enough"],
+  ["/recipes", "Recipes", "15 dishes with a lighter and a richer version"],
+  ["/foods", "What is in each food", "Energy, protein, fibre, minerals and vitamins"],
 ];
 
 const FIRST = [
@@ -34,11 +34,11 @@ export default function Page() {
       <section className="pt-20">
         <h2 className="title-md mb-6">Pick your guide</h2>
         <ul className="grid gap-x-12 border-b md:grid-cols-2">
-          {PATHS.map(([href, name, am, text]) => (
+          {PATHS.map(([href, name, text]) => (
             <li key={href} className="border-t">
               <Link href={href} className="row -mx-3 flex items-center gap-4 px-3 py-5">
                 <span className="flex-1">
-                  <span className="block text-lg font-medium">{name} <span lang="am" className="text-muted ml-1 text-base font-normal">{am}</span></span>
+                  <span className="block text-lg font-medium">{name}</span>
                   <span className="text-soft">{text}</span>
                 </span>
                 <ArrowRight className="text-muted size-[1.125rem] shrink-0" aria-hidden />

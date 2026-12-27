@@ -78,7 +78,6 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
           <Photo id={lessonPhoto(slug, stageIndex)} eager decorative className="aspect-[2/1] w-full sm:aspect-[5/2]" />
           <p className="text-muted mt-8 text-[0.9375rem]">Lesson {number} of {LESSONS.length} in {stage.title}</p>
           <h1 className="title-lg mt-2">{l.title}</h1>
-          <p lang="am" className="text-leaf mt-3 text-lg">{l.am}</p>
           <p className="text-soft mt-4 text-xl leading-normal">{l.summary}</p>
           <ul className="text-soft mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
             <li className="flex items-center gap-2"><Clock className="text-muted size-4" strokeWidth={1.75} aria-hidden />About {l.hours} hours</li>

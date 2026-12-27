@@ -43,7 +43,7 @@ export function PlateChecker() {
           if (!foods.length) return null;
           return (
             <fieldset key={g.id} className="mt-8 border-t pt-6">
-              <legend className="float-left mb-3 w-full text-lg font-medium">{g.name} <span lang="am" className="text-muted ml-1 text-base font-normal">{g.am}</span></legend>
+              <legend className="float-left mb-3 w-full text-lg font-medium">{g.name}</legend>
               <div className="clear-both flex flex-wrap gap-2">
                 {foods.map((f) => (
                   <label key={f} className="choice">

@@ -29,7 +29,6 @@ export default function Page() {
             <div className="lg:sticky lg:top-24 lg:self-start">
               <Photo id={stagePhoto(i)} className="aspect-[3/2] w-full" />
               <h2 className="title-md mt-5">{i + 1}. {stage.title}</h2>
-              <p lang="am" className="text-muted mt-1">{stage.am}</p>
               <p className="text-soft mt-3 max-w-[42ch]">{stage.goal}</p>
             </div>
             <StageLessons lessons={stage.lessons} />

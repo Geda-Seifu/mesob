@@ -40,7 +40,6 @@ export default async function Page({ params }: PageProps<"/weight/[goal]">) {
   return (
     <div className="wrap [&>section]:mt-20">
       <PageHead title={g.title}>
-        <p lang="am" className="text-leaf mb-3">{g.am}</p>
         <p>{g.lead}</p>
       </PageHead>
 

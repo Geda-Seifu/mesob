@@ -77,7 +77,7 @@ export function SearchDialog() {
             type="search"
             autoComplete="off"
             className="field-input"
-            placeholder="Search: iron, fasting, blood type, ጤፍ"
+            placeholder="Search: iron, fasting, blood type, teff"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

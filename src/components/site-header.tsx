@@ -40,7 +40,7 @@ export function SiteHeader() {
       <div className="wrap flex h-16 items-center gap-1">
         <Link href="/" className="mr-auto flex min-h-11 items-center gap-2.5 text-lg font-semibold">
           <Flower filled={Array(6).fill(true)} className="size-7" />
-          Mesob <span lang="am" className="text-muted text-base font-normal">ምሶብ</span>
+          Mesob
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 text-[0.9375rem] xl:flex">
           {links}

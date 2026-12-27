@@ -1,4 +1,4 @@
-# Mesob ምሶብ
+# Mesob
 
 A free, step-by-step nutrition course taught through Ethiopian food. 46 lessons in eight stages, 240 answered questions, 155 sorted videos, numbered references, a guide to losing or gaining weight (with menus, exercise and dorm meals), fact pages on diabetes, blood pressure and anaemia, 15 recipes with a lighter and a richer version, a table of 59 foods with their minerals, a guide to the menstrual cycle, a plate checker and calculators. No accounts: progress stays in the browser.
 
