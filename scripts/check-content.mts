@@ -12,6 +12,7 @@ import { DORM, GOALS } from "../src/content/weight.ts";
 import { CONDITIONS } from "../src/content/facts.ts";
 import { DISEASES, DISEASE_GROUPS } from "../src/content/diseases.ts";
 import { RECIPES } from "../src/content/recipes.ts";
+import { COUNTRIES, DISHES } from "../src/content/countries.ts";
 import { CITY, CUISINES, DIETS, FIRST, OUT_RULES, OUT_VIDEO, SWAPS, TWINS, WORTH } from "../src/content/world.ts";
 import { FOODS, type Item, WORLD_FOODS, getFood, isPlant, measure, sumOf, totals } from "../src/lib/foods.ts";
 import { isFasting, perServing, withVersion } from "../src/lib/recipes.ts";
@@ -178,6 +179,23 @@ for (const d of DIETS) {
   for (const [id] of items) assert(!BANNED[d.slug]?.(id), `${d.slug}: ${id} doesn't belong in this diet`);
   for (const m of d.day.meals) checkMeasures(`${d.slug}, ${m.name}`, m.items);
 }
+// Food by country: a photo for every dish, credible portions, and lines that match the photo grid.
+const dishPhotos: Record<string, unknown> = JSON.parse(readFileSync(new URL("../src/content/dish-photos.json", import.meta.url), "utf8"));
+assert.equal(new Set(DISHES.map((d) => d.id)).size, DISHES.length, "repeated dish");
+assert.deepEqual(Object.keys(dishPhotos).sort(), DISHES.map((d) => d.id).sort(), "dishes and dish photos don't match");
+for (const c of COUNTRIES) {
+  checkCited(c.slug, [c.well, c.watch]);
+  assert(c.dishes.length >= 6 && c.dishes.length <= 8 && c.dishes.some((d) => d.id === c.cover), `${c.slug}: six to eight dishes, one of them the cover`);
+  for (const r of c.recipes) assert(RECIPES.some((x) => x.slug === r), `${c.slug}: unknown recipe ${r}`);
+  for (const t of [c.well.text, c.watch.text, c.home]) short(c.slug, t, 30);
+}
+for (const d of DISHES) {
+  short(d.id, d.line, 10);
+  short(d.id, d.lighter, 16);
+  const { kcal, sodium } = totals(d.items);
+  assert(kcal <= 1050 && sodium / 400 <= 5.5, `${d.id}: ${Math.round(kcal)} kcal, ${(sodium / 400).toFixed(1)} g salt in a portion`);
+  assert.equal(new Set(d.items.map(([id]) => id)).size, d.items.length, `${d.id}: an ingredient is listed twice`);
+}
 const keto = DIETS.find((d) => d.slug === "low-carb-keto")!.day.meals.flatMap((m) => m.items);
 assert(sumOf(keto, "carbs") - sumOf(keto, "fibre") < 50, "the keto day has too much carbohydrate");
 checkCited("world", [...FIRST, CITY, ...WORTH, ...OUT_RULES]);
@@ -214,7 +232,7 @@ assert.equal(weightPlan("lose", 120, 160, 2000, 1.4).protein[0].toFixed(1), "76.
 assert.deepEqual(groupsCovered(new Set(["Injera", "Shiro", "Cooking oil", "Gomen"])), ["grain", "legume", "produce", "fat"]);
 
 const unused = Object.keys(SOURCES).filter((id) => !usedSources.has(id) && !id.startsWith("cur-"));
-console.log(`${lessons.length} lessons, ${RECIPES.length} recipes, ${FOODS.length} + ${WORLD_FOODS.length} foods, ${DIETS.length} diets, ${questions.size} questions, ${usedVideos.size} videos, ${DISEASES.length} diseases in ${DISEASE_GROUPS.length} groups, ${usedSources.size} sources cited. All references resolve.`);
+console.log(`${lessons.length} lessons, ${RECIPES.length} recipes, ${FOODS.length} + ${WORLD_FOODS.length} foods, ${DIETS.length} diets, ${DISHES.length} dishes from ${COUNTRIES.length} countries, ${questions.size} questions, ${usedVideos.size} videos, ${DISEASES.length} diseases in ${DISEASE_GROUPS.length} groups, ${usedSources.size} sources cited. All references resolve.`);
 if (unused.length) console.log(`Not cited yet: ${unused.join(", ")}`);
 
 if (process.argv.includes("--links")) {

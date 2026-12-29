@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageHead } from "@/components/page-head";
-import { Photo } from "@/components/photo";
+import { DishPhoto } from "@/components/dish-photo";
 import { Cites, References, Rich } from "@/components/rich";
 import { RECIPES } from "@/content/recipes";
+import { COUNTRIES, DISHES } from "@/content/countries";
 import { CITY, DIETS, FIRST } from "@/content/world";
 import { DAILY, type Nutrient, WORLD_FOODS, sumOf, totals } from "@/lib/foods";
 
-export const metadata: Metadata = { title: "World table", description: "Twelve diets from around the world: what you eat, what trials found, and a full day of each with its nutrition." };
+export const metadata: Metadata = { title: "World table", description: "Dishes from twelve countries with their calories, protein and salt, and twelve diets with what trials found." };
 
 const COMPARE: [Nutrient, string][] = [["protein", "Protein"], ["fibre", "Fibre"], ["calcium", "Calcium"], ["iron", "Iron"], ["vitC", "Vitamin C"]];
 const LOW = 0.5;
@@ -29,12 +30,25 @@ export default function Page() {
   });
   return (
     <div className="wrap [&>section]:mt-20">
-      <div className="grid items-center gap-x-16 lg:grid-cols-2">
-        <PageHead title="World table">
-          <p>For when you can buy more, or simply like food from elsewhere. Diets, dishes and supermarket foods, held to the same evidence as the rest of the course.</p>
-        </PageHead>
-        <Photo id="world" eager className="aspect-[3/2] w-full lg:mt-8" />
-      </div>
+      <PageHead title="World table">
+        <p>For when you can buy more, or simply like food from elsewhere. Pick a country for its dishes, or a diet for its evidence.</p>
+      </PageHead>
+
+      <section id="countries" className="mt-0!">
+        <h2 className="title-md">Food by country</h2>
+        <p className="text-soft mt-3 mb-6 max-w-[65ch]">{DISHES.length} well-known dishes, each with its calories, protein and salt, and a lighter way to have it.</p>
+        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {COUNTRIES.map((c, i) => (
+            <li key={c.slug}>
+              <Link href={`/world/country/${c.slug}`} className="group block">
+                <DishPhoto id={c.cover} alt="" eager={i < 4} className="aspect-[4/3] w-full" />
+                <span className="link mt-3 block text-lg font-medium decoration-transparent! group-hover:decoration-current!">{c.name}</span>
+                <span className="text-soft block">{c.dishes.filter((d) => d.id !== c.cover).slice(0, 3).map((d) => d.name).join(", ")} and more</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-[7fr_5fr]">
         <div>

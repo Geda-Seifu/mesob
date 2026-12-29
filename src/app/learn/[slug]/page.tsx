@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BackButton } from "@/components/back-button";
 import { CourseNav } from "@/components/course-nav";
 import { CycleGuide } from "@/components/cycle-guide";
 import { Disclosure } from "@/components/disclosure";
@@ -75,6 +76,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[slug]">)
 
       <article className="max-w-[45rem] min-w-0 pt-8 text-[1.0625rem] leading-[1.7] [&>section]:mt-16 lg:[&>section]:mt-20">
         <header>
+          <div className="mb-6"><BackButton href="/course">Back to the course</BackButton></div>
           <Photo id={lessonPhoto(slug, stageIndex)} eager decorative className="aspect-[2/1] w-full sm:aspect-[5/2]" />
           <p className="text-muted mt-8 text-[0.9375rem]">Lesson {number} of {LESSONS.length} in {stage.title}</p>
           <h1 className="title-lg mt-2">{l.title}</h1>

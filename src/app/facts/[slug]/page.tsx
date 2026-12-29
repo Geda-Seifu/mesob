@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BackButton } from "@/components/back-button";
 import { Cites, References, Rich } from "@/components/rich";
 import { LESSONS, findLesson } from "@/content";
 import { CONDITIONS } from "@/content/facts";
@@ -27,7 +28,7 @@ export default async function Page({ params }: PageProps<"/facts/[slug]">) {
 
   return (
     <div className="wrap pt-6 [&>section]:mt-20">
-      <Link href="/facts" className="link text-soft inline-flex min-h-11 items-center">All condition facts</Link>
+      <BackButton href="/facts">Back to condition facts</BackButton>
       <header className="max-w-[60ch] pt-6">
         <h1 className="title-lg">{c.title}</h1>
         <p lang="am" className="text-leaf mt-3 text-lg">{c.am}</p>

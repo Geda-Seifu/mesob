@@ -1,5 +1,6 @@
 import { LESSONS } from "@/content";
 import { DISEASES } from "@/content/diseases";
+import { COUNTRIES } from "@/content/countries";
 import { CONDITIONS } from "@/content/facts";
 import { RECIPES } from "@/content/recipes";
 import { DORM, GOALS } from "@/content/weight";
@@ -38,6 +39,8 @@ const RECIPE_ENTRIES = RECIPES.map((r) => ({ href: `/recipes/${r.slug}`, title: 
 
 const WORLD_ENTRIES = [
   ...DIETS.map((d) => ({ href: `/world/${d.slug}`, title: "World table", am: "", section: `${d.name} diet`, text: `${d.line}. ${d.found.map((f) => f.text).join(" ")}` })),
+  ...COUNTRIES.map((c) => ({ href: `/world/country/${c.slug}`, title: "Food by country", am: "", section: `Food from ${c.name}`, text: `${c.line}. ${c.dishes.map((d) => d.name).join(", ")}` })),
+  ...COUNTRIES.flatMap((c) => c.dishes.map((d) => ({ href: `/world/country/${c.slug}#${d.id}`, title: c.name, am: "", section: d.name, text: `${d.line}. ${d.lighter}` }))),
   ...WORTH.map((w) => ({ href: "/world/worth-it", title: "Is it worth the money?", am: "", section: w.name, text: w.text })),
   ...CUISINES.map((c) => ({ href: "/world/eating-out#menus", title: "Eating out", am: "", section: `${c.name}: what to order`, text: c.more })),
 ];

@@ -12,6 +12,7 @@ import { DISEASES } from "@/content/diseases";
 import { RECIPES } from "@/content/recipes";
 import { SOURCES } from "@/content/sources";
 import videos from "@/content/videos.json";
+import { COUNTRIES, DISHES } from "@/content/countries";
 import { DIETS } from "@/content/world";
 import { FOODS, WORLD_FOODS } from "@/lib/foods";
 import { OUTLINE } from "@/lib/outline";
@@ -27,7 +28,8 @@ const WEIGHT = [
   ["/weight/dorm", "Eat well in a dorm", "Cheap meals with no kitchen, a kettle or a hotplate"],
 ];
 const WORLD = [
-  ["/world", `${DIETS.length} diets compared`, "Mediterranean, Japanese, keto, vegan and more, with a full day of each"],
+  ["/world#countries", `Food from ${COUNTRIES.length} countries`, `${DISHES.length} dishes with calories, protein, salt and a lighter way to have each`],
+  ["/world#diets", `${DIETS.length} diets compared`, "Mediterranean, Japanese, keto, vegan and more, with a full day of each"],
   ["/recipes#world", "Recipes from other kitchens", "Salmon, bolognese, stir-fry, curry, steak and a better burger"],
   ["/world/worth-it", "What is worth the money", "Organic, supplements, protein powder and imported superfoods"],
   ["/world/eating-out", "Eating out", "What to order in eight kinds of restaurant"],

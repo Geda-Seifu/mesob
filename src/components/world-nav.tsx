@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const PAGES = [
-  ["/world", "Diets"],
+  ["/world", "Countries and diets"],
   ["/world/worth-it", "Worth the money?"],
   ["/world/eating-out", "Eating out"],
 ];

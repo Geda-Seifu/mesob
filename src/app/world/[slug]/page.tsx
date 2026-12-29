@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BackButton } from "@/components/back-button";
 import { Amounts, MealRow, ShowGrams } from "@/components/meals";
 import { Cites, References, Rich } from "@/components/rich";
 import { VideoPlayer } from "@/components/video-player";
@@ -36,7 +37,8 @@ export default async function Page({ params }: PageProps<"/world/[slug]">) {
 
   return (
     <div className="wrap [&>section]:mt-20">
-      <header className="grid items-end gap-x-16 gap-y-8 pt-12 sm:pt-16 lg:grid-cols-2">
+      <div className="pt-8"><BackButton href="/world#diets">Back to all diets</BackButton></div>
+      <header className="grid items-end gap-x-16 gap-y-8 pt-8 lg:grid-cols-2">
         <div>
           <h1 className="title-lg">{d.name}</h1>
           <p className="text-soft mt-4 text-lg">{d.line}</p>

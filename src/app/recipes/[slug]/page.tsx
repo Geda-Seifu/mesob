@@ -1,8 +1,8 @@
 import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BackButton } from "@/components/back-button";
 import { Amounts, Items } from "@/components/meals";
 import { VideoPlayer } from "@/components/video-player";
 import { RECIPES, SERVES } from "@/content/recipes";
@@ -42,7 +42,7 @@ export default async function Page({ params }: PageProps<"/recipes/[slug]">) {
 
   return (
     <div className="wrap pt-6">
-      <Link href="/recipes" className="link text-soft inline-flex min-h-11 items-center">All recipes</Link>
+      <BackButton href="/recipes">Back to recipes</BackButton>
       <header className="grid items-end gap-x-16 gap-y-8 pt-6 pb-12 lg:grid-cols-2">
         <div>
           <h1 className="title-lg">{r.name}</h1>

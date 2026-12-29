@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { PageHead } from "@/components/page-head";
+import { Disclosure } from "@/components/disclosure";
+import dishPhotos from "@/content/dish-photos.json";
 import photos from "@/content/photos.json";
 import { READ_IN_FULL, SOURCES, type Source, type SourceId, type SourceKind } from "@/content/sources";
 
@@ -48,6 +50,15 @@ export default function Page() {
             </li>
           ))}
         </ul>
+        <Disclosure title={`Photographs of the ${Object.keys(dishPhotos).length} dishes from other countries`}>
+          <ul>
+            {Object.entries(dishPhotos).map(([id, p]) => (
+              <li key={id} className="border-t py-2.5">
+                <a className="link" href={p.page} target="_blank" rel="noreferrer">{p.title}</a>, {p.artist}, {p.licenceUrl ? <a className="link" href={p.licenceUrl} target="_blank" rel="noreferrer">{p.licence}</a> : p.licence}
+              </li>
+            ))}
+          </ul>
+        </Disclosure>
       </section>
     </div>
   );
