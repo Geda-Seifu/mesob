@@ -14,7 +14,7 @@ import { DISEASES, DISEASE_GROUPS } from "../src/content/diseases.ts";
 import { RECIPES } from "../src/content/recipes.ts";
 import { COUNTRIES, DISHES } from "../src/content/countries.ts";
 import { CITY, CUISINES, DIETS, FIRST, OUT_RULES, OUT_VIDEO, SWAPS, TWINS, WORTH } from "../src/content/world.ts";
-import { FOODS, type Item, WORLD_FOODS, getFood, isPlant, measure, sumOf, totals } from "../src/lib/foods.ts";
+import { FOODS, INGREDIENTS, type Item, WORLD_FOODS, getFood, isPlant, measure, sumOf, totals } from "../src/lib/foods.ts";
 import { isFasting, perServing, withVersion } from "../src/lib/recipes.ts";
 import { activityKcal, bmi, groupsCovered, restingEnergy, weightPlan } from "../src/lib/nutrition.ts";
 
@@ -189,6 +189,8 @@ for (const c of COUNTRIES) {
   for (const r of c.recipes) assert(RECIPES.some((x) => x.slug === r), `${c.slug}: unknown recipe ${r}`);
   for (const t of [c.well.text, c.watch.text, c.home]) short(c.slug, t, 30);
 }
+// No pork and no wine or spirits anywhere food is listed.
+for (const f of [...FOODS, ...WORLD_FOODS, ...INGREDIENTS]) assert(!/pork|bacon|\bham\b|\blard|wine|sake|beer|rum\b/i.test(`${f.id} ${f.name}`), `${f.id}: pork or alcohol`);
 for (const d of DISHES) {
   short(d.id, d.line, 10);
   short(d.id, d.lighter, 16);

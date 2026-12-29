@@ -270,7 +270,7 @@ export const DIETS: Diet[] = [
     day: {
       note: "Shown so you can compare the numbers",
       meals: [
-        { name: "Breakfast", items: [["egg", 150], ["bacon", 34.5], ["butter", 9.4]] },
+        { name: "Breakfast", items: [["egg", 150], ["steak", 85], ["butter", 9.4]] },
         { name: "Lunch", items: [["ribeye", 170], ["butter", 9.4]] },
         { name: "Dinner", items: [["ribeye", 170], ["egg", 100], ["cheddar", 56]] },
       ],
@@ -342,6 +342,7 @@ export const OUT_RULES: Cited[] = [
   { text: "**Fast food isn't the worst.** It averaged 809 kcal, a third less than sit-down meals.", s: ["restaurant-energy"] },
   { text: "**Share, or take half home.** Decide before the food arrives." },
   { text: "**Order a vegetable first,** then the main dish. Ask for sauce and dressing on the side." },
+  { text: "**Eating halal?** Ask how the meat was slaughtered, and about wine, lard or animal rennet in the dish." },
   { text: "**Drink water.** A bottle of cola adds about 140 kcal and doesn't fill you.", s: ["usda-sr", "ssb-weight"] },
 ];
 
@@ -349,9 +350,9 @@ export const CUISINES: { name: string; more: string; less: string; tip: string }
   { name: "Italian", more: "Grilled fish or chicken, tomato-based pasta, minestrone, thin pizza with vegetables", less: "Cream sauces, four-cheese pizza, garlic bread", tip: "Share one pizza and add a salad." },
   { name: "Indian", more: "Tandoori chicken or fish, dal, chana masala, plain rice or roti", less: "Butter chicken, korma, fried samosa and pakora, buttered naan", tip: "One rich curry and one dal between two people." },
   { name: "Chinese", more: "Steamed fish, stir-fried vegetables with tofu, chicken or shrimps, plain rice", less: "Sweet and sour, deep-fried dishes, fried rice", tip: "Leave the sauce on the plate. That is where the salt and oil are." },
-  { name: "Japanese", more: "Sashimi, sushi with fish, edamame, grilled fish set, soba", less: "Tempura, rolls with mayonnaise, ramen broth to the last drop", tip: "Go easy on the soy sauce. In pregnancy, choose the cooked dishes." },
+  { name: "Japanese", more: "Sashimi, sushi with fish, edamame, grilled fish set, soba", less: "Tempura, rolls with mayonnaise, noodle broth to the last drop", tip: "Go easy on the soy sauce. In pregnancy, choose the cooked dishes." },
   { name: "Lebanese and Turkish", more: "Hummus, tabbouleh, fattoush, grilled chicken or fish, lentil soup", less: "Fried kibbeh and falafel in large numbers, baklava, piles of bread", tip: "Order cold mezze to share and one grill." },
-  { name: "Burgers and steak", more: "A single burger with salad, a lean steak with vegetables, grilled chicken", less: "Double patties, bacon, large fries, milkshakes", tip: "Choose the fries or the dessert, not both." },
+  { name: "Burgers and steak", more: "A single burger with salad, a lean steak with vegetables, grilled chicken", less: "Double patties, extra cheese, large fries, milkshakes", tip: "Choose the fries or the dessert, not both." },
   { name: "Café and bakery", more: "Macchiato or coffee without sugar, eggs on wholegrain toast, yoghurt with fruit", less: "Croissants, cake, sweet iced coffees", tip: "A pastry is a dessert, even in the morning." },
   { name: "Hotel buffet", more: "One look around first, then half a plate of vegetables", less: "Little tastes of everything, second desserts", tip: "Use one plate, once, and sit far from the food." },
 ];

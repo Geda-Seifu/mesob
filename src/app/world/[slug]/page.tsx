@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BackButton } from "@/components/back-button";
+import { HalalCheck } from "@/components/halal";
 import { Amounts, MealRow, ShowGrams } from "@/components/meals";
 import { Cites, References, Rich } from "@/components/rich";
 import { VideoPlayer } from "@/components/video-player";
@@ -85,6 +86,7 @@ export default async function Page({ params }: PageProps<"/world/[slug]">) {
           <p className="text-leaf mt-2"><Amounts items={items} /> in total</p>
           <p className="text-soft mt-1">{d.day.note}</p>
           <ul className="mt-4">{d.day.meals.map((m) => <MealRow key={m.name} {...m} />)}</ul>
+          <HalalCheck ids={items.map(([id]) => id)} className="mt-2 mb-3 block border-t pt-4" />
           <ShowGrams />
         </div>
         <div>

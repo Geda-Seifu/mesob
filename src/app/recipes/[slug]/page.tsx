@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BackButton } from "@/components/back-button";
+import { HalalCheck } from "@/components/halal";
 import { Amounts, Items } from "@/components/meals";
 import { VideoPlayer } from "@/components/video-player";
 import { RECIPES, SERVES } from "@/content/recipes";
@@ -49,6 +50,7 @@ export default async function Page({ params }: PageProps<"/recipes/[slug]">) {
           {r.am ? <p lang="am" className="text-leaf mt-3 text-lg">{r.am}</p> : <p className="text-leaf mt-3 text-lg">{r.from}</p>}
           <p className="text-soft mt-3 text-lg">{r.line}</p>
           <p className="text-muted mt-3">Serves {SERVES}, {r.minutes} minutes{isFasting(r) && ", fits fasting days"}</p>
+          <HalalCheck ids={[...r.items, ...r.serve, ...r.lighter.set, ...r.richer.set].map(([id]) => id)} className="mt-3 block" />
         </div>
         <dl className="grid grid-cols-3 gap-y-5 sm:grid-cols-5 lg:justify-self-end lg:gap-x-8">
           {[["Energy", `${kcal(usual.kcal)}`, "kcal"], ["Protein", usual.protein.toFixed(0), "g"], ["Fat", usual.fat.toFixed(0), "g"], ["Fibre", usual.fibre.toFixed(0), "g"], ["Salt", usual.salt.toFixed(1), "g"]].map(([k, v, u]) => (

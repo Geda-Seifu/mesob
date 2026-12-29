@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { HalalCheck } from "@/components/halal";
 import { DAILY, FOODS, type Food, type Nutrient, WORLD_FOODS, amount, isPlant, richIn } from "@/lib/foods";
 
 const GROUPS = [["all", "All foods"], ["grain", "Staples"], ["legume", "Legumes"], ["nut", "Nuts and seeds"], ["animal", "Animal foods"], ["produce", "Vegetables and fruit"], ["fat", "Fats"], ["limit", "Keep small"]];
@@ -77,6 +78,7 @@ export function FoodTable() {
                     <span className="font-medium">{f.name}</span> <span lang="am" className="text-muted">{f.am}</span>
                     <span className="text-soft block text-[0.9375rem]">{basis === "portion" ? `${f.portion}, ${f.grams} g` : "100 g"}</span>
                     {rich.length > 0 && <span className="text-leaf block text-[0.9375rem]">High in {rich.map((n) => DAILY[n]!.name.replace("Vitamin", "vitamin")).map((n) => (n.startsWith("vitamin") ? n : n.toLowerCase())).join(", ")}</span>}
+                    <HalalCheck ids={[f.id]} className="mt-1 block" />
                   </span>
                   {columns.map((n) => {
                     const v = amount(f, n, grams(f));

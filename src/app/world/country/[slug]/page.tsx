@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { BackButton } from "@/components/back-button";
 import { DishPhoto } from "@/components/dish-photo";
+import { HALAL_SOURCES, HalalCheck, HalalNote } from "@/components/halal";
 import { ShowGrams } from "@/components/meals";
 import { Cites, References } from "@/components/rich";
 import { COUNTRIES, type Dish, KINDS } from "@/content/countries";
@@ -27,11 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/world/country/[sl
 const SALTY = 2.5;
 
 function tags(d: Dish) {
-  const has = (test: RegExp) => d.items.some(([id]) => test.test(id));
   return [
     d.items.every(([id]) => isPlant(getFood(id))) && (d.stock ? "Often made with fish stock" : "No animal food"),
-    has(/^(pork|bacon|lard)/) && "Contains pork",
-    has(/wine|sake/) && "Cooked with alcohol",
   ].filter((x) => x !== false);
 }
 
@@ -40,7 +38,7 @@ export default async function Page({ params }: PageProps<"/world/country/[slug]"
   const at = COUNTRIES.findIndex((x) => x.slug === slug);
   const c = COUNTRIES[at];
   if (!c) notFound();
-  const refs = [...new Set<SourceId>([...(c.well.s ?? []), ...(c.watch.s ?? []), "usda-sr", "who-sodium"])];
+  const refs = [...new Set<SourceId>([...(c.well.s ?? []), ...(c.watch.s ?? []), "usda-sr", "who-sodium", ...HALAL_SOURCES])];
   const dishes = c.dishes.toSorted((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
   const recipes = RECIPES.filter((r) => c.recipes.includes(r.slug));
   const near = [COUNTRIES[(at + COUNTRIES.length - 1) % COUNTRIES.length], COUNTRIES[(at + 1) % COUNTRIES.length]];
@@ -88,11 +86,13 @@ export default async function Page({ params }: PageProps<"/world/country/[slug]"
                   ))}
                 </p>
                 <p className="mt-2"><span className="font-medium">Lighter:</span> {d.lighter}</p>
+                <HalalCheck ids={d.items.map(([id]) => id)} often={d.often} className="mt-3 block" />
               </li>
             );
           })}
         </ul>
         <p className="text-soft mt-10 max-w-[65ch]">Estimates for one normal portion, added up from a typical home recipe.<Cites ids={["usda-sr"]} order={refs} /> Restaurants often serve more, with more oil and salt. Salt in red is half or more of WHO&apos;s limit of 5 g a day.<Cites ids={["who-sodium"]} order={refs} /></p>
+        <div className="mt-8"><HalalNote order={refs} /></div>
       </section>
 
       {recipes.length > 0 && (

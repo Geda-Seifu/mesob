@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { HALAL_SOURCES, HalalNote } from "@/components/halal";
 import { PageHead } from "@/components/page-head";
 import { DishPhoto } from "@/components/dish-photo";
 import { Cites, References, Rich } from "@/components/rich";
@@ -23,7 +24,7 @@ const MORE = [
 ];
 
 export default function Page() {
-  const refs = [...new Set([...FIRST, CITY].flatMap((c) => c.s ?? []))];
+  const refs = [...new Set([...[...FIRST, CITY].flatMap((c) => c.s ?? []), ...HALAL_SOURCES])];
   const days = DIETS.map((d) => {
     const items = d.day.meals.flatMap((m) => m.items);
     return { ...d, kcal: totals(items).kcal, salt: sumOf(items, "sodium") / 400, sums: COMPARE.map(([n]) => sumOf(items, n)) };
@@ -36,7 +37,7 @@ export default function Page() {
 
       <section id="countries" className="mt-0!">
         <h2 className="title-md">Food by country</h2>
-        <p className="text-soft mt-3 mb-6 max-w-[65ch]">{DISHES.length} well-known dishes, each with its calories, protein and salt, and a lighter way to have it.</p>
+        <p className="text-soft mt-3 mb-6 max-w-[65ch]">{DISHES.length} well-known dishes, each with its calories, protein and salt, and a lighter way to have it. None uses pork or alcohol, and what still needs a halal check is labelled.</p>
         <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {COUNTRIES.map((c, i) => (
             <li key={c.slug}>
@@ -48,6 +49,7 @@ export default function Page() {
             </li>
           ))}
         </ul>
+        <div id="halal" className="mt-12 scroll-mt-24"><HalalNote order={refs} /></div>
       </section>
 
       <section className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-[7fr_5fr]">

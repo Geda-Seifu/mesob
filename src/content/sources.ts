@@ -400,6 +400,8 @@ export const SOURCES = define({
   "vegan-twins": { title: "Cardiometabolic effects of omnivorous vs vegan diets in identical twins: randomised trial", org: "JAMA Netw Open", year: "2023", url: pm(38032644), kind: "study" },
   "epic-fracture": { title: "Vegetarian and vegan diets and risks of fractures: EPIC-Oxford", org: "BMC Medicine", year: "2020", url: pm(33222682), kind: "study" },
   "epic-heart": { title: "Heart disease and stroke in meat eaters, fish eaters and vegetarians over 18 years: EPIC-Oxford", org: "BMJ", year: "2019", url: pm(31484644), kind: "study" },
+  "rennet-review": { title: "Plant milk-clotting enzymes for cheesemaking", org: "Foods", year: "2022", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8949083/", kind: "study" },
+  "fermented-alcohol": { title: "Determination of alcohols in various fermented foods for halal certification", org: "Food Sci Biotechnol", year: "2022", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9596661/", kind: "study" },
   "med-cochrane": { title: "Mediterranean-style diet for preventing cardiovascular disease (Cochrane review)", org: "Cochrane Database Syst Rev", year: "2019", url: pm(30864165), kind: "study" },
   "cordioprev": { title: "Mediterranean vs low-fat diet in people with heart disease (CORDIOPREV)", org: "Lancet", year: "2022", url: pm(35525255), kind: "study" },
   "nordic-review": { title: "Nordic dietary patterns and cardiometabolic outcomes: systematic review and meta-analysis", org: "Diabetologia", year: "2022", url: pm(36008559), kind: "study" },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FoodTable } from "@/components/food-table";
+import { HalalLink } from "@/components/halal";
 import { PageHead } from "@/components/page-head";
 import { SOURCES } from "@/content/sources";
 import { FOODS, type Nutrient, WORLD_FOODS, bestFor } from "@/lib/foods";
@@ -23,7 +24,7 @@ export default function Page() {
   return (
     <div className="wrap">
       <PageHead title="What is in each food">
-        <p>{FOODS.length} foods from any Ethiopian market and {WORLD_FOODS.length} from the supermarket or abroad. Tap one to see all its minerals and vitamins.</p>
+        <p>{FOODS.length} foods from any Ethiopian market and {WORLD_FOODS.length} from the supermarket or abroad. Tap one to see all its minerals and vitamins. <HalalLink /></p>
       </PageHead>
       <FoodTable />
 
