@@ -88,5 +88,25 @@
     "page": "https://commons.wikimedia.org/wiki/File:The_Teff_Harvest,_Northern_Ethiopia_(3131617016).jpg",
     "width": 1280,
     "height": 829
+  },
+  "world": {
+    "alt": "Greek salad close up: tomato, cucumber, red onion, olives and crumbled feta with oregano",
+    "title": "Une salade grecque à Kókkino Chorió",
+    "artist": "Benoît Prieur",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Une_salade_grecque_%C3%A0_K%C3%B3kkino_Chori%C3%B3_(Cr%C3%A8te)_en_juillet_2021.jpg",
+    "width": 1600,
+    "height": 1200
+  },
+  "mezze": {
+    "alt": "A table of small Syrian dishes seen from above, with hummus, salads, fried cheese and lemon",
+    "title": "Syrian meal",
+    "artist": "Paul Joseph",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Syrian_meal.jpg",
+    "width": 1600,
+    "height": 1200
   }
 }

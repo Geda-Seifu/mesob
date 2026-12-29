@@ -93,7 +93,7 @@ export default async function Page({ params }: PageProps<"/weight/[goal]">) {
 
       <section id="menus">
         <h2 className={h2}>A day of eating</h2>
-        <div className="grid items-start gap-6 lg:grid-cols-2">
+        <div className="grid items-start gap-6 lg:grid-cols-3">
           {g.days.map((d) => (
             <div key={d.title} className="panel p-6">
               <h3 className="text-lg">{d.title}</h3>

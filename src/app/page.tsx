@@ -12,7 +12,8 @@ import { DISEASES } from "@/content/diseases";
 import { RECIPES } from "@/content/recipes";
 import { SOURCES } from "@/content/sources";
 import videos from "@/content/videos.json";
-import { FOODS } from "@/lib/foods";
+import { DIETS } from "@/content/world";
+import { FOODS, WORLD_FOODS } from "@/lib/foods";
 import { OUTLINE } from "@/lib/outline";
 
 /** Real questions from the lessons, by lesson and position. */
@@ -24,6 +25,12 @@ const WEIGHT = [
   ["/weight/lose", "Lose weight", "Stay full on fewer calories and keep your muscle"],
   ["/weight/gain", "Gain weight", "Denser food, more meals and strength training"],
   ["/weight/dorm", "Eat well in a dorm", "Cheap meals with no kitchen, a kettle or a hotplate"],
+];
+const WORLD = [
+  ["/world", `${DIETS.length} diets compared`, "Mediterranean, Japanese, keto, vegan and more, with a full day of each"],
+  ["/recipes#world", "Recipes from other kitchens", "Salmon, bolognese, stir-fry, curry, steak and a better burger"],
+  ["/world/worth-it", "What is worth the money", "Organic, supplements, protein powder and imported superfoods"],
+  ["/world/eating-out", "Eating out", "What to order in eight kinds of restaurant"],
 ];
 const QUESTIONS = LESSONS.reduce((n, { lesson }) => n + lesson.faq.length, 0);
 
@@ -37,7 +44,7 @@ const TOOLS = [
   ["/diseases", "Diseases", `Cause and prevention of ${DISEASES.length} illnesses, from malaria to kidney failure`],
   ["/facts", "Condition facts", "Diabetes, blood pressure and anaemia: numbers, studies and open questions"],
   ["/recipes", "Recipes", `${RECIPES.length} dishes, each with a lighter and a richer version`],
-  ["/foods", "Food table", `Energy, protein and minerals in ${FOODS.length} foods`],
+  ["/foods", "Food table", `Energy, protein and minerals in ${FOODS.length + WORLD_FOODS.length} foods`],
   ["/plate", "Plate checker", "See which food groups your meal is missing"],
   ["/calculators", "Calculators", "Estimate energy, protein, BMI and salt"],
   ["/plan", "Study plan", "Spread the lessons over weeks you can keep"],
@@ -113,6 +120,24 @@ export default function Home() {
           </ul>
           <Link href="/weight" className="btn mt-6">Get your daily target</Link>
         </div>
+      </section>
+
+      <section className="wrap grid items-center gap-x-16 gap-y-10 pt-24 lg:grid-cols-[5fr_7fr] lg:pt-32">
+        <div>
+          <h2 className="title-lg">Eat from the rest of the world too</h2>
+          <p className="text-soft mt-4 text-lg">For a bigger budget, or a taste for foreign food. Same evidence, same plain answers.</p>
+          <ul className="mt-6 border-b">
+            {WORLD.map(([href, name, text]) => (
+              <li key={href} className="border-t">
+                <Link href={href} className="row -mx-3 flex items-center gap-4 px-3 py-4">
+                  <span className="flex-1"><span className="block text-lg font-medium">{name}</span><span className="text-soft">{text}</span></span>
+                  <ArrowRight className="text-muted size-[1.125rem] shrink-0" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Photo id="world" className="aspect-[4/3] w-full max-lg:order-first" />
       </section>
 
       <section className="wrap pt-24 lg:pt-32">

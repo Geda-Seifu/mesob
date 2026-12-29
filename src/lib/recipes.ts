@@ -15,4 +15,4 @@ export function perServing(items: Item[]) {
   return { kcal: t.kcal / SERVES, protein: t.protein / SERVES, fat: t.fat / SERVES, fibre: t.fibre / SERVES, iron: t.iron / SERVES, salt: t.sodium / 400 / SERVES };
 }
 
-export const isFasting = (r: Recipe) => r.items.every(([id]) => isPlant(getFood(id)));
+export const isFasting = (r: Pick<Recipe, "items">) => r.items.every(([id]) => isPlant(getFood(id)));

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { DAILY, FOODS, type Food, type Nutrient, amount, isPlant, richIn } from "@/lib/foods";
+import { DAILY, FOODS, type Food, type Nutrient, WORLD_FOODS, amount, isPlant, richIn } from "@/lib/foods";
 
 const GROUPS = [["all", "All foods"], ["grain", "Staples"], ["legume", "Legumes"], ["nut", "Nuts and seeds"], ["animal", "Animal foods"], ["produce", "Vegetables and fruit"], ["fat", "Fats"], ["limit", "Keep small"]];
 const NAMES: Record<Nutrient, [string, string]> = {
@@ -12,6 +12,7 @@ const NAMES: Record<Nutrient, [string, string]> = {
 const ALL = Object.keys(NAMES) as Nutrient[];
 
 const show = (v: number | null) => (v === null ? "no data" : v === 0 ? "0" : v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("en"));
+const PLACES = { all: [...FOODS, ...WORLD_FOODS], market: FOODS, world: WORLD_FOODS };
 const perKcal = (f: Food) => (f.per100.protein ?? 0) / Math.max(f.per100.kcal ?? 1, 1);
 
 export function FoodTable() {
@@ -20,10 +21,11 @@ export function FoodTable() {
   const [sort, setSort] = useState<"group" | "light" | "lean" | Nutrient>("group");
   const [basis, setBasis] = useState<"portion" | "100">("portion");
   const [plant, setPlant] = useState(false);
+  const [place, setPlace] = useState<keyof typeof PLACES>("all");
 
   const grams = (f: Food) => (basis === "portion" ? f.grams : 100);
   const q = query.trim().toLowerCase();
-  const foods = FOODS.filter((f) => (group === "all" || f.group === group) && (!plant || isPlant(f)) && (!q || f.name.toLowerCase().includes(q) || f.am.includes(q)));
+  const foods = PLACES[place].filter((f) => (group === "all" || f.group === group) && (!plant || isPlant(f)) && (!q || f.name.toLowerCase().includes(q) || f.am.includes(q)));
   if (sort === "light") foods.sort((a, b) => a.per100.kcal! - b.per100.kcal!);
   else if (sort === "lean") foods.sort((a, b) => perKcal(b) - perKcal(a));
   else if (sort !== "group") foods.sort((a, b) => (amount(b, sort, grams(b)) ?? -1) - (amount(a, sort, grams(a)) ?? -1));
@@ -34,8 +36,11 @@ export function FoodTable() {
 
   return (
     <div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <label className="block"><span className="mb-1 block font-medium">Find a food</span><input type="search" className="field-input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="lentils, እንቁላል" /></label>
+        <label className="block"><span className="mb-1 block font-medium">From</span>
+          <select className="field-input" value={place} onChange={(e) => setPlace(e.target.value as typeof place)}><option value="all">Everywhere</option><option value="market">Ethiopian market</option><option value="world">Supermarket, imported</option></select>
+        </label>
         <label className="block"><span className="mb-1 block font-medium">Group</span>
           <select className="field-input" value={group} onChange={(e) => setGroup(e.target.value)}>{GROUPS.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
         </label>
@@ -54,9 +59,9 @@ export function FoodTable() {
           <select className="field-input" value={basis} onChange={(e) => setBasis(e.target.value as typeof basis)}><option value="portion">A usual portion</option><option value="100">100 grams</option></select>
         </label>
       </div>
-      <label className="mt-3 flex min-h-11 items-center gap-2"><input type="checkbox" className="size-5" checked={plant} onChange={(e) => setPlant(e.target.checked)} />Fasting foods only</label>
+      <label className="mt-3 flex min-h-11 items-center gap-2"><input type="checkbox" className="size-5" checked={plant} onChange={(e) => setPlant(e.target.checked)} />Fasting foods only (no animal food)</label>
 
-      <div className="text-muted mt-4 grid grid-cols-[1fr_3.25rem_3.75rem_4.75rem] gap-x-2 border-b pb-2 text-sm sm:grid-cols-[1fr_6rem_6rem_7rem] sm:text-[0.9375rem]" aria-hidden>
+      <div className="text-muted mt-4 grid grid-cols-[minmax(0,1fr)_3.25rem_3.75rem_4.75rem] gap-x-2 border-b pb-2 text-sm sm:grid-cols-[1fr_6rem_6rem_7rem] sm:text-[0.9375rem]" aria-hidden>
         <span>Food</span>{columns.map((n) => <span key={n} className="text-right">{n === "kcal" ? <><span className="sm:hidden">kcal</span><span className="max-sm:hidden">Energy</span></> : NAMES[n][0]}</span>)}
       </div>
       <p className="sr-only" aria-live="polite">{foods.length} foods</p>
@@ -67,7 +72,7 @@ export function FoodTable() {
           return (
             <li key={f.id} id={f.id} className="target:bg-leaf-wash border-b">
               <details>
-                <summary className="row grid list-none grid-cols-[1fr_3.25rem_3.75rem_4.75rem] gap-x-2 py-3 leading-snug sm:grid-cols-[1fr_6rem_6rem_7rem] [&::-webkit-details-marker]:hidden">
+                <summary className="row grid list-none grid-cols-[minmax(0,1fr)_3.25rem_3.75rem_4.75rem] gap-x-2 py-3 leading-snug wrap-anywhere sm:grid-cols-[1fr_6rem_6rem_7rem] [&::-webkit-details-marker]:hidden">
                   <span>
                     <span className="font-medium">{f.name}</span> <span lang="am" className="text-muted">{f.am}</span>
                     <span className="text-soft block text-[0.9375rem]">{basis === "portion" ? `${f.portion}, ${f.grams} g` : "100 g"}</span>

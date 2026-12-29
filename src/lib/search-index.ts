@@ -3,7 +3,8 @@ import { DISEASES } from "@/content/diseases";
 import { CONDITIONS } from "@/content/facts";
 import { RECIPES } from "@/content/recipes";
 import { DORM, GOALS } from "@/content/weight";
-import { FOODS } from "@/lib/foods";
+import { CUISINES, DIETS, WORTH } from "@/content/world";
+import { FOODS, WORLD_FOODS } from "@/lib/foods";
 
 const plain = (s: string) => s.replaceAll("**", "");
 
@@ -33,11 +34,17 @@ const FACT_ENTRIES = CONDITIONS.flatMap((c) => [
 
 const DISEASE_ENTRIES = DISEASES.map((d) => ({ href: `/diseases#${d.id}`, title: "Diseases", am: d.am ?? "", section: d.name, text: `${d.what}. ${d.cause}` }));
 
-const RECIPE_ENTRIES = RECIPES.map((r) => ({ href: `/recipes/${r.slug}`, title: "Recipes", am: r.am, section: r.name, text: `${r.line}. ${r.tip}` }));
+const RECIPE_ENTRIES = RECIPES.map((r) => ({ href: `/recipes/${r.slug}`, title: "Recipes", am: r.am ?? "", section: r.name, text: `${r.line}. ${r.tip}` }));
 
-const FOOD_ENTRIES = FOODS.map((f) => ({
+const WORLD_ENTRIES = [
+  ...DIETS.map((d) => ({ href: `/world/${d.slug}`, title: "World table", am: "", section: `${d.name} diet`, text: `${d.line}. ${d.found.map((f) => f.text).join(" ")}` })),
+  ...WORTH.map((w) => ({ href: "/world/worth-it", title: "Is it worth the money?", am: "", section: w.name, text: w.text })),
+  ...CUISINES.map((c) => ({ href: "/world/eating-out#menus", title: "Eating out", am: "", section: `${c.name}: what to order`, text: c.more })),
+];
+
+const FOOD_ENTRIES = [...FOODS, ...WORLD_FOODS].map((f) => ({
   href: `/foods#${f.id}`, title: "Food table", am: f.am, section: f.name,
   text: `${Math.round(f.per100.kcal ?? 0)} kcal and ${f.per100.protein} g protein in 100 g`,
 }));
 
-export const SEARCH_INDEX = [...LESSON_ENTRIES, ...FACT_ENTRIES, ...DISEASE_ENTRIES, ...RECIPE_ENTRIES, ...GUIDE_ENTRIES, ...FOOD_ENTRIES];
+export const SEARCH_INDEX = [...LESSON_ENTRIES, ...FACT_ENTRIES, ...DISEASE_ENTRIES, ...RECIPE_ENTRIES, ...GUIDE_ENTRIES, ...WORLD_ENTRIES, ...FOOD_ENTRIES];

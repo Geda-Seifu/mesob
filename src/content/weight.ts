@@ -80,6 +80,16 @@ export const GOALS: Record<Goal, GoalGuide> = {
           { name: "Evening", items: [["ful", 212.5], ["bread-whole", 90], ["tomato", 123], ["onion", 35], ["avocado", 50], ["telba", 10.5]] },
         ],
       },
+      {
+        title: "Bigger-budget day",
+        note: "Supermarket food. The same rules: protein and vegetables first.",
+        meals: [
+          { name: "Breakfast", items: [["greek-yoghurt", 245], ["strawberries", 152], ["oats", 40.5], ["chia", 12]] },
+          { name: "Lunch", items: [["chicken-breast", 120], ["quinoa", 138.75], ["cucumber", 150.5], ["tomato", 123], ["olive-oil", 9]] },
+          { name: "Snack", items: [["apple", 182], ["almonds", 15]] },
+          { name: "Dinner", items: [["salmon", 125], ["broccoli", 156], ["potato", 160], ["olive-oil", 4.5]] },
+        ],
+      },
     ],
     training: [
       { name: "Brisk walking", how: "30–45 minutes, 5 days", does: "Burns fat, easy on joints, free" },
@@ -162,6 +172,17 @@ export const GOALS: Record<Goal, GoalGuide> = {
           { name: "Snack", items: [["beso", 55.5], ["banana", 118], ["sesame", 22.5], ["dates", 35]] },
           { name: "Evening", items: [["pasta", 279], ["chickpeas", 164], ["tomato", 123], ["oil", 13.5]] },
           { name: "Before bed", items: [["bread-whole", 60], ["peanut-butter", 40]] },
+        ],
+      },
+      {
+        title: "Bigger-budget day",
+        note: "Supermarket food. Nuts, oily fish and whole dairy do the work, not fast food.",
+        meals: [
+          { name: "Breakfast", items: [["oats", 81], ["milk", 244], ["banana", 118], ["walnuts", 15], ["honey", 10.5]] },
+          { name: "Snack", items: [["greek-yoghurt-whole", 245], ["blueberries", 148], ["almonds", 30]] },
+          { name: "Lunch", items: [["chicken-breast", 120], ["rice", 237], ["avocado", 100], ["broccoli", 156], ["olive-oil", 9]] },
+          { name: "Snack", items: [["bread-whole", 60], ["cheddar", 28], ["apple", 182]] },
+          { name: "Dinner", items: [["salmon", 125], ["pasta", 186], ["spinach", 90], ["olive-oil", 13.5]] },
         ],
       },
     ],

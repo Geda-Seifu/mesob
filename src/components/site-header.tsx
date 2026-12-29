@@ -10,13 +10,14 @@ import { SearchDialog } from "./search-dialog";
 
 const LINKS = [
   { href: "/course", label: "Course" },
-  { href: "/weight", label: "Weight guide" },
+  { href: "/weight", label: "Weight" },
+  { href: "/world", label: "World table" },
   { href: "/recipes", label: "Recipes" },
   { href: "/foods", label: "Foods" },
   { href: "/diseases", label: "Diseases" },
-  { href: "/plate", label: "Plate checker" },
+  { href: "/plate", label: "Plate" },
   { href: "/calculators", label: "Calculators" },
-  { href: "/plan", label: "Study plan" },
+  { href: "/plan", label: "Plan" },
 ];
 
 export function SiteHeader() {

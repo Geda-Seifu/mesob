@@ -12,7 +12,8 @@ import { DORM, GOALS } from "../src/content/weight.ts";
 import { CONDITIONS } from "../src/content/facts.ts";
 import { DISEASES, DISEASE_GROUPS } from "../src/content/diseases.ts";
 import { RECIPES } from "../src/content/recipes.ts";
-import { FOODS, type Item, getFood, isPlant, measure, totals } from "../src/lib/foods.ts";
+import { CITY, CUISINES, DIETS, FIRST, OUT_RULES, OUT_VIDEO, SWAPS, TWINS, WORTH } from "../src/content/world.ts";
+import { FOODS, type Item, WORLD_FOODS, getFood, isPlant, measure, sumOf, totals } from "../src/lib/foods.ts";
 import { isFasting, perServing, withVersion } from "../src/lib/recipes.ts";
 import { activityKcal, bmi, groupsCovered, restingEnergy, weightPlan } from "../src/lib/nutrition.ts";
 
@@ -61,8 +62,8 @@ for (const l of lessons) {
     assert.equal(t.split("**").length % 2, 1, `${l.slug}: unclosed bold in "${t.slice(0, 40)}"`);
 }
 // The weight guide: sources, menus that add up, and fasting days without animal food.
-const byId = new Map(FOODS.map((f) => [f.id, f]));
-assert.equal(byId.size, FOODS.length, "repeated food id");
+const byId = new Map([...FOODS, ...WORLD_FOODS].map((f) => [f.id, f]));
+assert.equal(byId.size, FOODS.length + WORLD_FOODS.length, "repeated food id");
 const checkFaq = (where: string, faq: { q: string; a: string }[]) => {
   for (const f of faq) {
     assert(f.q.endsWith("?") && !questions.has(f.q), `${where}: repeated or not a question: "${f.q}"`);
@@ -151,6 +152,50 @@ for (const r of RECIPES) {
   if (process.argv.includes("--recipes")) console.log(r.slug.padEnd(12), [light, usual, rich].map((x) => `${Math.round(x.kcal)}/${Math.round(x.protein)}g`).join("  "), `fat ${usual.fat.toFixed(0)} salt ${usual.salt.toFixed(1)}`, isFasting(r) ? "fasting" : "");
 }
 
+// The world table: every claim sourced, sample days near 2,000 kcal, and no animal or banned food where a diet excludes it.
+const BANNED: Record<string, (id: string) => boolean> = {
+  vegan: (id) => !isPlant(getFood(id)),
+  vegetarian: (id) => /salmon|shrimp|steak|ribeye|lamb|chicken|turkey|beef|fish|tuna|sardines|bacon|burger/.test(id),
+  "gluten-free": (id) => /bread|pita|pasta|couscous|kolo|beso|kinche|noodles|oats|miso|soy-sauce|pizza|burger|croissant/.test(id),
+  paleo: (id) => ["grain", "legume"].includes(getFood(id).group) && id !== "sweet-potato" || /milk|yoghurt|ergo|ayib|cheddar|feta|mozzarella|parmesan|whey|butter|cream/.test(id),
+  carnivore: (id) => isPlant(getFood(id)),
+};
+const short = (where: string, t: string, max: number) => {
+  assert(t.split(" ").length <= max, `${where}: too long: "${t}"`);
+  assert.equal(t.split("**").length % 2, 1, `${where}: unclosed bold`);
+};
+assert.equal(new Set(DIETS.map((d) => d.slug)).size, DIETS.length, "repeated diet");
+for (const d of DIETS) {
+  assert(!["worth-it", "eating-out"].includes(d.slug), `${d.slug} is a page of its own`);
+  for (const f of d.found) assert(f.s.length, `${d.slug}: a finding without a source`);
+  checkCited(d.slug, [...d.found, ...d.watch, d.home]);
+  for (const t of [d.best, d.weak]) short(d.slug, t, 12);
+  for (const t of [...d.found.flatMap((f) => [f.text, f.study, f.limit ?? ""]), ...d.watch.map((w) => w.text), d.home.text]) short(d.slug, t, 45);
+  const items = d.day.meals.flatMap((m) => m.items);
+  const kcal = totals(items).kcal;
+  if (process.argv.includes("--recipes")) console.log(d.slug.padEnd(22), Math.round(kcal), "kcal", ...(["protein", "carbs", "fibre", "calcium", "iron", "vitC", "b12", "sodium"] as const).map((n) => `${n} ${sumOf(items, n).toFixed(1)}`));
+  assert(kcal >= 1800 && kcal <= 2200, `${d.slug}: the sample day has ${Math.round(kcal)} kcal`);
+  for (const [id] of items) assert(!BANNED[d.slug]?.(id), `${d.slug}: ${id} doesn't belong in this diet`);
+  for (const m of d.day.meals) checkMeasures(`${d.slug}, ${m.name}`, m.items);
+}
+const keto = DIETS.find((d) => d.slug === "low-carb-keto")!.day.meals.flatMap((m) => m.items);
+assert(sumOf(keto, "carbs") - sumOf(keto, "fibre") < 50, "the keto day has too much carbohydrate");
+checkCited("world", [...FIRST, CITY, ...WORTH, ...OUT_RULES]);
+for (const t of [...FIRST, CITY, ...WORTH, ...OUT_RULES]) short("world", t.text, 40);
+for (const c of CUISINES) for (const t of [c.more, c.less, c.tip]) short(c.name, t, 25);
+for (const s of SWAPS) {
+  checkMeasures(s.name, [...s.from, ...s.to]);
+  assert(totals(s.to).kcal < totals(s.from).kcal * 0.75, `${s.name}: the swap saves too little`);
+}
+for (const t of TWINS) {
+  assert(byId.has(t.local) && getFood(t.world), `unknown pair ${t.world}`);
+  if (process.argv.includes("--recipes")) console.log(t.world, t.local, ...t.show.map((n) => `${n} ${getFood(t.world).per100[n]} / ${getFood(t.local).per100[n]}`));
+}
+for (const v of [...DIETS.flatMap((d) => d.video ?? []), OUT_VIDEO]) {
+  assert(videos[v.id]?.seconds > 0 && !usedVideos.has(v.id), `world: unknown or repeated video ${v.id}`);
+  usedVideos.add(v.id);
+}
+
 for (const id of Object.keys(videos)) assert(usedVideos.has(id), `video ${id} is listed but unused`);
 
 for (const id of PHASES.flatMap((p) => p.s)) assert(id in SOURCES, `cycle guide: unknown source ${id}`);
@@ -169,7 +214,7 @@ assert.equal(weightPlan("lose", 120, 160, 2000, 1.4).protein[0].toFixed(1), "76.
 assert.deepEqual(groupsCovered(new Set(["Injera", "Shiro", "Cooking oil", "Gomen"])), ["grain", "legume", "produce", "fat"]);
 
 const unused = Object.keys(SOURCES).filter((id) => !usedSources.has(id) && !id.startsWith("cur-"));
-console.log(`${lessons.length} lessons, ${RECIPES.length} recipes, ${FOODS.length} foods, ${questions.size} questions, ${usedVideos.size} videos, ${DISEASES.length} diseases in ${DISEASE_GROUPS.length} groups, ${usedSources.size} sources cited. All references resolve.`);
+console.log(`${lessons.length} lessons, ${RECIPES.length} recipes, ${FOODS.length} + ${WORLD_FOODS.length} foods, ${DIETS.length} diets, ${questions.size} questions, ${usedVideos.size} videos, ${DISEASES.length} diseases in ${DISEASE_GROUPS.length} groups, ${usedSources.size} sources cited. All references resolve.`);
 if (unused.length) console.log(`Not cited yet: ${unused.join(", ")}`);
 
 if (process.argv.includes("--links")) {

@@ -1,4 +1,5 @@
 import data from "../content/foods.json" with { type: "json" };
+import worldData from "../content/world-foods.json" with { type: "json" };
 import rawData from "../content/ingredients.json" with { type: "json" };
 
 /** Per 100 g. `null` means the database has no value, which isn't the same as zero. */
@@ -14,9 +15,11 @@ export type Food = {
 };
 
 export const FOODS = data as Food[];
+/** Imported and supermarket foods. Kept apart, so the rankings on the food page stay about food from any market. */
+export const WORLD_FOODS = worldData as Food[];
 /** Raw and dry ingredients, only used by the recipes. */
 export const INGREDIENTS = rawData as Food[];
-const byId = new Map([...FOODS, ...INGREDIENTS].map((f) => [f.id, f]));
+const byId = new Map([...FOODS, ...WORLD_FOODS, ...INGREDIENTS].map((f) => [f.id, f]));
 
 export function getFood(id: string) {
   const food = byId.get(id);
@@ -44,6 +47,9 @@ export const richIn = (f: Food) =>
   (Object.keys(DAILY) as Nutrient[]).filter((n) => ((f.per100[n] ?? 0) * f.grams) / 100 >= 0.2 * DAILY[n]!.dv);
 
 export type Item = [foodId: string, grams: number];
+
+/** Any nutrient over a whole day. A missing value counts as zero, so these are floors. */
+export const sumOf = (items: Item[], n: Nutrient) => items.reduce((t, [id, g]) => t + ((getFood(id).per100[n] ?? 0) * g) / 100, 0);
 
 export function totals(items: Item[]) {
   const sum = { kcal: 0, protein: 0, fat: 0, fibre: 0, iron: 0, sodium: 0 };
@@ -76,7 +82,9 @@ export function household(id: string, grams: number) {
   const name = shortName(f);
   if (!m) return name;
   if (m.text.endsWith(name)) return m.text;
-  return m.n > 1 && !f.unit![1] && !name.endsWith("s") ? `${m.text} ${name}s` : `${m.text} ${name}`;
+  // "2 medium tomatoes": when the measure is only a size, the food itself takes the plural.
+  const counted = !f.unit![1] || f.unit![0] === f.unit![1];
+  return m.n > 1 && counted && !name.endsWith("s") ? `${m.text} ${name}${/(tomato|potato)$/.test(name) ? "es" : "s"}` : `${m.text} ${name}`;
 }
 
 export const isPlant = (f: Food) => f.group !== "animal" && !f.flags.includes("animal");

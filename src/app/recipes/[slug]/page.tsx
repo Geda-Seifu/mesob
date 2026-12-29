@@ -46,7 +46,7 @@ export default async function Page({ params }: PageProps<"/recipes/[slug]">) {
       <header className="grid items-end gap-x-16 gap-y-8 pt-6 pb-12 lg:grid-cols-2">
         <div>
           <h1 className="title-lg">{r.name}</h1>
-          <p lang="am" className="text-leaf mt-3 text-lg">{r.am}</p>
+          {r.am ? <p lang="am" className="text-leaf mt-3 text-lg">{r.am}</p> : <p className="text-leaf mt-3 text-lg">{r.from}</p>}
           <p className="text-soft mt-3 text-lg">{r.line}</p>
           <p className="text-muted mt-3">Serves {SERVES}, {r.minutes} minutes{isFasting(r) && ", fits fasting days"}</p>
         </div>
@@ -99,7 +99,7 @@ export default async function Page({ params }: PageProps<"/recipes/[slug]">) {
           ))}
         </ul>
         <p className="mt-6"><span className="font-medium">For one person, with</span> <Items items={r.serve} />: <span className="text-leaf"><Amounts items={plate} /></span></p>
-        <p className="text-soft mt-2 max-w-[65ch]">One serving is a quarter of the pot. Numbers are added up from the raw ingredients, so your onions, oil and hand will change them. Many berbere mixes already contain salt, which isn&apos;t counted.</p>
+        <p className="text-soft mt-2 max-w-[65ch]">One serving is a quarter of the pot. Numbers are added up from the raw ingredients, so your onions, oil and hand will change them. {!r.from && " Many berbere mixes already contain salt, which isn't counted."}</p>
       </section>
 
       <section className="grid gap-x-16 gap-y-6 pt-20 lg:grid-cols-[4fr_8fr]">

@@ -12,7 +12,7 @@ const PATHS = [
   ["/weight/gain", "Gain weight", "Eat more often, make food denser, train for muscle"],
   ["/weight/dorm", "Student and dorm food", "Cheap meals with no kitchen, a kettle or a hotplate"],
   ["/weight/portions", "Portions without a scale", "Your hand, a cup and a spoon are enough"],
-  ["/recipes", "Recipes", "15 dishes with a lighter and a richer version"],
+  ["/recipes", "Recipes", "Ethiopian and international dishes, lighter or richer"],
   ["/foods", "What is in each food", "Energy, protein, fibre, minerals and vitamins"],
 ];
 

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { FoodTable } from "@/components/food-table";
 import { PageHead } from "@/components/page-head";
 import { SOURCES } from "@/content/sources";
-import { FOODS, type Nutrient, bestFor } from "@/lib/foods";
+import { FOODS, type Nutrient, WORLD_FOODS, bestFor } from "@/lib/foods";
 
-export const metadata: Metadata = { title: "What is in each food", description: "Energy, protein, fibre, minerals and vitamins in Ethiopian and everyday foods, per portion or 100 g." };
+export const metadata: Metadata = { title: "What is in each food", description: "Energy, protein, fibre, minerals and vitamins in Ethiopian, everyday and imported foods, per portion or 100 g." };
 
 const JOBS: [Nutrient, string, string][] = [
   ["iron", "Iron", "Carries oxygen. Low iron means tiredness. Add lemon or tomato, and keep coffee an hour away."],
@@ -23,13 +23,13 @@ export default function Page() {
   return (
     <div className="wrap">
       <PageHead title="What is in each food">
-        <p>{FOODS.length} foods you can find in Ethiopia. Tap one to see all its minerals and vitamins.</p>
+        <p>{FOODS.length} foods from any Ethiopian market and {WORLD_FOODS.length} from the supermarket or abroad. Tap one to see all its minerals and vitamins.</p>
       </PageHead>
       <FoodTable />
 
       <section className="pt-20">
         <h2 className="title-md">What each mineral does, and where to get it</h2>
-        <p className="text-soft mt-3 mb-6 max-w-[65ch]">Ranked by a usual portion. The body takes in less iron and zinc from plants than from meat, so soak, ferment and add vitamin C.</p>
+        <p className="text-soft mt-3 mb-6 max-w-[65ch]">Ranked by a usual portion, among foods from an Ethiopian market. The body takes in less iron and zinc from plants than from meat, so soak, ferment and add vitamin C.</p>
         <dl className="grid gap-x-12 border-b md:grid-cols-2 lg:grid-cols-3">
           {JOBS.map(([n, name, job]) => (
             <div key={n} className="border-t py-5">
